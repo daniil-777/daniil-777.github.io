@@ -2,6 +2,6 @@
 question: Can I get his CV?
 asks: [resume, curriculum vitae, download cv]
 ---
-You can download Daniil’s public CV as a two-page PDF. It covers his experience, education, technical skills, selected projects, publications and awards, using the information on this portfolio.
+You can read Daniil’s two-page CV from the button beneath his profile photo. It covers his experience, education, projects, publications and technical skills.
 
-[Download the CV](/docs/daniil-emtsev-cv.pdf). For a tailored CV or availability, contact Daniil by email.
+[Read the CV online](/cv/) or [download the PDF](/docs/daniil-emtsev-cv.pdf).

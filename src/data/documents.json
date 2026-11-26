@@ -458,5 +458,42 @@
       "pdf": "df609e33f2bd84ecd7329544a1fbfdd04b3fdd16a0a7a3f2c1cb79a9e681d22c",
       "images": "c7c789dff962998d6acece66fe175bea1f80eddf59375a237e4ca7fc211cfae7"
     }
+  },
+  "public-cv": {
+    "title": "Daniil Emtsev · CV",
+    "pdf": "/docs/daniil-emtsev-cv.pdf",
+    "thumb": {
+      "src": "/docs/public-cv/thumb-6a1bded7590fdb2a.webp",
+      "width": 480,
+      "height": 621
+    },
+    "thumbSmall": {
+      "src": "/docs/public-cv/thumb-s-6a1bded7590fdb2a.webp",
+      "width": 240,
+      "height": 311
+    },
+    "pages": [
+      {
+        "src": "/docs/public-cv/1-6a1bded7590fdb2a.webp",
+        "width": 2040,
+        "height": 2640
+      },
+      {
+        "src": "/docs/public-cv/2-6a1bded7590fdb2a.webp",
+        "width": 2040,
+        "height": 2640
+      }
+    ],
+    "sig": {
+      "pdf": "42f4083b2e1f",
+      "pages": "ca266c0c2e0e",
+      "thumb": "fb96626779d7",
+      "thumbSmall": "46f5f41345a2"
+    },
+    "sha256": {
+      "source": "6a1bded7590fdb2acd25c4a06a63d781c4b34710c8209653dcaebb9b65a0d218",
+      "pdf": "6a1bded7590fdb2acd25c4a06a63d781c4b34710c8209653dcaebb9b65a0d218",
+      "images": "b6eda2b874fd3e0f39d6a1dbc36b2d3fe006b2669058581d2014eaee1ee8182b"
+    }
   }
 }

@@ -31,6 +31,7 @@
   "Bovenmolen Nieuwe Driemanspolder",
   "Building",
   "Building {number}",
+  "CV · 2 pages",
   "CV · PDF",
   "Cancel",
   "Cancel voice input",
@@ -86,6 +87,7 @@
   "Fewer topics",
   "Files and project resources",
   "Fit depends on the responsibilities of the role and the skills your team needs. The site does not confirm his availability or make a hiring commitment.",
+  "Fit to width",
   "Follow-up questions",
   "Footer",
   "For a larger engineering organisation, the discussion should also cover hiring, people management and responsibility across multiple teams. The right fit depends on the scope of the role.",
@@ -402,5 +404,6 @@
   "Reviewed thoughts",
   "This browser cannot run local AI. You can still replay the sample inscription.",
   "Copying…",
-  "Select the address to copy"
+  "Select the address to copy",
+  "Zoom in"
 ]

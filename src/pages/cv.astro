@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { profileCv } from '../lib/documents';
+---
+
+<Base title="Curriculum vitae" description="Read Daniil Emtsev’s two-page CV online.">
+  <article class="cv-reader" aria-labelledby="cv-heading">
+    <header class="cv-reader__bar">
+      <div class="wrap cv-reader__tools">
+        <a class="arrow-link" href="/#cv"><Icon name="arrow-left" /> Back to profile</a>
+        <h1 id="cv-heading">{profileCv.title}</h1>
+        <a class="arrow-link" href={profileCv.pdf}><Icon name="doc" /> Open PDF</a>
+      </div>
+    </header>
+    <div class="cv-reader__pages">
+      {profileCv.pages.map((page, index) => (
+        <img src={page.src} width={page.width} height={page.height}
+          alt={`Page ${index + 1} of ${profileCv.pages.length}`} loading={index === 0 ? 'eager' : 'lazy'} />
+      ))}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .cv-reader { background: var(--tile); }
+  .cv-reader__bar {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 2;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .cv-reader__tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    min-height: 60px;
+  }
+  .cv-reader__tools h1 { font-size: 18px; line-height: 1.25; text-align: center; }
+  .cv-reader__tools a { min-height: 44px; font-size: 14px; }
+  .cv-reader__pages {
+    display: grid;
+    gap: 16px;
+    max-width: 932px;
+    margin-inline: auto;
+    padding: 16px 16px 48px;
+  }
+  .cv-reader__pages img { width: 100%; height: auto; background: white; box-shadow: 0 0 0 1px var(--line); }
+  @media (max-width: 640px) {
+    .cv-reader__tools { display: grid; grid-template-columns: 1fr auto; padding-block: 6px; gap: 0 12px; }
+    .cv-reader__tools h1 { grid-column: 1 / -1; grid-row: 1; font-size: 16px; }
+    .cv-reader__pages { padding: 8px 8px 32px; gap: 8px; }
+  }
+</style>

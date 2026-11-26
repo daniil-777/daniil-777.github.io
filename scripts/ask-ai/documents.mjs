@@ -36,17 +36,23 @@ export function splitPage(text, maxWords = 230, overlap = 25) {
   return parts;
 }
 
-export function extractDocuments({ ocr = false } = {}) {
+export function extractDocuments({ ocr = false, onlyCv = false } = {}) {
   const catalog = JSON.parse(readFileSync(resolve(root, 'src/data/documents.json'), 'utf8'));
-  const allowed = [
-    { id: 'public-cv', title: 'Daniil Emtsev — public CV', pdf: '/docs/daniil-emtsev-cv.pdf', tags: ['CV', 'Experience', 'Education'] },
-    ...Object.entries(catalog).map(([id, value]) => ({ id, title: value.title, pdf: value.pdf, tags: ['Research document'] })),
-  ];
+  const profile = JSON.parse(readFileSync(resolve(root, 'src/data/profile-cv.json'), 'utf8'));
+  const cv = { id: profile.id, title: profile.title, pdf: catalog[profile.id].pdf, tags: ['CV', 'Experience', 'Education'] };
+  const allowed = [cv];
+  if (!onlyCv) {
+    for (const [id, document] of Object.entries(catalog)) {
+      if (id !== cv.id) allowed.push({ id, title: document.title, pdf: document.pdf, tags: ['Research document'] });
+    }
+  }
+  const corpusFile = resolve(root, 'src/data/ask-ai-documents.json');
   const chunks = [], documents = [];
   for (const document of allowed) {
     if (!/^\/(?:papers\/[a-z0-9-]+\.pdf|docs\/daniil-emtsev-cv\.pdf)$/.test(document.pdf)) throw new Error('Document is not an allowlisted public PDF');
     const file = resolve(root, `public${document.pdf}`);
     const sha256 = digest(readFileSync(file));
+    if (document.id === cv.id && sha256 !== profile.sourceSha256) throw new Error('The public CV differs from its registered source');
     const raw = execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', file, '-'], { encoding: 'utf8', maxBuffer: 8 * 1024 ** 2 });
     const pages = raw.split('\f');
     if (!pages.at(-1)?.trim()) pages.pop();
@@ -72,9 +78,17 @@ export function extractDocuments({ ocr = false } = {}) {
     documents.push({ id: document.id, title: document.title, url: document.pdf, sha256, pages: pages.length,
       chunks: chunks.length - first, omitted, ...(recognized ? { ocr: 'apple-vision-accurate', excludedPages: [1, 2, 32, 34, 36, 37], note: 'Prose transcription only; equations and symbols require checking the original PDF.' } : {}), status: chunks.length === first ? 'ocr-required' : 'extracted' });
   }
+  if (onlyCv) {
+    // Other PDFs can contain reviewed OCR transcriptions. A CV refresh preserves those passages exactly.
+    const previous = JSON.parse(readFileSync(corpusFile, 'utf8'));
+    documents.push(...previous.documents.filter(document => document.id !== cv.id));
+    chunks.push(...previous.chunks.filter(chunk => chunk.document.id !== cv.id));
+  }
   assertPublic({ chunks });
   const output = { v: 1, extractor: documents.some(d => d.ocr) ? 'poppler-pdftotext-layout+apple-vision-accurate' : 'poppler-pdftotext-layout', documents, chunks };
-  writeFileSync(resolve(root, 'src/data/ask-ai-documents.json'), JSON.stringify(output, null, 2) + '\n');
+  // One line per passage keeps page-level changes visible in source control.
+  const header = JSON.stringify({ ...output, chunks: undefined });
+  writeFileSync(corpusFile, `${header.slice(0, -1)},"chunks":[\n${chunks.map(chunk => JSON.stringify(chunk)).join(',\n')}\n]}\n`);
   mkdirSync(resolve(root, 'docs/ask-ai'), { recursive: true });
   writeFileSync(resolve(root, 'docs/ask-ai/document-extraction.json'), JSON.stringify({ ...output, chunks: undefined }, null, 2) + '\n');
   console.log(`Extracted ${chunks.length} page chunks from ${documents.filter(d => d.status === 'extracted').length} public PDFs; ${documents.filter(d => d.status === 'ocr-required').length} needs OCR.`);

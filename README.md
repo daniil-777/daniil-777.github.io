@@ -128,9 +128,10 @@ alongside the site to make hosted AI replies follow the explicitly selected lang
 The **Ask AI** button opens a chat that answers questions about the site's content and links the pages it used.
 Nothing of it is downloaded until the button is pressed.
 
-Its knowledge is built during the normal `npm run build` from `src/data/site.ts`, the project files and the fact
-files in `src/content/facts/`, and written to `build/chat/kb.json`. Nothing else is read: no CV, no PDF, no private
-folder. `npm test` and `npm run check:build` fail if a phone number, a foreign email address or a private path gets in.
+The normal `npm run build` combines the portfolio content, the facts in `src/content/facts/` and the
+filtered passages from public documents in `src/data/ask-ai-documents.json`. It writes the result to
+`build/chat/kb.json`. The document reader displays the original CV. The assistant’s index filters out phone
+numbers, third-party email addresses and private paths. `npm test` and `npm run check:build` check that boundary.
 
 ### Microphone input
 
@@ -209,10 +210,11 @@ The check is a useful filter, not a proof that every model sentence is true.
 
 Resource cards come from `/chat/resources.json`, built from public project/media/document
 manifests. They can play videos in the dialog, open demos/code, or download PDFs. Links from
-model text are never converted to HTML or resource URLs. The public CV is
-`public/docs/daniil-emtsev-cv.pdf`, compiled only from public portfolio information. Regenerate it
-with `npm run cv` after installing `scripts/requirements-cv.txt` in a Python environment (set
-`CV_PYTHON` to that environment's executable).
+model text are never converted to HTML or resource URLs. The reader under the portrait displays
+pages rendered from the supplied PDF at `public/docs/daniil-emtsev-cv.pdf`. To publish a new
+edition, replace that file, update its SHA-256 in `src/data/profile-cv.json` and
+`tests/documents.test.ts`, then run `npm run cv` with Poppler installed. This rebuilds the
+reader images and the assistant’s CV passages. The PDF retains its original bytes.
 
 ### Connect OpenAI through the Cloudflare Worker
 

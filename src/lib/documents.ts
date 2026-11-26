@@ -1,6 +1,7 @@
 import type { IconName } from '../components/Icon.astro';
 import manifestJson from '../data/documents.json';
 import educationJson from '../data/education-documents.json';
+import cvDeclaration from '../data/profile-cv.json';
 import type { DocumentKind } from '../data/taxonomy';
 import { getProjects, type Project } from './projects';
 
@@ -28,6 +29,13 @@ export interface ResolvedDocument extends ManifestEntry {
 }
 
 const manifest = manifestJson as unknown as Record<string, ManifestEntry>;
+export const profileCv: ResolvedDocument = {
+  ...manifest[cvDeclaration.id],
+  id: cvDeclaration.id,
+  kind: 'cv',
+  title: cvDeclaration.title,
+  project: 'profile',
+};
 
 /** How each kind of document is named on buttons and labels. */
 export const DOCUMENT_KIND: Record<DocumentKind, { label: string; action: string; icon: IconName }> = {
@@ -35,6 +43,7 @@ export const DOCUMENT_KIND: Record<DocumentKind, { label: string; action: string
   patent: { label: 'Patent', action: 'Read the patent', icon: 'award' },
   poster: { label: 'Poster', action: 'View the poster', icon: 'doc' },
   diploma: { label: 'Diploma', action: 'View diploma', icon: 'award' },
+  cv: { label: 'CV', action: 'Read my CV', icon: 'doc' },
 };
 
 /**
@@ -62,7 +71,7 @@ export async function getDocuments(): Promise<ResolvedDocument[]> {
     const entry = manifest[id];
     return entry ? [{ ...entry, id, kind: kind as DocumentKind, title, project: 'education' }] : [];
   });
-  return [...(await getProjects()).flatMap(resolveDocuments), ...education];
+  return [...(await getProjects()).flatMap(resolveDocuments), ...education, profileCv];
 }
 
 /** `srcset` of a document's thumbnail: both sizes, so a phone fetches the small one. */

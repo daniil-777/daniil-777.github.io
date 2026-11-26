@@ -1,8 +1,7 @@
 ---
 /**
  * The document preview: one dialog for the whole site. Any link that carries
- * `data-doc="<id>"` opens it. Such a link always points at the PDF, so it
- * still works without JavaScript and when opened in a new tab.
+ * `data-doc="<id>"` opens it. Links also work without JavaScript.
  *
  * Pages are plain images rendered by `npm run docs`; no PDF viewer is loaded.
  */
@@ -31,6 +30,7 @@ const documents = Object.fromEntries(
         <p class="ddialog__meta" data-doc-meta></p>
       </div>
       <p class="ddialog__actions">
+        <button class="btn btn--quiet btn--small" type="button" data-doc-zoom aria-controls="doc-pages" hidden>Zoom in</button>
         <a class="btn btn--quiet btn--small" data-doc-pdf target="_blank" rel="noopener">
           <Icon name="doc" />
           Open PDF
@@ -46,7 +46,7 @@ const documents = Object.fromEntries(
         <Icon name="close" />
       </button>
     </header>
-    <div class="ddialog__pages" data-doc-pages tabindex="0" role="group" aria-label="Pages"></div>
+    <div class="ddialog__pages" id="doc-pages" data-doc-pages tabindex="0" role="group" aria-label="Pages"></div>
     <p class="ddialog__count" data-doc-count aria-live="off"></p>
     <p class="sr-only" id="doc-note">Pages are shown as images. Open the PDF or the original for a text version.</p>
   </div>
@@ -68,20 +68,22 @@ const documents = Object.fromEntries(
   const dialog = document.querySelector<HTMLDialogElement>('[data-doc-dialog]');
   const data = document.querySelector('[data-doc-data]')?.textContent;
 
-  if (dialog && data) {
+  if (dialog && typeof dialog.showModal === 'function' && data) {
     const documents = JSON.parse(data) as Record<string, PreviewDocument>;
     const part = <T extends HTMLElement>(name: string) => dialog.querySelector<T>(`[data-doc-${name}]`)!;
     const pages = part('pages');
     const count = part('count');
     const pdf = part<HTMLAnchorElement>('pdf');
     const original = part<HTMLAnchorElement>('original');
+    const zoom = part<HTMLButtonElement>('zoom');
+    let opener: HTMLAnchorElement | undefined;
     /** Id of the document whose pages are in the dialog. Reopening it keeps the place. */
     let shown: string | undefined;
 
     const find = (target: EventTarget | null) => {
-      const trigger = target instanceof Element ? target.closest<HTMLElement>('a[data-doc]') : null;
+      const trigger = target instanceof Element ? target.closest<HTMLAnchorElement>('a[data-doc]') : null;
       const id = trigger?.dataset.doc;
-      return id && documents[id] ? { id, doc: documents[id] } : undefined;
+      return trigger && id && documents[id] ? { trigger, id, doc: documents[id] } : undefined;
     };
 
     let idle = 0;
@@ -106,6 +108,9 @@ const documents = Object.fromEntries(
       const changed = shown !== id;
       if (changed) {
         shown = id;
+        dialog!.removeAttribute('data-zoomed');
+        zoom.hidden = id !== 'public-cv';
+        zoom.textContent = t('Zoom in');
         part('title').textContent = doc.title;
         part('meta').textContent = doc.meta;
         pdf.href = doc.pdf;
@@ -128,7 +133,7 @@ const documents = Object.fromEntries(
       }
       dialog!.showModal();
       // Only now: a closed dialog is not laid out, so it cannot be scrolled.
-      if (changed) pages.scrollTop = 0;
+      if (changed) pages.scrollTo(0, 0);
       dialog!.toggleAttribute('data-reading', pages.scrollTop > 0);
       width = pages.clientWidth;
       remember();
@@ -138,12 +143,19 @@ const documents = Object.fromEntries(
     }
 
     document.addEventListener('click', (event) => {
-      // Leave Cmd/Ctrl-click and middle-click alone: they open the PDF in a new tab.
+      // Modified clicks follow the link to its standalone reader or PDF.
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const found = find(event.target);
       if (!found) return;
       event.preventDefault();
+      opener = found.trigger;
       show(found.id, found.doc);
+    });
+
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      opener?.focus({ preventScroll: true });
+      opener = undefined;
     });
 
     // Fetch the first page as soon as a preview looks likely, so it opens already drawn.
@@ -172,10 +184,23 @@ const documents = Object.fromEntries(
       const child = all[page];
       place = { page, fraction: child ? (pages.scrollTop - offsetOf(child)) / child.offsetHeight : 0 };
     }
+    function restorePlace() {
+      const child = pages.children[place.page] as HTMLElement | undefined;
+      if (child) pages.scrollTop = offsetOf(child) + place.fraction * child.offsetHeight;
+    }
+
+    zoom.addEventListener('click', () => {
+      remember();
+      const enlarged = dialog.toggleAttribute('data-zoomed');
+      zoom.textContent = t(enlarged ? 'Fit to width' : 'Zoom in');
+      if (!enlarged) pages.scrollLeft = 0;
+      restorePlace();
+      updateCount();
+    });
+
     new ResizeObserver(() => {
       if (!dialog.open) return;
-      const child = pages.children[place.page] as HTMLElement | undefined;
-      if (width && pages.clientWidth !== width && child) pages.scrollTop = offsetOf(child) + place.fraction * child.offsetHeight;
+      if (width && pages.clientWidth !== width) restorePlace();
       width = pages.clientWidth;
       updateCount();
     }).observe(pages);
@@ -219,6 +244,8 @@ const documents = Object.fromEntries(
 </script>
 
 <style is:global>
+  html:has(.ddialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
   .ddialog {
     width: min(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right), 1000px);
     height: calc(100dvh - 32px);
@@ -296,6 +323,14 @@ const documents = Object.fromEntries(
     box-shadow: 0 0 0 1px var(--line);
     filter: var(--figure-filter);
   }
+
+  .ddialog[data-zoomed] .ddialog__pages {
+    grid-template-columns: clamp(820px, 220%, 1400px);
+    justify-content: start;
+    overflow-x: auto;
+  }
+
+  .ddialog[data-zoomed] .ddialog__pages img { max-width: none; }
 
   .ddialog__count {
     position: absolute;

@@ -24,7 +24,7 @@ describe('documents', () => {
   });
 
   it('include the fixed replies for private topics', () => {
-    assert.ok(documents.some((d) => d.source.content.some((block) => /phone number is not published/.test(block.text))));
+    assert.ok(documents.some((d) => d.source.content.some((block) => block.text.includes('Daniil lists his contact details in his CV.'))));
   });
 });
 

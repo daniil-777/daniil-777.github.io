@@ -53,6 +53,7 @@ const APPROVED: Record<string, string> = {
   'camera-pose-patent': 'd2de984650bf25a9fbc9b3597bf9bd063af7071a742a7fb9626ada7fb6f943a5',
   'dynamic-plane-onet-paper': '7f9859f6705a327b0177e5811dec55ee9013906c485a9c3f84c304d1ba051532',
   'loss-landscape-barcodes-paper': '788494ee49ea2ca6aec351d903244bf75e39273ee4e6aa50b131ea31ebb9271b',
+  'public-cv': '6a1bded7590fdb2acd25c4a06a63d781c4b34710c8209653dcaebb9b65a0d218',
   // Explicitly authorized upright ETH certificate; cover letter and transcript are excluded.
   'eth-masters-diploma': 'e23233fe8d36a19a2bfb8bcdd08d2d0fa8c2207bda2e2571bdcddc9d83b426fa',
 };
@@ -62,6 +63,7 @@ const images = (entry: Entry) => [entry.thumb, entry.thumbSmall, ...entry.pages]
 
 const dir = at('src/content/projects');
 const education = JSON.parse(readFileSync(at('src/data/education-documents.json'), 'utf8')) as Omit<Declared, 'project'>[];
+const profile = JSON.parse(readFileSync(at('src/data/profile-cv.json'), 'utf8')) as Omit<Declared, 'project'> & { sourceSha256: string };
 const declared: Declared[] = [...readdirSync(dir)
   .filter((file) => file.endsWith('.md'))
   .flatMap((file) => {
@@ -69,7 +71,7 @@ const declared: Declared[] = [...readdirSync(dir)
     assert.ok(frontmatter, `${file}: missing frontmatter`);
     const documents = (parse(frontmatter[1]) as { documents?: Omit<Declared, 'project'>[] }).documents ?? [];
     return documents.map((document) => ({ ...document, project: file.replace(/\.md$/, '') }));
-  }), ...education.map((document) => ({ ...document, project: 'education' }))];
+  }), ...education.map((document) => ({ ...document, project: 'education' })), { ...profile, project: 'profile' }];
 const manifest = JSON.parse(readFileSync(at('src/data/documents.json'), 'utf8')) as Record<string, Entry>;
 const ids = declared.map((document) => document.id);
 
@@ -102,7 +104,8 @@ describe('documents', () => {
       it('has been rendered', () => {
         const entry = manifest[document.id];
         assert.ok(entry, `"${document.id}" is not in documents.json. Run: npm run docs`);
-        assert.equal(entry.pdf, `/papers/${document.file ?? `${document.id}.pdf`}`);
+        const pdf = document.project === 'profile' ? '/docs/daniil-emtsev-cv.pdf' : `/papers/${document.file ?? `${document.id}.pdf`}`;
+        assert.equal(entry.pdf, pdf);
         assert.ok(existsSync(at('public', entry.pdf)), `missing public${entry.pdf}`);
         assert.ok(entry.pages.length > 0, 'no pages');
         for (const image of images(entry)) {
@@ -140,6 +143,21 @@ describe('documents', () => {
     assert.ok(entry.pages[0].width > entry.pages[0].height, 'the certificate must be upright in landscape orientation');
   });
 
+  it('the CV reader uses the two complete pages of the supplied PDF', () => {
+    const entry = manifest['public-cv'];
+    assert.equal(profile.id, 'public-cv');
+    assert.equal(profile.kind, 'cv');
+    assert.equal(profile.source, 'public/docs/daniil-emtsev-cv.pdf');
+    assert.equal(profile.sourceSha256, APPROVED['public-cv']);
+    assert.equal(sha256(at(profile.source)), profile.sourceSha256);
+    assert.equal(entry.sha256.pdf, profile.sourceSha256);
+    assert.equal(entry.pages.length, 2);
+    for (const [index, page] of entry.pages.entries()) {
+      assert.equal(page.src, `/docs/public-cv/${index + 1}-${profile.sourceSha256.slice(0, 16)}.webp`);
+      assert.equal(page.width * 792, page.height * 612, 'reader pages retain the full US Letter aspect ratio');
+    }
+  });
+
   it('publications cite documents that exist, each once', () => {
     const cited = publications.map((publication) => publication.document);
     for (const id of cited) assert.ok(ids.includes(id), `a publication cites unknown document "${id}"`);
@@ -151,24 +169,24 @@ describe('publication guard', () => {
   const files = publicFiles();
 
   it('every PDF in public/ is a declared document', () => {
-    const allowed = new Set([...Object.values(manifest).map((entry) => entry.pdf), '/docs/daniil-emtsev-cv.pdf']);
+    const allowed = new Set(Object.values(manifest).map((entry) => entry.pdf));
     for (const file of files.filter((name) => /\.pdf$/i.test(name))) {
       assert.ok(allowed.has(`/${file}`), `public/${file} is not a declared document: remove it, or declare it in a project's frontmatter`);
     }
   });
 
   it('every preview image belongs to a declared document', () => {
-    const allowed = new Set([...Object.values(manifest).flatMap((entry) => images(entry).map((image) => image.src)), '/docs/daniil-emtsev-cv.pdf']);
+    const allowed = new Set(Object.values(manifest).flatMap((entry) => [entry.pdf, ...images(entry).map((image) => image.src)]));
     for (const file of files.filter((name) => name.startsWith('docs/'))) {
       assert.ok(allowed.has(`/${file}`), `public/${file} does not belong to a declared document`);
     }
   });
 
   it('nothing in public/ is named like a private document', () => {
-    // Exact approved certificate outputs are authorized; other private documents remain excluded.
-    const authorized = new Set(education.flatMap(({ id }) => [manifest[id].pdf, ...images(manifest[id]).map((image) => image.src)]));
+    // Only the exact approved certificate and CV outputs may use those filenames.
+    const authorized = new Set([...education, profile].flatMap(({ id }) => [manifest[id].pdf, ...images(manifest[id]).map((image) => image.src)]));
     const privateName = /(^|[^a-z])cv([^a-z]|$)|diplom|transcript|thesis|cvpr|de[-_ ]?novo|resume/i;
-    for (const file of files.filter((name) => name !== 'docs/daniil-emtsev-cv.pdf' && !authorized.has(`/${name}`))) assert.doesNotMatch(file, privateName, `public/${file} looks like a private document`);
+    for (const file of files.filter((name) => !authorized.has(`/${name}`))) assert.doesNotMatch(file, privateName, `public/${file} looks like a private document`);
   });
 
   it('the site holds no conflict copies', () => {
@@ -183,8 +201,8 @@ describe('publication guard', () => {
     for (const document of declared) {
       // Kept in step with PRIVATE_SOURCE in scripts/documents.mjs.
       const privateSource = /(^|\/)CV\/|(^|[^a-z])cv\.pdf$|diplom|transcript|thesis|gen-chemistry|cvpr|de[-_ ]?novo|report|review|resume/i;
-      if (document.project === 'education') {
-        assert.ok(APPROVED[document.id], `${document.id}: certificate is not approved`);
+      if (document.project === 'education' || document.project === 'profile') {
+        assert.ok(APPROVED[document.id], `${document.id}: document is not approved`);
         assert.equal(manifest[document.id].sha256.source, APPROVED[document.id]);
       } else assert.doesNotMatch(document.source, privateSource, `${document.id}: ${document.source} is private`);
     }

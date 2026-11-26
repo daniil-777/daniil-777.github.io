@@ -2,12 +2,12 @@
 import { getImage } from 'astro:assets';
 import { links } from '../../data/site';
 import { getProjects, projectHref, resolveVideos } from '../projects';
-import { resolveDocuments } from '../documents';
+import { profileCv, resolveDocuments } from '../documents';
 import type { Resource } from './resources';
 
 export async function getChatResources(): Promise<Resource[]> {
   const resources: Resource[] = [
-    { id: 'cv', kind: 'cv', title: 'Daniil Emtsev · CV', url: '/docs/daniil-emtsev-cv.pdf', description: 'Two-page CV with experience, education, skills and selected projects.', download: true },
+    { id: 'cv', kind: 'cv', title: profileCv.title, url: profileCv.pdf, description: 'Two-page CV with experience, education, skills and selected projects.', download: true },
     { id: 'showreel', kind: 'video', title: 'Portfolio showreel', url: '/media/showreel-small.mp4', description: 'A short tour of the projects.' },
   ];
   for (const project of await getProjects()) {

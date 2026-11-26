@@ -2,6 +2,7 @@
 # unpublished papers, multi-GB screen recordings) that must never be pushed.
 # Only the website itself is tracked.
 /*
+!/.gitattributes
 !/.gitignore
 !/.github/
 !/README.md
