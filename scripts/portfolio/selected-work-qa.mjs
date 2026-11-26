@@ -8,7 +8,7 @@ const base = process.env.SELECTED_QA_URL ?? 'http://127.0.0.1:4373/';
 const baseline = process.env.SELECTED_QA_BASELINE;
 const output = process.env.SELECTED_QA_OUTPUT ?? '/tmp/selected-universal-browser';
 await mkdir(output, { recursive: true });
-const expected = ['ai-proctor', 'viscera-atlas', 'astro-pilot', 'pixel-morph', 'laparoscopic-skills-trainer', 'universal-ai-proctor'];
+const expected = ['ai-proctor', 'viscera-atlas', 'astro-pilot', 'pixel-morph', 'laparoscopic-skills-trainer', 'universal-ai-proctor', 'de-novo-drug-design'];
 const checks = [];
 const browser = await startBrowser('about:blank', { width: 1440, height: 1000 });
 const page = (fn, arg) => browser.evaluate(`(${fn.toString()})(${JSON.stringify(arg)})`);
@@ -83,6 +83,17 @@ try {
     assert.equal(list.rows[5].preview, false);
     assert.equal(list.rows[5].watch, false);
     assert.equal(list.rows[5].title, 'Cuevertis');
+    const researchTile = await page(() => {
+      const tile = document.querySelector('#featured article:has(a[href^="/work/de-novo-drug-design/"])');
+      return {
+        title: tile.querySelector('h3').textContent.trim(),
+        imageFit: getComputedStyle(tile.querySelector('img')).objectFit,
+        actions: [...tile.querySelectorAll('.act')].map(link => link.href),
+      };
+    });
+    assert.equal(researchTile.title, 'GenEuclidean');
+    assert.equal(researchTile.imageFit, 'contain');
+    assert.deepEqual(researchTile.actions, ['https://daniil-777.github.io/geneuclidean/', 'https://github.com/daniil-777/geneuclidean']);
     // Matched by project, so reordering the selection does not read as a geometry change.
     if (before) for (const old of before.rows.slice(0, 4)) {
       const row = list.rows.find(row => row.id === old.id);

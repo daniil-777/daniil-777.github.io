@@ -59,7 +59,7 @@ const tiles = featured.map((project, i) => ({
               </div>
             </div>
             {cover && (
-              <div class="tile__media" data-preview={video?.preview}>
+              <div class:list={['tile__media', { 'tile__media--paper': cover.fit === 'contain' }]} data-preview={video?.preview}>
                 <Image
                   src={cover.image}
                   alt=""
@@ -233,6 +233,17 @@ const tiles = featured.map((project, i) => ({
     height: 100%;
     object-fit: cover;
     object-position: 0 0;
+  }
+
+  .tile__media--paper {
+    background: var(--paper);
+    padding: 8px;
+  }
+
+  .tile__media--paper :global(img) {
+    object-fit: contain;
+    object-position: center;
+    filter: var(--figure-filter);
   }
 
   .tile__media {

@@ -15,7 +15,8 @@ const decodeHtml = (html: string) => html.replace(/&#(x[\da-f]+|\d+);/gi, (_, va
 
 /** All six languages for this page are inline: changing language requires no network request. */
 export function pageCatalog(html: string): { sources: string[]; translations: string[][] } {
-  const content = normaliseSource(decodeHtml(html));
+  // Catalog search indexes also include summaries from linked pages. Translate those on the pages that display them.
+  const content = normaliseSource(decodeHtml(html.replace(/\sdata-text="[^"]*"/g, '')));
   const keys = Object.keys(en).filter((key) => sharedKeys.has(key) || content.includes(key));
   // Identity translations reuse their source on the client instead of shipping it six times.
   return { sources: keys, translations: LOCALES.filter((locale) => locale !== 'en').map((locale) => keys.map((key) => {
