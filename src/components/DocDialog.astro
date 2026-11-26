@@ -256,6 +256,7 @@ const documents = Object.fromEntries(
     position: relative;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     height: 100%;
     border-radius: var(--r-lg);
     overflow: hidden;
@@ -356,8 +357,10 @@ const documents = Object.fromEntries(
   /* On a phone, upright or sideways, the preview takes the whole screen. Upright, the title sits above a row of buttons. */
   @media (max-width: 640px), (max-height: 500px) {
     .ddialog {
-      /* Not 100vw, which would run underneath a classic scrollbar. */
-      width: 100%;
+      /* A translated page can have a wider layout viewport than the phone screen. */
+      inset: 0;
+      margin: 0;
+      width: min(100%, 100dvw);
       height: 100dvh;
     }
 
@@ -391,6 +394,13 @@ const documents = Object.fromEntries(
       grid-column: 1;
       min-width: 0;
       gap: 6px;
+    }
+
+    .ddialog__actions [data-doc-zoom] {
+      min-width: 0;
+      white-space: normal;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
     }
 
     .ddialog__actions [data-doc-original] {
