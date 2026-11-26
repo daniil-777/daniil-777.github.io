@@ -15,7 +15,7 @@ npm run build      # static site in build/
 npm run preview    # serve build/ locally
 ```
 
-Needs Node 22.18 or newer. `npm run media` also needs `ffmpeg` on your PATH, and `npm run docs` needs poppler
+Needs Node 22.23.4 or newer. `npm run media` also needs `ffmpeg` on your PATH, and `npm run docs` needs poppler
 (`pdftoppm`, `pdfinfo`).
 
 ## Add a project

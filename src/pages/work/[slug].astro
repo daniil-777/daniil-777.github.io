@@ -11,6 +11,7 @@ import type { LinkKind } from '../../data/taxonomy';
 import Base from '../../layouts/Base.astro';
 import { DOCUMENT_KIND, resolveDocuments } from '../../lib/documents';
 import { getProjects, projectContext, projectCover, resolveVideos, type Project } from '../../lib/projects';
+import figureZoom from '../../scripts/figure-zoom.js?url&no-inline';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -201,7 +202,8 @@ const actions: { label: string; icon: IconName; href: string; doc?: string }[] =
     <NextProject project={next} />
   </article>
 
-  {/* Opened by any figure; its script and styles live in Figure.astro. */}
+  {/* Load the viewer once on pages with figures, as a same-origin module allowed by the site's CSP. */}
+  {gallery.length > 0 && <script is:inline type="module" src={figureZoom}></script>}
   <dialog class="zoom" data-zoom-dialog aria-label="Figure at full size">
     <button class="icon-btn zoom__close" type="button" data-zoom-close aria-label="Close">
       <Icon name="close" />

@@ -3,7 +3,7 @@
  * A figure or diagram on a light "paper" backing, so that plots with a white
  * background look right in both themes. Clicking it opens the large version
  * in the zoom dialog of the project page (the <dialog> itself is in
- * pages/work/[slug].astro; its script and styles are below).
+ * pages/work/[slug].astro).
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
@@ -36,36 +36,6 @@ const zoomHeight = Math.round((src.height * zoomWidth) / src.width);
   </a>
   {caption && <figcaption class="caption">{caption}</figcaption>}
 </figure>
-
-<script>
-  const dialog = document.querySelector<HTMLDialogElement>('[data-zoom-dialog]');
-  const target = dialog?.querySelector<HTMLImageElement>('[data-zoom-image]');
-  // Where the figure is shown larger than the screen and panned (see the styles below).
-  const pans = window.matchMedia('(max-width: 899px), (pointer: coarse)');
-
-  if (dialog && target) {
-    document.addEventListener('click', (event) => {
-      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('[data-zoom]');
-      // Leave Cmd/Ctrl-click and middle-click alone: they open the image in a new tab.
-      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const { w = '', h = '' } = link.dataset;
-      target.width = Number(w);
-      target.height = Number(h);
-      target.style.setProperty('--w', w);
-      target.style.setProperty('--ratio', String(Number(w) / Number(h)));
-      target.src = link.href;
-      target.alt = link.querySelector('img')?.alt ?? '';
-      dialog.showModal();
-      dialog.scrollTo(0, 0);
-    });
-    // Any click closes: the image, the backdrop or the button. Where the figure
-    // pans, a tap on it is left alone, so it can be dragged and pinched.
-    dialog.addEventListener('click', (event) => {
-      if (!pans.matches || event.target !== target) dialog.close();
-    });
-  }
-</script>
 
 <style>
   .paper {
