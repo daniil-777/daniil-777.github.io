@@ -6,6 +6,8 @@ category: independent
 year: "2026"
 sortDate: 2026-09-29
 organisation: Independent project
+featured: true
+featuredPriority: 2
 topics: [Finance, MLOps, LLM & VLM]
 stack: [Python, Rust, Hidden Markov model, XGBoost, SHAP, Autoencoder, Conformal prediction, ONNX, GitHub Actions, Fly.io]
 highlights:

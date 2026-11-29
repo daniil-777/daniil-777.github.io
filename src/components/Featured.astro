@@ -10,7 +10,7 @@ interface Props {
 
 const featured = Astro.props.projects
   .filter((project) => project.data.featured)
-  .sort((a, b) => a.data.order - b.data.order);
+  .sort((a, b) => a.data.featuredPriority - b.data.featuredPriority);
 
 const tiles = featured.map((project, i) => ({
   project,

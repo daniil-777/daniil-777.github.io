@@ -26,8 +26,10 @@ const projects = defineCollection({
       role: z.string().optional(),
       /** Featured projects get the large tiles at the top of the home page. */
       featured: z.boolean().default(false),
-      /** Lower numbers come first among featured projects. */
+      /** Base order shared by the catalog and project navigation. */
       order: z.number().default(100),
+      /** Selected work shows prioritized tiles first, then follows the catalog order. */
+      featuredPriority: z.number().int().positive().default(Number.MAX_SAFE_INTEGER),
       /** Filter chips. Must come from TOPICS in src/data/taxonomy.ts. */
       topics: z.array(z.enum(TOPICS)).min(1),
       /** Free-form technology keywords: shown on the project page, matched by search. */

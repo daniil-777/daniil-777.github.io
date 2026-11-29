@@ -8,6 +8,7 @@ sortDate: 2026-11-26
 organisation: ETH Zurich and independent work
 role: Thesis author and software developer
 featured: true
+featuredPriority: 4
 order: 7
 topics: [Generative AI, Drug discovery, 3D]
 stack: [PyTorch, e3nn, RDKit, SMILES, TypeScript, 3Dmol.js]

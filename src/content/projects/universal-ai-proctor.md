@@ -7,10 +7,11 @@ year: "2026"
 sortDate: 2026-10-05
 organisation: Independent product
 featured: true
+featuredPriority: 1
 order: 6
 topics: [LLM & VLM, Computer Vision, Real-time]
 stack: [React, TypeScript, Fastify, FFmpeg, Qwen, Google EmbeddingGemma, WebGPU, Ollama, Voice interface]
-cover: ../../assets/projects/universal-ai-proctor/cover.png
+cover: ../../assets/projects/universal-ai-proctor/cuevertis.webp
 highlights:
   - value: Local AI
     label: multimodal analysis of reports, documents and frames

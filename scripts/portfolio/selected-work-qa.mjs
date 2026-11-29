@@ -8,7 +8,10 @@ const base = process.env.SELECTED_QA_URL ?? 'http://127.0.0.1:4373/';
 const baseline = process.env.SELECTED_QA_BASELINE;
 const output = process.env.SELECTED_QA_OUTPUT ?? '/tmp/selected-universal-browser';
 await mkdir(output, { recursive: true });
-const expected = ['ai-proctor', 'viscera-atlas', 'astro-pilot', 'pixel-morph', 'laparoscopic-skills-trainer', 'universal-ai-proctor', 'de-novo-drug-design'];
+const expected = [
+  'universal-ai-proctor', 'fx-regime-radar', 'viscera-atlas', 'de-novo-drug-design',
+  'ai-proctor', 'astro-pilot', 'pixel-morph', 'laparoscopic-skills-trainer',
+];
 const checks = [];
 const browser = await startBrowser('about:blank', { width: 1440, height: 1000 });
 const page = (fn, arg) => browser.evaluate(`(${fn.toString()})(${JSON.stringify(arg)})`);
@@ -43,6 +46,7 @@ async function measure() {
         const box = tile.getBoundingClientRect(), media = image?.getBoundingClientRect();
         return { id: link.getAttribute('href').split('/')[2], title: link.textContent.trim(), width: box.width, height: box.height,
           image: !!image && image.complete && image.naturalWidth > 0,
+          imagePath: image?.currentSrc && new URL(image.currentSrc).pathname,
           imageWidth: media?.width, imageHeight: media?.height,
           preview: !!tile.querySelector('[data-preview]'), watch: !!tile.querySelector('[data-video-open]') };
       }),
@@ -80,9 +84,11 @@ try {
     assert.ok(list.rows.every(row => row.image && row.imageWidth > 0 && row.imageHeight > 0));
     assert.equal(list.overflow, false);
     assert.deepEqual(list.errors, []);
-    assert.equal(list.rows[5].preview, false);
-    assert.equal(list.rows[5].watch, false);
-    assert.equal(list.rows[5].title, 'Cuevertis');
+    const cuevertis = list.rows.find(row => row.id === 'universal-ai-proctor');
+    assert.equal(cuevertis.title, 'Cuevertis');
+    assert.match(cuevertis.imagePath, /\/cuevertis\./);
+    assert.equal(cuevertis.preview, false);
+    assert.equal(cuevertis.watch, false);
     const researchTile = await page(() => {
       const tile = document.querySelector('#featured article:has(a[href^="/work/de-novo-drug-design/"])');
       return {
@@ -110,6 +116,7 @@ try {
     await waitFor(() => document.querySelector('[data-featured-items]').dataset.view === 'grid', 'keyboard grid');
     await waitFor(() => [...document.querySelectorAll('#featured img')].every(img => img.complete && img.naturalWidth), 'grid image sources');
     const grid = await measure();
+    assert.deepEqual(grid.rows.map(row => row.id), expected);
     assert.equal(grid.overflow, false);
     assert.ok(grid.rows.every(row => row.image && row.imageWidth > 0));
     assert.equal(await page(() => document.querySelector('[data-featured-view-btn="grid"]').getAttribute('aria-pressed')), 'true');
