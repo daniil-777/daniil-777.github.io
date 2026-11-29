@@ -1,4 +1,4 @@
-/** Browser checks for the featured video, diploma actions, and Email copy feedback. */
+/** Browser checks for the catalog video, diploma actions, and Email copy feedback. */
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -43,13 +43,13 @@ try {
   await browser.send('Page.navigate', { url });
   await waitFor(() => window.__siteReady && document.querySelector('[data-email-copy]'), 'site ready');
   await page(() => document.fonts.ready.then(() => true));
-  const featured = await page(() => {
-    const tile = document.querySelector('#featured a[href^="/work/laparoscopic-skills-trainer/"]').closest('article');
+  const trainer = await page(() => {
+    const tile = document.querySelector('#catalog [data-id="laparoscopic-skills-trainer"]');
     return { preview: tile.querySelector('[data-preview]').dataset.preview, poster: tile.querySelector('img').src, payload: JSON.parse(tile.querySelector('[data-video]').dataset.video) };
   });
-  check('Selected Work uses the Stratafix preview and poster', featured.preview === '/media/preview/lap-stratafix.mp4' && featured.poster.includes('lap-stratafix'));
-  check('Watch opens Stratafix at its guidance segment', featured.payload.id === 'lap-stratafix' && featured.payload.startAt === 111);
-  const watchSelector = '#featured article:has(a[href^="/work/laparoscopic-skills-trainer/"]) [data-video-open]';
+  check('The trainer card uses the Stratafix preview and poster', trainer.preview === '/media/preview/lap-stratafix.mp4' && trainer.poster.includes('lap-stratafix'));
+  check('Watch opens Stratafix at its guidance segment', trainer.payload.id === 'lap-stratafix' && trainer.payload.startAt === 111);
+  const watchSelector = '#catalog [data-id="laparoscopic-skills-trainer"] [data-video-open]';
   await page(selector => document.querySelector(selector).scrollIntoView({ block: 'center', behavior: 'instant' }), watchSelector);
   await sleep(750);
   const beforeHover = await page(selector => {
@@ -57,9 +57,9 @@ try {
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   }, watchSelector);
   await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...beforeHover });
-  await waitFor(() => document.querySelector('#featured .preview-video')?.readyState >= 2, 'hover preview');
+  await waitFor(() => document.querySelector('#catalog [data-id="laparoscopic-skills-trainer"] .preview-video')?.readyState >= 2, 'hover preview');
   check('Hover preview overlays the poster without shifting the Watch button', await page(before => {
-    const tile = document.querySelector('#featured a[href^="/work/laparoscopic-skills-trainer/"]').closest('article');
+    const tile = document.querySelector('#catalog [data-id="laparoscopic-skills-trainer"]');
     const preview = tile.querySelector('.preview-video');
     const button = tile.querySelector('[data-video-open]').getBoundingClientRect();
     return getComputedStyle(preview).position === 'absolute' && getComputedStyle(preview).pointerEvents === 'none' && Math.abs(button.y + button.height / 2 - before.y) < 1;

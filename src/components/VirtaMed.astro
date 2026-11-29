@@ -1,64 +1,108 @@
 ---
 import { Image } from 'astro:assets';
-import { formatDuration, projectHref, resolveVideos, videoPayload, type Project } from '../lib/projects';
+import type { Topic } from '../data/taxonomy';
+import { formatDuration, resolveVideos, videoPayload, type Project } from '../lib/projects';
 import Icon from './Icon.astro';
 
-interface Props { projects: Project[]; }
-const projects = Astro.props.projects.filter((project) => project.data.organisation === 'VirtaMed');
-const order = ['ai-proctor-davos', 'ai-proctor-analyser', 'lap-stratafix', 'lap-peg-transfer', 'lap-precision-cutting', 'lap-extracorporeal-knot', 'lap-ligating-loop'];
-const demos = await Promise.all(projects.flatMap((project) => resolveVideos(project).map((video) => ({ project, video })))
-  .sort((a, b) => order.indexOf(a.video.id) - order.indexOf(b.video.id))
-  .map(async (demo) => ({ ...demo, payload: await videoPayload(demo.video) })));
+interface Props {
+  projects: Project[];
+  topics: readonly Topic[];
+}
+
+const { projects, topics } = Astro.props;
+const title = 'Surgical AI at VirtaMed';
+const description = 'Live coaching for suturing and laparoscopic exercises, plus video analysis that tracks surgical stages and flags safety concerns.';
+const demoIds = ['ai-proctor-davos', 'ai-proctor-analyser', 'lap-stratafix', 'lap-peg-transfer', 'lap-precision-cutting', 'lap-extracorporeal-knot', 'lap-ligating-loop'];
+const demoOrder = new Map(demoIds.map((id, index) => [id, index]));
+const videos = projects.flatMap(resolveVideos)
+  .sort((a, b) => (demoOrder.get(a.id) ?? demoIds.length) - (demoOrder.get(b.id) ?? demoIds.length));
+const [lead, ...more] = await Promise.all(videos.map(async (video) => ({
+  video,
+  duration: formatDuration(video.duration),
+  payload: JSON.stringify(await videoPayload(video)),
+})));
+const searchText = [title, description, ...videos.flatMap((video) => [video.title, video.caption])].filter(Boolean).join(' ');
 ---
 
-<section class="section surgical" id="virtamed" aria-labelledby="virtamed-title">
-  <div class="wrap">
-    <header class="section__head reveal">
-      <p class="eyebrow">VirtaMed · Surgical AI</p>
-      <h2 class="h2" id="virtamed-title">AI alongside the trainee.</h2>
-      <p class="lead">From a suturing coach to a surgical AI proctor and real-time guidance for laparoscopic exercises. Explore all {demos.length} demos from my work at VirtaMed.</p>
+<article
+  class="surgical" id="virtamed" aria-labelledby="virtamed-title"
+  data-card data-id="virtamed" data-category="surgical-ai" data-topics={JSON.stringify(topics)}
+  data-text={searchText} data-has-video={lead ? '1' : '0'}
+>
+  <div class="surgical__intro">
+    <header class="surgical__header">
+      <h3 id="virtamed-title">{title}</h3>
+      <p>{description}</p>
     </header>
-    <ul class="surgical__demos">
-      {demos.map(({ project, video, payload }) => (
-        <li class="surgical__demo reveal">
-          <button class="surgical__watch" type="button" data-video-open data-video={JSON.stringify(payload)} aria-label={`Watch ${video.title}, ${formatDuration(video.duration)}`}>
-            <Image src={video.poster} alt="" widths={[480, 720, 960]} sizes="(min-width: 900px) 370px, (min-width: 600px) 44vw, 90vw" loading="lazy" />
-            <span class="surgical__play"><Icon name="play" /></span>
-            <span class="surgical__duration">{formatDuration(video.duration)}</span>
-          </button>
-          <div class="surgical__copy">
-            <h3>{video.title}</h3>
-            <p>{video.caption}</p>
-            <a class="arrow-link" href={projectHref(project)}>Read the project <Icon name="chevron-right" /></a>
-          </div>
-        </li>
-      ))}
-    </ul>
-    <div class="surgical__projects">
-      <h3 class="h3">The work behind the demos</h3>
-      <ul>
-        {projects.map((project) => <li><a class="chip" href={projectHref(project)}>{project.data.title} <Icon name="chevron-right" /></a></li>)}
-      </ul>
-    </div>
+    {lead && (
+      <button class="surgical__feature" type="button" data-video-open data-video={lead.payload} aria-label={`Watch ${lead.video.title}, ${lead.duration}`}>
+        <Image src={lead.video.poster} alt="" widths={[360, 640, 960, 1280]} sizes="(min-width: 1200px) 640px, (min-width: 700px) 50vw, 90vw" loading="lazy" />
+        <span class="surgical__overlay">
+          <span class="surgical__play"><Icon name="play" /></span>
+          <span>{lead.video.title}</span>
+          <span class="surgical__duration">{lead.duration}</span>
+        </span>
+      </button>
+    )}
   </div>
-</section>
+  {more.length > 0 && (
+    <details class="surgical__more">
+      <summary><Icon name="chevron-right" /> More videos <span class="surgical__count">{more.length}</span></summary>
+      <ul>
+        {more.map(({ video, duration, payload }) => (
+          <li>
+            <button type="button" data-video-open data-video={payload} aria-label={`Watch ${video.title}, ${duration}`}>
+              <Icon name="play" /> <span>{video.title}</span> <span class="surgical__duration">{duration}</span>
+            </button>
+            {video.caption && <p>{video.caption}</p>}
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+</article>
 
 <style>
-  .surgical { border-top: 1px solid var(--line); }
-  .surgical__demos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .surgical__demo { overflow: hidden; border-radius: var(--r-lg); background: var(--tile); }
-  .surgical__watch { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; background: #000; }
-  .surgical__watch :global(img) { width: 100%; height: 100%; object-fit: contain; }
-  .surgical__play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.9); color: #1d1d1f; }
-  .surgical__play :global(svg) { width: 22px; height: 22px; margin-left: 3px; }
-  .surgical__duration { position: absolute; right: 12px; bottom: 12px; padding: 4px 8px; border-radius: 8px; background: rgba(0,0,0,.7); color: white; font-size: 12px; font-variant-numeric: tabular-nums; }
-  .surgical__copy { padding: 22px; }
-  .surgical__copy h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
-  .surgical__copy p { margin-top: 10px; font-size: 15px; color: var(--text-2); }
-  .surgical__copy a { margin-top: 16px; font-size: 15px; }
-  .surgical__projects { margin-top: 40px; }
-  .surgical__projects ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-  .surgical__projects :global(svg) { width: 14px; height: 14px; }
-  @media (max-width: 899px) { .surgical__demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 599px) { .surgical__demos { grid-template-columns: minmax(0, 1fr); } }
+  .surgical {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: clamp(16px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+    view-transition-name: card-virtamed;
+  }
+  .surgical__intro { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 4vw, 56px); }
+  .surgical__header h3 { font-size: clamp(24px, 3vw, 38px); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+  .surgical__header p { max-width: 45ch; margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--text-2); }
+  .surgical__feature { position: relative; width: 100%; overflow: hidden; border-radius: var(--r-md); background: #111; color: #fff; }
+  .surgical__feature :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; }
+  .surgical__overlay {
+    position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 12px;
+    padding: 40px 16px 14px; background: linear-gradient(transparent, rgb(0 0 0 / .90));
+    text-align: left; font-size: 14px; font-weight: 600; line-height: 1.3;
+  }
+  .surgical__play { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 50%; color: #121212; background: #fff; }
+  .surgical__play :global(svg) { width: 15px; height: 15px; }
+  .surgical__duration { margin-inline-start: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .surgical__more { margin-top: 20px; border-top: 1px solid var(--line); }
+  .surgical__more summary { display: flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; padding-top: 4px; list-style: none; color: var(--link); font-size: 15px; font-weight: 600; cursor: pointer; }
+  .surgical__more summary::-webkit-details-marker { display: none; }
+  .surgical__more summary :global(svg) { width: 16px; height: 16px; }
+  .surgical__more[open] summary :global(svg) { transform: rotate(90deg); }
+  .surgical__count { color: var(--text-3); font-size: 13px; }
+  .surgical__more ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 4vw, 48px); list-style: none; }
+  .surgical__more li { padding: 10px 0; border-top: 1px solid var(--line); }
+  .surgical__more li button { display: flex; width: 100%; min-height: 44px; align-items: center; gap: 10px; text-align: start; color: var(--link); font-size: 15px; font-weight: 600; }
+  .surgical__more li button :global(svg) { flex: none; width: 14px; height: 14px; }
+  .surgical__more li button:hover > span:first-of-type, .surgical__more summary:hover { text-decoration: underline; }
+  .surgical__more li p { margin-inline-start: 24px; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+  @media (max-width: 699px) {
+    .surgical__intro, .surgical__more ul { grid-template-columns: minmax(0, 1fr); }
+    .surgical__intro { gap: 18px; }
+    .surgical__header p { font-size: 15px; }
+    .surgical__overlay { gap: 8px; padding: 30px 10px 10px; font-size: 13px; }
+    .surgical__play { width: 32px; height: 32px; }
+  }
 </style>

@@ -3,17 +3,25 @@ import { CATEGORIES, CATEGORY_IDS, TOPICS } from '../data/taxonomy';
 import type { Project } from '../lib/projects';
 import Icon from './Icon.astro';
 import ProjectCard from './ProjectCard.astro';
+import VirtaMed from './VirtaMed.astro';
 
 interface Props {
   projects: Project[];
 }
 
 const { projects } = Astro.props;
-const count = (test: (project: Project) => boolean) => projects.filter(test).length;
+const selected = projects
+  .filter((project) => project.data.featured)
+  .sort((a, b) => a.data.featuredPriority - b.data.featuredPriority);
+const remaining = projects.filter((project) => !project.data.featured);
+const virtamedProjects = projects.filter((project) => project.data.organisation === 'VirtaMed' && project.data.videos.length > 0);
+const virtamedTopics = [...new Set(virtamedProjects.flatMap((project) => project.data.topics))];
+const entries = projects.map(({ data }) => ({ category: data.category, topics: data.topics }));
+if (virtamedProjects.length > 0) entries.push({ category: 'surgical-ai', topics: virtamedTopics });
 const videoCount = projects.reduce((sum, project) => sum + project.data.videos.length, 0);
 
 // Only topics that are in use, most common first.
-const topics = TOPICS.map((topic) => ({ topic, total: count((p) => p.data.topics.includes(topic)) }))
+const topics = TOPICS.map((topic) => ({ topic, total: entries.filter((entry) => entry.topics.includes(topic)).length }))
   .filter((entry) => entry.total > 0)
   .sort((a, b) => b.total - a.total);
 ---
@@ -24,7 +32,7 @@ const topics = TOPICS.map((topic) => ({ topic, total: count((p) => p.data.topics
       <p class="eyebrow">All work</p>
       <h2 class="h2" id="work-title">The full catalog.</h2>
       <p class="lead">
-        {projects.length} projects and {videoCount} videos, from surgical AI to research papers. Narrow them down by area
+        {entries.length} projects and {videoCount} videos, from surgical AI to research papers. Narrow them down by area
         or topic, or search for a method or a tool.
       </p>
     </header>
@@ -35,14 +43,14 @@ const topics = TOPICS.map((topic) => ({ topic, total: count((p) => p.data.topics
           <legend class="sr-only">Area</legend>
           <label>
             <input type="radio" name="cat" value="all" checked />
-            <span>All <b data-cat-count="all">{projects.length}</b></span>
+            <span>All <b data-cat-count="all">{entries.length}</b></span>
           </label>
           {
             CATEGORY_IDS.map((id) => (
               <label>
                 <input type="radio" name="cat" value={id} />
                 <span>
-                  {CATEGORIES[id].label} <b data-cat-count={id}>{count((p) => p.data.category === id)}</b>
+                  {CATEGORIES[id].label} <b data-cat-count={id}>{entries.filter((entry) => entry.category === id).length}</b>
                 </span>
               </label>
             ))
@@ -87,13 +95,15 @@ const topics = TOPICS.map((topic) => ({ topic, total: count((p) => p.data.topics
       </fieldset>
 
       <div class="filters__status">
-        <p data-status aria-live="polite" tabindex="-1">Showing all {projects.length} projects</p>
+        <p data-status aria-live="polite" tabindex="-1">Showing all {entries.length} projects</p>
         <button class="clear" type="reset" data-clear hidden>Clear filters</button>
       </div>
     </form>
 
-    <div class="grid" data-grid data-view="list">
-      {projects.map((project) => <ProjectCard project={project} />)}
+    <div class="grid" id="featured" data-grid data-view="list">
+      {selected.map((project) => <ProjectCard project={project} />)}
+      {virtamedProjects.length > 0 && <VirtaMed projects={virtamedProjects} topics={virtamedTopics} />}
+      {remaining.map((project) => <ProjectCard project={project} />)}
     </div>
 
     <div class="empty" data-empty hidden>

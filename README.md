@@ -33,7 +33,7 @@ Useful fields:
 | `category` | `surgical-ai`, `independent` or `research`. The first row of the catalog filter. |
 | `topics` | The filter chips. Pick from the list in `src/data/taxonomy.ts`; add a new topic there first. |
 | `stack` | Free-form technology keywords. Shown on the project page and matched by search. |
-| `featured` + `order` | Puts the project in the large tiles at the top of the home page. Needs a video. |
+| `featured`, `featuredPriority`, `order` | Featured projects appear first in the catalog with a blue tint. Lower priorities appear first, with `order` breaking ties. |
 | `cover` | Card image for a project without video. `coverFit: contain` keeps a diagram uncropped. |
 | `gallery` | Figures with `alt` text and an optional `caption`. Put the images in `src/assets/projects/<name>/`. |
 | `compare` | A before/after slider (`before`, `after`, and a label for each). |

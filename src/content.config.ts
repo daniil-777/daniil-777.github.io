@@ -24,11 +24,11 @@ const projects = defineCollection({
       sortDate: z.coerce.date(),
       organisation: z.string(),
       role: z.string().optional(),
-      /** Featured projects get the large tiles at the top of the home page. */
+      /** Featured projects appear first in the catalog with a blue tint. */
       featured: z.boolean().default(false),
       /** Base order shared by the catalog and project navigation. */
       order: z.number().default(100),
-      /** Selected work shows prioritized tiles first, then follows the catalog order. */
+      /** Lower numbers lead the featured group. Ties follow the base order. */
       featuredPriority: z.number().int().positive().default(Number.MAX_SAFE_INTEGER),
       /** Filter chips. Must come from TOPICS in src/data/taxonomy.ts. */
       topics: z.array(z.enum(TOPICS)).min(1),
