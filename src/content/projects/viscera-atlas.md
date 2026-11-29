@@ -9,7 +9,7 @@ organisation: Independent project
 featured: true
 featuredPriority: 3
 order: 2
-topics: [Generative AI, 3D, In-browser AI, Medical, Simulation, Synthetic data]
+topics: [Generative AI, 3D, LLM & VLM, In-browser AI, Medical, Simulation, Synthetic data]
 stack: [React, TypeScript, Three.js, Vite, Python, FastAPI, PyTorch, NumPy, Normalizing flows, Finite elements, meshoptimizer, Playwright]
 highlights:
   - value: "24"
