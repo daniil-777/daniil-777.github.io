@@ -158,6 +158,14 @@ describe('documents', () => {
     }
   });
 
+  it('the reader and the homepage dialog open the approved CV revision', () => {
+    const url = manifest[profile.id].pdf + '?v=' + profile.sourceSha256.slice(0, 16);
+    const reader = readFileSync(at('build/cv/index.html'), 'utf8');
+    const home = readFileSync(at('build/index.html'), 'utf8');
+    assert.ok(reader.includes('href="' + url + '"'), 'the reader must link to the current PDF');
+    assert.ok(home.includes('"pdf":' + JSON.stringify(url)), 'the dialog must link to the same PDF');
+  });
+
   it('publications cite documents that exist, each once', () => {
     const cited = publications.map((publication) => publication.document);
     for (const id of cited) assert.ok(ids.includes(id), `a publication cites unknown document "${id}"`);

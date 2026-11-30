@@ -31,6 +31,8 @@ export interface ResolvedDocument extends ManifestEntry {
 const manifest = manifestJson as unknown as Record<string, ManifestEntry>;
 export const profileCv: ResolvedDocument = {
   ...manifest[cvDeclaration.id],
+  // The PDF has a permanent filename. Give every published revision a fresh download URL.
+  pdf: `${manifest[cvDeclaration.id].pdf}?v=${cvDeclaration.sourceSha256.slice(0, 16)}`,
   id: cvDeclaration.id,
   kind: 'cv',
   title: cvDeclaration.title,
