@@ -53,7 +53,7 @@ const APPROVED: Record<string, string> = {
   'camera-pose-patent': 'd2de984650bf25a9fbc9b3597bf9bd063af7071a742a7fb9626ada7fb6f943a5',
   'dynamic-plane-onet-paper': '7f9859f6705a327b0177e5811dec55ee9013906c485a9c3f84c304d1ba051532',
   'loss-landscape-barcodes-paper': '788494ee49ea2ca6aec351d903244bf75e39273ee4e6aa50b131ea31ebb9271b',
-  'public-cv': '6a1bded7590fdb2acd25c4a06a63d781c4b34710c8209653dcaebb9b65a0d218',
+  'public-cv': '265debb6fa1a3d04b2588f8c8e41602a58ca1af370f943b3df7bc8c1fc1e656c',
   // Explicitly authorized upright ETH certificate; cover letter and transcript are excluded.
   'eth-masters-diploma': 'e23233fe8d36a19a2bfb8bcdd08d2d0fa8c2207bda2e2571bdcddc9d83b426fa',
 };
