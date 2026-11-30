@@ -267,15 +267,6 @@ const searchText = [data.title, data.tagline, data.summary, data.organisation, d
     box-shadow: none;
   }
 
-  .card--featured,
-  :global([data-view='list']) .card--featured {
-    background: color-mix(in srgb, var(--accent) 9%, var(--surface));
-  }
-
-  :global([data-view='list']) .card--featured {
-    padding-inline: clamp(10px, 1.8vw, 22px);
-  }
-
   :global([data-view='list']) .card__media {
     aspect-ratio: 16 / 10;
     min-height: 0;

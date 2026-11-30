@@ -40,25 +40,26 @@ async function resetLayout() {
 async function measure() {
   return page(() => {
     const wrap = document.querySelector('#catalog [data-grid]');
-    const canvas = document.createElement('canvas').getContext('2d');
+    function cardBackground(element) {
+      const color = getComputedStyle(element).backgroundColor;
+      if (color === 'rgba(0, 0, 0, 0)' && element.parentElement) return cardBackground(element.parentElement);
+      return color;
+    }
     const sections = [...document.querySelectorAll('main section')];
     const research = sections.findIndex(section => section.id === 'research');
     return {
       view: wrap.dataset.view,
+      theme: getComputedStyle(document.documentElement).colorScheme,
       catalogAfterResearch: research >= 0 && sections[research + 1] === wrap.closest('#catalog'),
       oldSections: !!document.querySelector('section#featured, section#virtamed'),
       gridWidth: wrap.getBoundingClientRect().width,
       overflow: document.documentElement.scrollWidth > innerWidth,
       rows: [...wrap.querySelectorAll(':scope > [data-card]')].map(card => {
         const image = card.querySelector('img');
-        const background = getComputedStyle(card).backgroundColor;
-        canvas.clearRect(0, 0, 1, 1);
-        canvas.fillStyle = background;
-        canvas.fillRect(0, 0, 1, 1);
         return {
           id: card.dataset.id, title: card.querySelector('h3')?.textContent.trim(),
           featured: card.classList.contains('card--featured'),
-          background: [...canvas.getImageData(0, 0, 1, 1).data],
+          background: cardBackground(card),
           width: card.getBoundingClientRect().width,
           image: !!image?.naturalWidth && image.getBoundingClientRect().width > 0,
           imagePath: image?.currentSrc && new URL(image.currentSrc).pathname,
@@ -80,11 +81,10 @@ function checkCatalog(result) {
   assert.deepEqual(result.rows.filter(card => card.id !== 'virtamed').map(card => card.id).sort(), projectIds);
   assert.equal(result.rows.length, projectIds.length + 1);
   assert.ok(Math.abs(result.gridWidth - result.rows[selected.length].width) < 2, 'VirtaMed should occupy a full row');
-  const plain = result.rows[selected.length + 1].background;
-  for (const card of result.rows.filter(card => card.featured)) {
-    const [red, green, blue, alpha] = card.background;
-    assert.ok(alpha > 0 && blue > red && blue >= green, `Expected a blue background on ${card.id}`);
-    assert.notDeepEqual(card.background, plain);
+  const regular = result.rows.find(card => !card.featured && card.id !== 'virtamed');
+  for (const card of result.rows) {
+    if (result.theme === 'light') assert.equal(card.background, 'rgb(255, 255, 255)', `Expected white on ${card.id}`);
+    if (card.featured) assert.equal(card.background, regular.background, `Unexpected highlight on ${card.id}`);
   }
   assert.ok(result.rows.filter(card => card.id !== 'virtamed').every(card => card.image), 'Every project thumbnail renders');
 }
@@ -150,7 +150,10 @@ try {
     addEventListener('error',e=>window.__selectedErrors.push(e.message));
     addEventListener('unhandledrejection',e=>window.__selectedErrors.push(String(e.reason)));
     addEventListener('securitypolicyviolation',e=>window.__selectedErrors.push('CSP: '+e.blockedURI));` });
-  await browser.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await browser.send('Emulation.setEmulatedMedia', { features: [
+    { name: 'prefers-reduced-motion', value: 'reduce' },
+    { name: 'prefers-color-scheme', value: 'light' },
+  ] });
   if (baseline) {
     await navigate(baseline);
     const before = await page(() => [...document.querySelectorAll('#catalog [data-card]')].map(card => card.dataset.id));
@@ -236,7 +239,7 @@ try {
   }
   await writeFile(join(output, 'report.json'), JSON.stringify({ base, baseline: baseline ?? null, checks, passed: true,
     translations,
-    scope: 'Responsive consolidated catalog, unique project entries, selection colors, layout, filters, video demos and navigation.' }, null, 2));
+    scope: 'Responsive consolidated catalog, unique project entries, card backgrounds, layout, filters, video demos and navigation.' }, null, 2));
   console.log(JSON.stringify({ passed: true, widths: checks.map(check => check.width), output }));
 } finally {
   await browser.close();

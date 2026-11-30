@@ -24,7 +24,7 @@ const projects = defineCollection({
       sortDate: z.coerce.date(),
       organisation: z.string(),
       role: z.string().optional(),
-      /** Featured projects appear first in the catalog with a blue tint. */
+      /** Featured projects appear first in the catalog. */
       featured: z.boolean().default(false),
       /** Base order shared by the catalog and project navigation. */
       order: z.number().default(100),
