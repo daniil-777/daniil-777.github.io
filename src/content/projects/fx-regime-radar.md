@@ -20,8 +20,8 @@ highlights:
   - value: 391 + 87
     label: Python and Rust tests, run on every push
 links:
-  - label: Open the live app
-    href: https://fx-regime-radar.fly.dev/
+  - label: Live demo
+    href: https://daniil-777.github.io/fx-regime-radar/
     kind: live
   - label: Source on GitHub
     href: https://github.com/daniil-777/fx-regime-radar

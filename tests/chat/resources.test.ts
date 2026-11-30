@@ -25,7 +25,7 @@ describe('public resource validation', () => {
   it('accepts root-relative files and known public HTTPS origins', () => {
     assert.ok(resources.every(safeResource));
     assert.ok(safeResource({ ...resources[0], url: 'https://demtsev.com/documents/cv.pdf' }));
-    assert.ok(safeResource({ ...resources[4], url: 'https://fx-regime-radar.fly.dev/' }));
+    assert.ok(safeResource({ ...resources[4], url: 'https://daniil-777.github.io/fx-regime-radar/' }));
   });
   it('rejects dangerous, deceptive, and private-path URLs', () => {
     for (const url of ['//evil.example/a', 'javascript:alert(1)', 'data:text/html,x', 'http://github.com/daniil-777', 'https://github.com.evil.example/a', 'https://github.com@evil.example/a', 'https://user:secret@github.com/a', 'https://github.com:8080/a', '/work/../CV/private.pdf', '/work/%2e%2e/CV/private.pdf', '/work/%252e%252e/CV/private.pdf', '/work/%2e%2e%2fCV/private.pdf', '/\\evil.example/a', '/%5cevil.example/a', '/%00evil', ' https://github.com/a', '/bad%escape']) {

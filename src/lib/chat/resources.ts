@@ -18,7 +18,7 @@ const KINDS = new Set<Resource['kind']>(['cv', 'video', 'project', 'demo', 'code
 const HOSTS = new Set([
   'demtsev.com', 'www.demtsev.com', 'cueveris.demtsev.com', 'github.com', 'daniil-777.github.io',
   'linkedin.com', 'www.linkedin.com', 'scholar.google.com', 'arxiv.org',
-  'patents.google.com', 'cadd.ethz.ch', 'fx-regime-radar.fly.dev',
+  'patents.google.com', 'cadd.ethz.ch',
   'doi.org', 'openaccess.thecvf.com',
 ]);
 const cleanText = (value: unknown, max: number): value is string =>
