@@ -191,11 +191,16 @@ for (const file of files.filter((name) => /\.(html|json|xml|txt|js|css|svg)$/.te
   // Each stripped tag leaves a space, so runs of spaces are collapsed: otherwise neighbouring elements,
   // such as one card's "2:46" and the next card's "9 videos", read as a single long number.
   let prose = /\.(js|css|svg)$/.test(file) ? null : content.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[^>]*data-watch-dial[\s\S]*?<\/svg>|<[^>]+>/g, ' ').replace(/ {2,}/g, ' ');
-  // Watch telemetry contains legitimate integer byte counts, seeds and training
-  // steps. Its string fields still receive the same privacy scan as all prose.
-  if (/^watch\/(?:plane|language)\/.*\.json$/.test(file)) {
+  // Watch telemetry and GenEuclidean molecular complex catalogs contain legitimate
+  // integer counts, embedded RDKit SVGs, and V2000 MOL/PDB coordinate lines; their prose strings still receive the full scan.
+  if (/^(?:watch\/(?:plane|language)|geneuclidean\/data)\/.*\.json$/.test(file)) {
     const strings = [];
-    const visit = value => { if (typeof value === 'string') strings.push(value); else if (value && typeof value === 'object') Object.values(value).forEach(visit); };
+    const visit = value => {
+      if (typeof value === 'string') {
+        if (value.includes('0999 V2000')) return;
+        strings.push(value.replace(/<svg[\s\S]*?<\/svg>/gi, '').replace(/^(?:ATOM|HETATM|CONECT|TER)\b.*$/gm, ''));
+      } else if (value && typeof value === 'object') Object.values(value).forEach(visit);
+    };
     visit(JSON.parse(content)); prose = strings.join('\n');
   }
   // Minified third-party code is full of short path-like strings ("dist/", "me/"); there only the unmistakable names count.
