@@ -340,7 +340,9 @@ export async function buildKb(source: KbSource, built: string, embedding: Kb['em
 export const PHONE = /(?<![\w/.-])\+?\d[\d ()-]{7,}\d(?![\w/])/;
 export const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
 const PRIVATE_PATH = /(?<![\w/])(?:CV|ETH|MIPT|Amgen|VirtaMed|me|docs|dist)\/[\w.-]/;
-const MEDIA_FILE = /\S+\.(?:mov|mp4|pdf)\b/gi;
+// Match from the start of each whitespace-delimited token. Retrying every
+// suffix of Studio's large escaped data tables made the Pages scan quadratic.
+const MEDIA_FILE = /(?<!\S)\S+\.(?:mov|mp4|pdf)\b/gi;
 /** Long digit runs that are known to be public. */
 const ALLOWED_NUMBERS = /WO2023186262A1|\b(?:19|20)\d{2}\b/g;
 

@@ -172,6 +172,18 @@ describe('privacy', () => {
     });
   }
 
+  it('scans long Studio resource tables and still checks adjacent media paths', () => {
+    const table = '12\\t34\\n'.repeat(25_000);
+    assert.deepEqual(privacyProblems(table), []);
+    for (const suffix of ['.PDF', '.mp4?start=10', '.mov#clip']) {
+      for (const gap of ['', ' ', '\t', '\n']) {
+        const text = table + gap + 'file' + suffix;
+        assert.ok(privacyProblems(text).some(p => p.includes('media or PDF')));
+      }
+    }
+    assert.deepEqual(privacyProblems(table + '\n/papers/example.pdf'), []);
+  });
+
   it('rejects empty text, template leaks, long chunks, duplicate ids and off-site URLs', () => {
     assert.throws(() => assertPublic({ chunks: [chunk({ text: ' ' })] }));
     assert.throws(() => assertPublic({ chunks: [chunk({ text: 'Role: undefined.' })] }));
