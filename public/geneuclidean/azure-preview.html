@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Azure ML · GenEuclidean Copilot preview</title>
+<style>
+:root{--ink:#162238;--muted:#52637b;--bg:#f3f6fb;--surface:#fff;--line:#dce4f0;--accent:#1556be;--action:#1157c8;--wash:#eaf2ff;--positive:#146343;--mint:#e2f7ed;--low:#f6f8fc;--warn:#8e4214;--sand:#fff0dc;--shadow:0 8px 25px #132f7006,0 1px 3px #18365706;font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);color-scheme:light}
+:root.dark{--ink:#eef3ff;--muted:#aebfd6;--bg:#101521;--surface:#171f2e;--line:#35445d;--accent:#99c4ff;--action:#215fc4;--wash:#213755;--positive:#80ecc1;--mint:#173b35;--low:#202a3d;--warn:#ffe0af;--sand:#4d3322;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}body,h1,h2,h3,p,dd,dl{margin:0}body{font-size:.9rem}button,select,input{font:inherit;accent-color:var(--action)}button,select{color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:11px;min-height:41px;cursor:pointer;font-weight:600}select{padding:0 26px 0 10px;min-width:0;max-width:100%;font-size:.84rem}button{padding:8px 14px}button:hover,select:hover{border-color:var(--accent)}button:disabled,select:disabled{cursor:default;opacity:.65}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}svg{display:block;flex:none}h1{font-size:clamp(1.65rem,4vw,2.12rem);letter-spacing:-.05em;line-height:1.15}h2{letter-spacing:-.035em;font-size:1.18rem}h3{font-size:.94rem;letter-spacing:-.02em}small,.small,dt,footer{color:var(--muted);font-size:.795rem}small{display:block}label{font-weight:620}.row,.pair,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pair{justify-content:space-between}.brand{font-size:1.14rem;font-weight:690;letter-spacing:-.04em}.brand svg{background:linear-gradient(125deg,#0577e9,#5f53e7);color:white;border-radius:11px;padding:6px}.divider{height:21px;width:1px;background:var(--line);margin:0 8px}.crumb{font-size:.85rem;color:var(--muted);font-weight:580;letter-spacing:-.01em}header{background:var(--surface);border-bottom:1px solid var(--line)}header>div,main{width:min(calc(100% - 48px),1050px);margin:auto}header>div{min-height:68px}main{padding:31px 0 24px}.tag{padding:6px 11px;background:var(--wash);color:var(--accent);font-size:.74rem;font-weight:650;border-radius:99px;display:inline-flex;align-items:center;gap:6px}.tag:before{content:"";background:currentColor;width:6px;height:6px;border-radius:50%}.yes{background:var(--mint);color:var(--positive)}.warn{background:var(--sand);color:var(--warn)}
+#toolbar{margin-bottom:18px}.eyebrow{font-size:.69rem;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700;margin-bottom:6px}.scene{gap:8px}.scene label{font-size:.76rem;color:var(--muted)}.scene button{font-size:.8rem}.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr);gap:18px;align-items:start}.card{background:var(--surface);padding:24px;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}.stack{display:grid;gap:16px;min-width:0}.cloudIcon{border-radius:14px;background:var(--wash);color:var(--accent);padding:11px}.head{display:flex;align-items:center;gap:12px}.head>div{flex:1;min-width:128px}.inset{background:var(--low);border-radius:14px;padding:15px}.inset p{margin-top:4px}.line{height:1px;background:var(--line)}
+.field{display:grid;gap:7px;font-size:.84rem}.field select{width:100%}.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.region{font-weight:650}input[type=range]{width:100%;margin:5px 0 1px;cursor:pointer}.time{color:var(--accent);font-weight:700}.amount{font-size:2.35rem;font-weight:670;letter-spacing:-.05em;line-height:1.14;font-variant-numeric:tabular-nums}.amountline{display:flex;gap:9px;align-items:baseline}.hero{position:relative;background:#102a50;color:#f8fbff;overflow:hidden;border-radius:17px;padding:20px}.hero small{color:#cadbf2}.hero .eyebrow{color:#a5cffd}.hero svg{position:absolute;right:0;top:0;opacity:.68;max-width:47%;height:100%;pointer-events:none}.hero>div,.hero>small{position:relative}.hero small{margin-top:8px;max-width:95%}
+dl{display:grid;gap:12px}.kv{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.kv dd{text-align:right;font-weight:600;font-size:.83rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}dt{flex:none}button.primary{background:var(--action);color:#fff;border-color:transparent}button.primary:enabled:hover{filter:brightness(1.1)}button.full{width:100%;min-height:46px;font-size:.9rem;border-radius:14px}button.danger{color:var(--warn);background:var(--sand)}.notice{background:var(--sand);color:var(--warn);font-size:.82rem;padding:12px 14px;border-radius:13px;line-height:1.5}.flash{background:var(--mint);color:var(--positive)}.privacy{display:flex;gap:8px;align-items:flex-start}.privacy svg{color:var(--positive);margin-top:1px}
+.summary{padding:20px}.summary .small{line-height:1.52}summary{color:var(--accent);cursor:pointer;font-weight:620;font-size:.81rem}details p{margin-top:7px}footer{padding:18px 3px;font-size:.76rem}footer strong{color:var(--ink)}.guide{margin-top:18px;padding:17px 21px}.guide p{margin-top:6px}.guide small{line-height:1.55}
+dialog{max-width:min(430px,calc(100vw - 25px));width:100%;border:1px solid var(--line);color:var(--ink);background:var(--surface);border-radius:21px;padding:24px;box-shadow:0 24px 140px #0a153346}dialog::backdrop{background:#07162f66;backdrop-filter:blur(4px)}dialog .actions{justify-content:flex-end}dialog .actions button{flex:auto}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{flex-grow:1;font-size:.84rem}#state{color:var(--accent);font-size:1.45rem;font-weight:680;letter-spacing:-.04em}#runId{font-family:ui-monospace,monospace;font-size:.79rem}#steps{list-style:none;display:grid;gap:5px;padding:0;margin:0}#steps li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;color:var(--muted);font-size:.84rem}#steps li.current{background:var(--wash);color:var(--accent);font-weight:650}#steps li.past{color:var(--positive)}.dot{height:23px;width:23px;display:grid;place-content:center;border:1px solid currentColor;border-radius:50%;font-size:.74rem}.current .dot{background:var(--action);color:white}.past .dot{background:var(--mint);border-color:transparent}#events{line-height:1.66;font-family:ui-monospace,monospace;font-size:.75rem;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}.fit{padding:12px 0 0;font-size:.76rem;color:var(--muted);text-align:center}
+.embedded,.embedded body{background:transparent}.embedded header,.embedded .title,.embedded .guide,.embedded footer{display:none}.embedded main{width:100%;padding:0}.embedded #toolbar{margin-bottom:11px}.embedded .grid{grid-template-columns:1fr}.embedded .card{border-radius:16px;padding:16px}.embedded .stack{gap:12px}.embedded .scene{justify-content:space-between;flex:1}.embedded .head{flex-wrap:wrap}.embedded .grid{gap:12px}.embedded .hero{padding:15px}.embedded .amount{font-size:1.85rem}.embedded .panelonly{display:flex!important}.embedded h2{font-size:1rem}
+@media(max-width:815px){.grid{grid-template-columns:1fr}main,header>div{width:min(100% - 30px,600px)}main{padding:21px 0}#toolbar{align-items:flex-start;gap:14px}.scene{flex-wrap:wrap}.card{padding:18px}.head{flex-wrap:wrap}.crumb,.divider{display:none}header .tag{font-size:.69rem}.brand{font-size:1.03rem}.head .tag{margin-left:auto}.kv{flex-wrap:wrap;gap:4px}.head>div{min-width:116px}dialog{padding:18px}}
+@media(max-width:460px){.columns{grid-template-columns:1fr}.brand svg{width:30px;height:30px}.brand{gap:6px}header>div{gap:6px;padding:12px 0}.card{padding:15px}.stack{gap:14px}.guide{padding:16px}.scene label{flex-basis:100%}.scene select{flex:1}.hero{padding:16px}.amount{font-size:2rem}.head .tag{margin-left:0}.head svg{width:40px;height:40px}.scene button{padding:8px 11px}.kv dt{flex:auto}.kv dd{max-width:65%}#state{font-size:1.3rem}.privacy{font-size:.78rem}}
+@media (prefers-reduced-motion:no-preference){button{transition:background-color .16s,filter .16s,border-color .16s}}
+@media(min-width:660px){
+ .embedded .grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ .embedded .columns{grid-template-columns:1fr}
+ .embedded .head{gap:9px}.embedded .head svg{width:34px;height:34px;padding:6px}.embedded .head .tag{margin-left:0;font-size:.69rem}
+ .embedded .head small,.embedded .small,.embedded small,.embedded .kv dd,.embedded dt{font-size:.76rem}
+ .embedded .field{gap:4px}.embedded .field select{min-height:37px}
+ .embedded .guide{display:none}
+ .embedded #toolbar{position:relative;padding-left:195px;gap:10px;margin-bottom:14px}
+ .embedded .scene{justify-content:flex-end}.embedded .scene button,.embedded .scene select{font-size:.78rem;min-height:36px}
+ .embedded .panelonly{position:absolute;top:4px;left:0}
+ .embedded #steps li{padding:7px}
+}
+.embedded .card{align-content:start}.embedded .summary{gap:15px}
+
+.workbar{margin:0 0 16px;gap:10px}.workbar nav{display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:4px;max-width:100%;flex-wrap:wrap}
+.workbar button{font-size:.8rem;background:transparent;border:0;border-radius:10px;min-height:34px;padding:5px 13px;color:var(--muted)}
+.workbar button[aria-pressed=true],.workbar button:hover{background:var(--wash);color:var(--accent)}
+.workbar small{font-weight:600}.embedded .workbar{margin-bottom:10px}.embedded .workbar button{font-size:.77rem;padding:6px 9px}
+#team .metric{flex:1 1 112px;min-width:0}.metric b{display:block;font-size:1.21rem;font-variant-numeric:tabular-nums}.jobrow{display:flex;flex-wrap:wrap;align-items:center;gap:11px;border-top:1px solid var(--line);padding:14px 0 0}.jobrow .record{flex:1 1 190px;min-width:0}.jobrow label,.jobrow button,#team button{font-size:.79rem}.jobrow small{overflow-wrap:anywhere}.record strong{line-height:1.6}.jobrow label{display:flex;align-items:center;gap:7px}.jobrow input{width:17px;height:17px}
+#teamIntro p{margin:6px 0 14px}#team .stack{gap:12px}#audit{display:grid;gap:7px}#audit div{border-left:3px solid var(--line);padding-left:10px}#compare .kv{flex-wrap:wrap}.twovalues{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow-wrap:anywhere}.twovalues b{font-size:.89rem}.twovalues small{margin-top:4px}
+@media(max-width:490px){.workbar nav{flex:1 0 100%;justify-content:space-between}.workbar button,.embedded .workbar button{font-size:.72rem;padding:6px 5px}.workbar small{font-size:.75rem}.jobrow .record{flex-basis:100%}.jobrow{gap:8px}.metric b{font-size:1rem}#team .metric{flex-basis:96px}.embedded .panelonly{margin-bottom:6px!important}}
+.embedded body{padding:4px 6px 10px;overflow-wrap:anywhere}
+.embedded #toolbar{padding-left:0;margin-bottom:10px}
+.embedded .panelonly{display:none!important}
+.embedded .scene{justify-content:flex-start;flex-wrap:wrap}
+@media(max-width:490px){.embedded .scene select{min-width:0}.embedded .scene label{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div class="pair"><div class="brand"><svg viewBox="0 0 26 26" width="35" height="35" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="13" cy="13" r="10" stroke-dasharray="16 5 20 5 12 5"/><circle cx="13" cy="13" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="6" cy="20" r="2"/></svg>GenEuclidean<span class="divider"></span><span class="crumb">Autonomous pipeline</span></div><span class="tag">Preview · No charges</span></div></header>
+<main>
+<div class="pair" id="toolbar"><div class="title"><div class="eyebrow">Execution runtime &nbsp;/&nbsp; Copilot</div><h1>Run on Azure</h1></div><div class="row scene"><label for="scenario">Preview scenario</label><select id="scenario">
+<option value="ok">Approved user</option><option value="login">Signed out</option><option value="denied">Access denied</option><option value="quota">No GPU quota</option><option value="output">Missing results</option></select><button id="reset" type="button">Reset</button></div></div>
+<div class="row panelonly" style="display:none;margin-bottom:10px"><span class="tag">Interactive preview · No charges</span></div>
+<div class="pair workbar">
+<nav aria-label="Azure workspace"><button type="button" id="runner" aria-pressed="true">Run setup</button><button type="button" id="history" aria-pressed="false">My runs</button><button type="button" id="owner" aria-pressed="false">Owner preview</button></nav>
+<small id="allowance" aria-live="polite"></small></div>
+<section class="card stack" id="team" hidden aria-label="Run history and project settings">
+<div id="teamIntro"></div>
+<div id="historyRows" class="stack"></div>
+<div id="compare" class="inset stack" hidden></div>
+<div id="policy" class="stack" hidden>
+<div class="row"><label for="cap">Monthly compute allowance</label><select id="cap"><option value="10">$10</option><option value="50">$50</option><option value="100">$100</option><option value="200">$200</option></select><button id="pause">Pause new runs</button></div>
+<p class="small" id="paused" role="status"></p>
+<div class="line"></div>
+<div class="pair"><div><h3>Project membership</h3><small>Example researcher · Own runs only</small></div><button id="accessToggle">Revoke run access</button></div>
+<p class="small">In production a project owner manages membership in Microsoft Entra. Removing access blocks further actions. It does not stop a running job.</p>
+<div class="line"></div><div class="pair"><h3>Project activity</h3><button id="export">Export demo ledger</button></div>
+<div id="audit" class="small"></div>
+</div>
+</section>
+<div class="grid" id="work">
+<section class="card stack" aria-labelledby="workspace">
+<div class="head"><svg class="cloudIcon" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M16 19h1a5 5 0 1 0-.2-10A7 7 0 1 0 4 17"/><path d="M11 21v-9m-4 4 4-4 4 4"/></svg><div><h2 id="workspace">Azure Machine Learning</h2><small>GenEuclidean · Project subscription</small></div><span class="tag yes" id="user">Approved</span></div>
+<div class="line"></div>
+<div id="access" class="stack" hidden><h3 id="accessTitle"></h3><p id="accessInfo" class="small"></p><button type="button" class="primary" id="signin">Simulate Microsoft sign-in</button></div>
+<div id="settings" class="stack">
+<div class="field"><label for="template">Approved experiment</label><select id="template"><option value="check">GPU compatibility check · v1</option><option value="vision">Vision training benchmark · v2</option></select><small id="description"></small></div>
+<div class="columns"><div class="field"><label for="region">Project region</label><select id="region"><option value="ch">Switzerland North</option><option value="we">West Europe</option><option value="ne">North Europe</option></select></div>
+<div class="field"><label for="sku">Compute profile</label><select id="sku"><option value="a">A100 · 80 GB</option><option id="t4" value="t">T4 · 16 GB</option></select></div></div>
+<small id="regionNote">Compare example regions. An administrator sets the production region.</small>
+<div class="field"><div class="pair"><label for="hours">Run timeout</label><output class="time" id="duration" for="hours">2 hours</output></div><input id="hours" type="range" min="1" max="8" value="2" step="1"><div class="pair small"><span>1 hour</span><span>8 hours</span></div></div>
+<div class="line"></div>
+<div class="privacy small"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><strong>Synthetic input only.</strong> This simulation does not read your prompt or lab documents. No job is submitted to Azure.</div></div></div>
+<div id="monitor" class="stack" hidden>
+<div><div class="pair"><span id="runId"></span><span class="tag" id="live">Simulation</span></div><div id="state" role="status"></div><p class="small" id="explain"></p></div>
+<ol id="steps" aria-label="Simulated job stages"></ol>
+<div class="actions"><button id="next" class="primary">Next event</button><button id="disconnect">Disconnect</button><button class="danger" id="cancel">Cancel run</button></div>
+<details><summary>Simulated event log</summary><div id="events"></div></details>
+</div>
+</section>
+<aside class="card summary stack" aria-label="Cost review">
+<div class="hero">
+<svg width="175" height="135" viewBox="0 0 175 135" aria-hidden="true" fill="none" stroke="#69c5ff" stroke-width="1"><defs><pattern id="p" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r=".85" fill="#92baf7" stroke="none"/></pattern></defs><path fill="url(#p)" stroke="none" d="M15 0h160v135H15z"/><g transform="translate(33 4)"><path fill="#1b5190" d="M13 77l52-27 52 27v11l-52 27-52-27z"/><path fill="#1b6eb1" d="M13 77l52-27 52 27-52 27z"/><path d="M65 104v11M13 58l52-27 52 27v11L65 96 13 69z" fill="#1d579d"/><path fill="#2374c4" d="M13 58l52-27 52 27-52 27z"/><path fill="#2778c8" d="M13 39l52-27 52 27v11L65 77 13 50z"/><path fill="#328add" d="M13 39l52-27 52 27-52 27z"/><path stroke="#cffaff" d="M37 39l28-15 28 15-28 15zM65 66v11m0 8v11"/><circle cx="65" cy="39" r="4" fill="#adf7ff"/></g></svg>
+<div class="eyebrow" id="priceLabel">Compute estimate</div><div class="amountline"><strong class="amount" id="price">$10.50</strong><span>USD</span></div><small id="math"></small></div>
+<dl><div class="kv"><dt>Hardware</dt><dd id="gpu"></dd></div><div class="kv"><dt>Location</dt><dd id="place"></dd></div><div class="kv"><dt>Billing</dt><dd>Project · 1 node</dd></div><div class="kv"><dt>Quota</dt><dd id="quota"></dd></div><div class="kv"><dt>Proposed reservation</dt><dd id="reserve"></dd></div></dl>
+<p id="notice" role="status" class="notice" hidden></p>
+<div id="decision"><button class="primary full" id="review">Review run →</button><div class="fit">No Azure account required for this simulation</div></div>
+<div class="actions" id="finished" hidden><button class="primary" id="download">Save demo receipt</button><button id="again">New run</button></div>
+<small id="costNote">The reservation includes 15 extra minutes for setup and idle time. Storage, networking, tax and additional node time can increase the bill.</small>
+<details><summary>Rate and assumptions</summary><p class="small" id="rate"></p><p class="small">Illustrative Linux rates in USD. Check project pricing, quota and capacity before running a real job. The preview uses example regions and never changes a real workspace.</p></details>
+</aside></div>
+<div class="card guide"><h3>Try the full workflow</h3><small>Review a run, then advance the simulated job with <strong>Next event</strong>. Disconnect or reload to test recovery. Compare sample runs in <strong>My runs</strong>. Switch to <strong>Owner preview</strong> to pause submissions, change the example allowance or revoke access.</small></div>
+<footer><strong>Design preview.</strong> All access, status and results are simulated. The demo stores its settings and example history in this tab. Reset restores the initial examples.</footer>
+</main>
+<dialog id="confirm" aria-labelledby="modalTitle"><div class="stack"><div class="eyebrow">Simulation · No charges</div><h2 id="modalTitle"></h2><p class="small" id="modalInfo"></p><div id="modalDetails" class="inset small"></div><div class="actions"><button id="back">Back</button><button id="accept" class="primary">Simulate submission</button></div></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const key='ge.azure.preview.v2';
+const embedded=new URLSearchParams(location.search).has('panel');
+const root=document.documentElement;
+root.classList.toggle('embedded',embedded);
+const theme=()=>root.classList.toggle('dark',embedded
+  ? new URLSearchParams(location.search).get('theme')==='dark'
+  : matchMedia('(prefers-color-scheme:dark)').matches);
+theme();
+if(!embedded)matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+const prices={ch:{a:5.252},we:{a:4.775,t:.658},ne:{a:4.408,t:.587}};
+const machines={a:'Standard_NC24ads_A100_v4',t:'Standard_NC4as_T4_v3'};
+const stages=['Queued','Preparing compute','Running','Verifying outputs','Completed'];
+const help=[
+ 'The project has accepted the request. Azure capacity may still be unavailable.',
+ 'The node is starting. No training progress has been reported.',
+ 'The example job is running. Advance to inspect the next event.',
+ 'The job ended. Check the returned files before showing success.',
+ 'The example receipt is ready. No model ran and no GPU was billed.'];
+const titleFor=template=>template==='check'?'GPU compatibility check · v1':'Vision training benchmark · v2';
+const places={ch:'Switzerland North',we:'West Europe',ne:'North Europe'};
+const profile=k=>k==='a'?'A100':'T4';
+const rateFor=record=>prices[record.region][record.sku];
+const cash=amount=>'$'+(Math.round((amount+Number.EPSILON)*100)/100).toFixed(2);
+const hold=job=>Math.ceil(rateFor(job)*(job.hours+.25)*100)/100;
+const records=()=>s.records;
+const budget=()=>{
+ const spent=records().reduce((sum,j)=>sum+j.cost,0);
+ const pending=s.job&&!s.job.archived?hold(s):0;
+ return {spent,pending,free:Math.max(0,s.cap-spent-pending)};
+};
+const historyExample=(id,mins)=>({id,template:'vision',region:'ch',sku:'a',hours:1,minutes:mins,cost:5.252*mins/60,status:'Completed',input:'synthetic-images-v1'});
+const initial=()=>({scenario:'ok',region:'ch',sku:'a',hours:2,template:'check',job:null,view:'runner',cap:50,paused:false,revoked:false,
+ records:[historyExample('DEMO-002',36),historyExample('DEMO-001',48)],activity:['Two sample receipts recorded','Researcher access approved']});
+let comparison=[];
+function audit(text){s.activity.unshift(text)}
+function newEl(tag,txt,cl){const node=document.createElement(tag);node.textContent=txt;if(cl)node.className=cl;return node}
+function pivot(view){s.view=view;comparison=[];render();$(view).focus({preventScroll:true});if(embedded)window.scrollTo(0,0)}
+function exportJson(name,data){
+ const a=document.createElement('a');a.download=name+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function compare(){
+ const rows=records().filter(r=>comparison.includes(r.id));const panel=$('compare');
+ panel.replaceChildren();panel.hidden=!rows.length;if(!rows.length)return;
+ if(rows.length<2){panel.textContent='Choose a second completed example to compare.';return}
+ const [a,b]=rows;
+ const compatible=a.template===b.template&&a.input===b.input;
+ panel.append(newEl('h3',compatible?'Run comparison · illustrative':'Different experiments'));
+ const boxes=newEl('div','','twovalues');
+ for(const r of rows){
+  const box=newEl('div','');box.append(newEl('b',r.id),newEl('small',profile(r.sku)+' · '+places[r.region]),newEl('small',r.minutes+' example VM-min · '+cash(r.cost)));
+  boxes.append(box);
+ }
+ panel.append(boxes);
+ panel.append(newEl('p',compatible?'Same template and input version. The difference is '+Math.abs(a.minutes-b.minutes)+' VM-min and '+cash(Math.abs(a.cost-b.cost))+'. These times are examples only.':'Template or input versions differ. Matching runs are required for a meaningful comparison.','small'));
+}
+function drawTeam(access){
+ const owner=s.view==='owner',history=s.view==='history';
+ const {spent,pending,free}=budget();
+ $('team').hidden=s.view==='runner';$('work').hidden=s.view!=='runner';
+ $('runner').textContent=s.job?'Current run':'Run setup';
+ for(const view of ['runner','owner','history'])$(view).setAttribute('aria-pressed',String(s.view===view));
+ $('allowance').textContent=access&&!owner?'Project access required':cash(free)+' available · '+cash(s.cap)+' monthly demo budget';
+ if(!owner&&!history)return;
+ const intro=$('teamIntro'),rows=$('historyRows');intro.replaceChildren();rows.replaceChildren();
+ $('compare').hidden=true;$('policy').hidden=!owner;rows.hidden=!history;
+ if(history&&access){intro.append(newEl('h2','Run history unavailable'),newEl('p','The researcher needs project access. Switch to the approved scenario or restore access in Owner preview.','small'));return}
+ intro.append(newEl('h2',owner?'Project controls · Owner simulation':'My runs'),newEl('p',owner?'Project-funded workspace · Example month · 1 active job allowed. Only owners would see these controls in production.':'Example records for this researcher. Compare two finished runs, or reuse their settings for a new review.','small'));
+ if(owner){
+  const stats=newEl('div','','row inset');
+  for(const [label,n] of [['Example use',spent],['Reserved',pending],['Available',free]]){const metric=newEl('div','','metric');metric.append(newEl('small',label),newEl('b',cash(n)));stats.append(metric)}
+  intro.append(stats);
+  $('cap').value=String(s.cap);
+  $('pause').textContent=s.paused?'Resume submissions':'Pause new runs';
+  $('paused').textContent=s.paused?'New submissions are paused. Existing work continues.':'The app checks this allowance before accepting work. Azure billing can exceed it.';
+  $('accessToggle').textContent=s.revoked?'Restore run access':'Revoke run access';
+  $('audit').replaceChildren(...s.activity.slice(0,10).map(item=>newEl('div',item)));
+  return;
+ }
+ if(s.job&&!s.job.archived){
+  const current=newEl('div','','pair inset');const btn=newEl('button','View run');btn.onclick=()=>pivot('runner');current.append(newEl('b',s.job.id+' · '+statusOf(s.job)),btn);rows.append(current);
+ }
+ for(const j of records()){
+  const row=newEl('div','','jobrow'),record=newEl('div','','record');
+  record.append(newEl('strong',titleFor(j.template)),newEl('small',j.id+' · '+j.status+' · '+profile(j.sku)+' · '+places[j.region]),newEl('small',j.input+' · '+j.minutes+' example VM-min · '+cash(j.cost)));
+  row.append(record);
+  if(j.status==='Completed'){
+    const label=newEl('label','Compare');const box=newEl('input','');box.type='checkbox';box.checked=comparison.includes(j.id);box.setAttribute('aria-label','Compare '+j.id);
+    box.onchange=()=>{comparison=comparison.filter(id=>id!==j.id);if(box.checked)comparison=[...comparison,j.id].slice(-2);for(const c of rows.querySelectorAll('input'))c.checked=comparison.includes(c.value);compare()};
+    box.value=j.id;label.prepend(box);row.append(label);
+  }
+  const reuse=newEl('button','Reuse setup');reuse.disabled=!!s.job&&!s.job.archived;
+  reuse.onclick=()=>{Object.assign(s,{job:null,region:j.region,sku:j.sku,template:j.template,hours:j.hours,scenario:'ok'});pivot('runner')};
+  row.append(reuse);rows.append(row);
+ }
+ compare();
+}
+for(const view of ['runner','history','owner'])$(view).onclick=()=>pivot(view);
+$('cap').onchange=e=>{s.cap=Number(e.target.value);audit('Monthly example allowance set to '+cash(s.cap));render()};
+$('pause').onclick=()=>{s.paused=!s.paused;audit(s.paused?'Owner paused new submissions':'Owner restored submissions');render()};
+$('accessToggle').onclick=()=>{s.revoked=!s.revoked;audit(s.revoked?'Owner revoked researcher access':'Owner restored researcher access');render()};
+$('export').onclick=()=>exportJson('copilot-project-demo',{simulation:true,billable:false,monthlyAllowanceUSD:s.cap,budget:budget(),activity:s.activity,examples:records()});
+$('template').onchange=e=>{s.template=e.target.value;render()};
+function archive(){
+ const j=s.job;
+ if(!j||j.archived)return;
+ const minutes=j.cancelled?3:s.template==='check'?7:39;
+ const receipt={id:j.id,template:s.template,input:s.template==='check'?'synthetic-check-v1':'synthetic-images-v1',region:s.region,sku:s.sku,hours:s.hours,status:statusOf(j),minutes,cost:rateFor(s)*minutes/60};
+ s.records.unshift(receipt);j.archived=true;
+ audit(j.id+' · '+receipt.status+' · example usage reconciled '+cash(receipt.cost));
+}
+function blocked(){return s.revoked||s.paused||!['ok','output'].includes(s.scenario)||hold(s)>budget().free+0.00001}
+let s=initial();
+try{
+ const saved=JSON.parse(sessionStorage.getItem(key));
+ if(saved&&prices[saved.region]?.[saved.sku]&&Number.isInteger(saved.hours)&&saved.hours>=1&&saved.hours<=8)s=saved;
+}catch{}
+let action='';
+const statusOf=j=>j.cancelled?'Cancelled':j.cancelling?'Cancel requested':j.phase===4&&s.scenario==='output'?'Results incomplete':stages[j.phase];
+function render(){
+ const j=s.job,done=!!j&&(j.phase===4||j.cancelled),access=s.revoked||['login','denied'].includes(s.scenario);
+ drawTeam(access);
+ $('template').value=s.template;
+ $('description').textContent=s.template==='check'?'Test GPU access and result delivery with synthetic input. The current campaign stays local.':'Example heavy-model job with synthetic images · input v1. No campaign documents or custom code.';
+ $('reserve').textContent=cash(hold(s));
+ $('scenario').value=s.scenario;$('scenario').disabled=!!j&&!done;
+ $('region').value=s.region;$('t4').disabled=s.region==='ch';$('sku').value=s.sku;
+ $('hours').value=s.hours;
+ const region=$('region').selectedOptions[0].textContent;
+ const rate=prices[s.region][s.sku],hours=s.hours;
+ const money='$'+(Math.round((rate*hours+Number.EPSILON)*100)/100).toFixed(2);
+ $('duration').textContent=hours+(hours===1?' hour':' hours');
+ $('hours').setAttribute('aria-valuetext',$('duration').textContent);
+ $('price').textContent=money;
+ $('math').textContent=hours+' h × $'+rate.toFixed(3)+'/h';
+ $('place').textContent=region;
+ $('gpu').textContent=s.sku==='a'?'1 × A100 · 80 GB':'1 × T4 · 16 GB';
+ $('regionNote').textContent=s.region==='ch'?'The Swiss example includes only the A100. Compare European rates by changing the region.':'Price comparison only. An administrator approves the production region and hardware.';
+ $('rate').textContent=machines[s.sku]+' · '+region+' · $'+rate.toFixed(3)+' per VM-hour.';
+ $('user').textContent=access?(s.scenario==='login'?'Signed out':'No access'):'Approved';
+ $('user').className=access?'tag warn':'tag yes';
+ $('decision').hidden=!!j||access;$('finished').hidden=!done||access;
+ $('access').hidden=!access;$('settings').hidden=!!j||access;$('monitor').hidden=!j||access;
+ $('signin').hidden=s.revoked||s.scenario!=='login';
+ $('accessTitle').textContent=s.scenario==='login'&&!s.revoked?'Sign in to use project compute':'Access is limited to approved users';
+ $('accessInfo').textContent=s.revoked?'The project owner revoked your run access. An owner can restore access from the simulated controls.':s.scenario==='login'?'Production would use Microsoft Entra ID. This screen uses a sample identity.':'A project administrator must grant the runner role. The browser and local options remain available. Change the preview scenario to continue.';
+ $('quota').textContent=access?'Requires sign-in and access':s.scenario==='quota'?'Unavailable · example':'Available · example';
+ $('review').disabled=blocked();
+ $('notice').hidden=true;$('notice').className='notice';
+ $('priceLabel').textContent=j?'Original estimate':'Compute estimate';
+ if(!j&&!access&&(s.paused||hold(s)>budget().free+0.00001)){
+   $('notice').hidden=false;
+   $('notice').textContent=s.paused?'The owner paused new runs. Existing work can finish.':'Insufficient project allowance. Shorten the timeout or ask the owner to review funding.';
+ }else if(s.scenario==='quota'){
+   $('notice').hidden=false;
+   $('notice').textContent='Submission blocked. This example needs '+(s.sku==='a'?24:4)+' free Azure ML family vCPUs. Ask the project owner to check quota. There is no automatic region switch.';
+ }
+ if(j){
+   const status=statusOf(j);
+   $('state').textContent=j.disconnected?'Connection lost':status;
+   $('runId').textContent=j.id;
+   $('live').textContent=j.disconnected?'Offline preview':'Simulation';
+   $('explain').textContent=j.disconnected?'The job may still be running. Reconnect to the same ID without a second submission.':j.cancelling?'Waiting for Azure confirmation. Compute may still be billed.':j.cancelled?'Cancellation confirmed in the preview. A retry requires a new cost review.':status==='Results incomplete'?'The example job ended, but its manifest is missing. No measured result is available.':help[j.phase];
+   $('steps').replaceChildren();
+   stages.forEach((name,i)=>{
+     const li=document.createElement('li'),icon=document.createElement('span');
+     const past=i<j.phase||(j.phase===4&&s.scenario!=='output'&&!j.cancelled);
+     icon.className='dot';icon.textContent=past?'✓':String(i+1);
+     li.className=past?'past':i===j.phase&&!j.cancelled?'current':'';
+     if(li.className==='current')li.setAttribute('aria-current','step');
+     li.append(icon,document.createTextNode(i===j.phase&&!j.disconnected?status:name));
+     $('steps').append(li);
+   });
+   $('events').textContent=j.events.join('\n');
+   $('disconnect').hidden=done;$('disconnect').textContent=j.disconnected?'Reconnect':'Disconnect';
+   $('cancel').hidden=done||j.cancelling||j.disconnected||j.phase===3;
+   $('next').hidden=done||j.disconnected;
+   if(done){
+     $('notice').hidden=false;
+     $('notice').textContent=status==='Completed'?'Example receipt only. No measured metrics, model weights or actual cost.':status==='Results incomplete'?'Results withheld. Check the artifact contract before retrying.':'No further activity. The estimate is not an invoice.';
+     if(status==='Completed')$('notice').className='notice flash';
+   }
+ }
+ try{sessionStorage.setItem(key,JSON.stringify(s))}catch{}
+}
+function reset(){s=initial();comparison=[];render()}
+$('reset').onclick=reset;
+$('scenario').onchange=e=>{s.job=null;s.scenario=e.target.value;s.view='runner';comparison=[];render()};
+$('signin').onclick=()=>{s.scenario='ok';render();$('review').focus()};
+$('region').onchange=e=>{s.region=e.target.value;if(!prices[s.region][s.sku])s.sku='a';render()};
+$('sku').onchange=e=>{s.sku=e.target.value;render()};
+$('hours').oninput=e=>{s.hours=Number(e.target.value);render()};
+function showConfirm(mode){
+ action=mode;const start=mode==='submit';
+ $('modalTitle').textContent=start?'Review Azure run':'Cancel this run?';
+ $('modalInfo').textContent=start?'The project subscription would pay for this run. This preview makes no network request.':'Closing the tab leaves a cloud job running. Request cancellation and wait for confirmation.';
+ $('modalDetails').textContent=start?titleFor(s.template)+' · Synthetic input · '+$('place').textContent+' · '+$('gpu').textContent+' · '+$('duration').textContent+' · '+$('price').textContent+' estimated compute. Reserve '+cash(hold(s))+' from the project allowance. No notes or attachments.':s.job.id+' · Costs may accrue until the node stops.';
+ $('accept').textContent=start?'Simulate submission':'Request cancellation';
+ $('accept').className=start?'primary':'danger';
+ $('confirm').showModal();$('back').focus({preventScroll:true});
+}
+$('review').onclick=()=>showConfirm('submit');
+$('cancel').onclick=()=>showConfirm('cancel');
+$('back').onclick=()=>$('confirm').close();
+$('accept').onclick=()=>{
+ if(!$('confirm').open)return;
+ $('confirm').close();
+ if(action==='submit'&&!s.job&&!blocked()){
+   s.job={id:'DEMO-'+Date.now().toString(36).toUpperCase(),phase:0,events:['01  Queued'],cancelling:false,cancelled:false,disconnected:false};
+   audit(s.job.id+' · example submission · '+titleFor(s.template));
+ }else if(action==='cancel'&&s.job&&s.job.phase<3){
+   s.job.cancelling=true;log(statusOf(s.job));
+ }else return;
+ render();$('next').focus({preventScroll:true});
+ if(embedded)window.scrollTo(0,0);
+};
+function log(text){const events=s.job.events;events.push(String(events.length+1).padStart(2,'0')+'  '+text)}
+$('disconnect').onclick=()=>{
+ const j=s.job;j.disconnected=!j.disconnected;
+ log(j.disconnected?'Client disconnected':'Reconnected to '+j.id);
+ render();
+};
+$('next').onclick=()=>{
+ const j=s.job;
+ if(!j||j.disconnected||j.cancelled||j.phase===4)return;
+ if(j.cancelling){j.cancelling=false;j.cancelled=true}else j.phase++;
+ log(statusOf(j));if(j.cancelled||j.phase===4)archive();render();
+ if(j.cancelled||j.phase===4)$('download').focus();
+};
+$('again').onclick=()=>{s.job=null;render();$('region').focus()};
+$('download').onclick=()=>{
+ const j=s.job;
+ const data={simulation:true,provider:'local-preview',billable:false,measured:false,runId:j.id,template:titleFor(s.template),status:statusOf(j),region:$('place').textContent,sku:machines[s.sku],timeoutHours:s.hours,retailUsdPerHour:prices[s.region][s.sku],computeEstimateUSD:Math.round(prices[s.region][s.sku]*s.hours*1000)/1000,actualCostUSD:null,metrics:null,events:j.events};
+ const a=document.createElement('a');a.download=j.id+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+render();
+</script>
+</body>
+</html>

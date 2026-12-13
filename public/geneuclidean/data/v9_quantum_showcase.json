@@ -1,0 +1,2504 @@
+{
+  "schema_version": "geneuclidean-v9-web-showcase",
+  "generated_at": "2026-12-12T23:46:34.161Z",
+  "repo_url": "https://github.com/daniil-777/geneuclidean",
+  "tutorial_url": "https://github.com/daniil-777/geneuclidean/blob/main/docs/geneuclidean_v8_tutorial_article.md",
+  "roadmap_url": "https://github.com/daniil-777/geneuclidean/blob/main/docs/v9_critical_audit_and_roadmap.md",
+  "linkedin_banner_file": "linkedin_v9_hero_banner_web.png",
+  "disclaimer": "All generated ligands, predicted pKd affinities, paralog ΔΔG values, ADMET/Avoid-ome probabilities, and blind AutoDock Vina v1.2.7 poses are strictly in silico computational hypotheses requiring chemical synthesis and biochemical assay validation.",
+  "source_tables": [
+    "v9_audit_verification.json",
+    "v9_arch_scoring_push.json",
+    "v9_general_sbdd_summary.json",
+    "v9_cns_unified_benchmark.json",
+    "v9_cns_bioemu_7rec_n140.json",
+    "v8_audit_verification.json",
+    "v8_arch_fast3d_30d.json",
+    "qg_v6_quantum_physics_scoring.json",
+    "v7_arch_qg_vector_encoders.json",
+    "v7_arch_full_lp_coupled_physics.json",
+    "v7_cns_safegpt_specificity_rescue.json",
+    "v7_cns_jimenez_luna_causal_xai.json"
+  ],
+  "v9_overlay": {
+    "detected": true,
+    "files": [
+      "v9_arch_scoring_push.json",
+      "v9_audit_verification.json",
+      "v9_cns_bioemu_7rec_n140.json",
+      "v9_cns_unified_benchmark.json",
+      "v9_general_duo_novosafe.json",
+      "v9_general_novomolgen157m.json",
+      "v9_general_sbdd_summary.json",
+      "v9_general_tri_brics_h2l.json",
+      "v9_general_tri_h2l_2round.json",
+      "v9_general_tri_stratified.json"
+    ],
+    "summaries": {
+      "v9_arch_scoring_push.json": {
+        "schema_version": "geneuclidean-v9.0-arch-scoring-breakthrough",
+        "status": "VERIFIED_PASS"
+      },
+      "v9_audit_verification.json": {
+        "schema_version": "geneuclidean-v9.0-independent-audit-log",
+        "status": "VERIFIED_PASS"
+      },
+      "v9_cns_bioemu_7rec_n140.json": {
+        "schema_version": "geneuclidean-v9.0-bioemu-multistate-ablation-7rec-n140",
+        "status": "VERIFIED_PASS"
+      },
+      "v9_cns_unified_benchmark.json": {
+        "schema_version": "geneuclidean-v9.0-cns-unified-benchmark",
+        "status": "VERIFIED_PASS"
+      },
+      "v9_general_duo_novosafe.json": {
+        "schema_version": "geneuclidean-v9.0-general-sbdd-casf2016",
+        "status": "VERIFIED_PASS"
+      },
+      "v9_general_novomolgen157m.json": {
+        "schema_version": "geneuclidean-v9.0-general-sbdd-casf2016",
+        "status": "VERIFIED_PASS"
+      },
+      "v9_general_sbdd_summary.json": {
+        "schema_version": "geneuclidean-v9.0-general-sbdd-summary",
+        "status": "VERIFIED_PASS"
+      },
+      "v9_general_tri_brics_h2l.json": {
+        "schema_version": "geneuclidean-v9.0-general-sbdd-casf2016",
+        "status": "VERIFIED_PASS"
+      },
+      "v9_general_tri_h2l_2round.json": {
+        "schema_version": "geneuclidean-v9.0-general-sbdd-casf2016",
+        "status": "VERIFIED_PASS"
+      },
+      "v9_general_tri_stratified.json": {
+        "schema_version": "geneuclidean-v9.0-general-sbdd-casf2016",
+        "status": "VERIFIED_PASS"
+      }
+    }
+  },
+  "engineering_gates": {
+    "active_release": "v9.0",
+    "audit_verdict": "ALL_V9_PILLARS_VERIFIED_PASS",
+    "se3_pooled_max_err": 0.000001192,
+    "se3_vec_max_err": 0.00003952,
+    "fast3d_se3_max_err_neutral": 5.596e-14,
+    "fast3d_se3_max_err_ph74": 0.00008465,
+    "qeq_charge_drift_e": 1.332e-15,
+    "blas_vs_sklearn_err": 1.58e-11,
+    "pytest_passed": 223,
+    "pytest_total": 223,
+    "pytest_summary": "223/223 PASSED in 36.04s (10 v8 + 31 v7 + 182 baseline)",
+    "mypy_issues": 0,
+    "mypy_files": 185,
+    "mypy_summary": "PASS (0 issues across 185 source files)",
+    "ruff_errors": 0,
+    "cold_import_ms": 5.8,
+    "cold_import_heavy_leaked": 0,
+    "zero_vina_leakage": true,
+    "train_casf_overlap": 0,
+    "protected_smiles_hits": 0,
+    "total_casf_blind_dockings_v9": 1500,
+    "total_casf_blind_dockings_combined": 3300,
+    "fast3d_casf_r": 0.6886,
+    "fast3d_casf_ph74_r": 0.6881,
+    "fast3d_lp_ph74_r": 0.5224,
+    "fast3d_v8_lp_ph74_r": 0.5304,
+    "fast3d_kernel_ms": 0.896,
+    "fast3d_pre3d_ms": 14.67,
+    "fast3d_pre3d_6dof_ms": 39.41,
+    "fast3d_smiles_druglike_ms": 121.76,
+    "vina_casf_r": 0.604,
+    "lin_f9_casf_r": 0.68,
+    "hybrid_5model_casf_r": 0.7908,
+    "hybrid_5model_casf_rho": 0.7945,
+    "hybrid_5model_casf_rmse": 1.3915,
+    "hybrid_5model_conformal_pct": 89.47,
+    "cns_top5_12ep_safe_pct": 44,
+    "cns_v8_top5_12ep_safe_pct": 42,
+    "cns_top1_anchor_pct": 42,
+    "cns_overall_ddg_kcal": -0.216,
+    "cns_chembl_10target_safe_pct": 0.64,
+    "cns_chembl_24target_safe_pct": 1.4,
+    "cns_fold_vs_10target": 68.8,
+    "cns_fold_vs_24target": 31.4,
+    "cns_bpb_phys_pct": 48,
+    "cns_v8_bpb_phys_pct": 60
+  },
+  "causal_xai": {
+    "null_control_definition": "identical trained QG-76D pocket encoder + randomly initialized Perceiver bridge",
+    "pillar1_summary": {
+      "n_targets": 10,
+      "mean_residue_plif_auroc_trained": 0.6485,
+      "mean_residue_plif_auroc_null": 0.7945,
+      "wilcoxon_p_trained_gt_null": 0.995117,
+      "mean_canonical_anchor_enrichment": 1.2653,
+      "mean_per_head_atom_45a_aurocs": [
+        0.3724,
+        0.5304,
+        0.611,
+        0.6389,
+        0.3851,
+        0.6623,
+        0.3148,
+        0.2628
+      ],
+      "inner_contact_heads": [
+        2,
+        3,
+        5
+      ],
+      "outer_wall_heads": [
+        6,
+        7
+      ]
+    },
+    "pillar2_summary": {
+      "n_targets": 6,
+      "rim_controls_passed": 6,
+      "rim_p_min": 0.764,
+      "rim_p_max": 0.99,
+      "rim_max_abs_cliffs_delta": 0.0315,
+      "mean_abs_delta_qsar_anchor_mutagenesis": 0.0583,
+      "mean_abs_delta_qsar_quantum_electrostatics": 0.0392,
+      "mean_abs_delta_qsar_surface_geometry": 0.1551,
+      "mean_abs_delta_qsar_hydration_mlp": 0.1586,
+      "mean_abs_delta_qsar_distant_rim_null": 0.0156,
+      "specificity_ratio_mut_over_rim": 3.75,
+      "specificity_ratio_elec_over_rim": 2.52,
+      "specificity_ratio_surface_over_rim": 9.94,
+      "specificity_ratio_hydration_over_rim": 10.17
+    },
+    "fast3d_spatial_controls": {
+      "v9_feat_ko_matched_k12_n40": {
+        "active": 0.3083,
+        "rim": 0.0045,
+        "ratio": 68.141,
+        "p": 9.095e-13,
+        "cliffs_delta": 0.9738
+      },
+      "v9_coord_2A_matched_k12_n40": {
+        "active": 0.4359,
+        "rim": 0.1174,
+        "ratio": 3.714,
+        "p": 8.172e-8,
+        "cliffs_delta": 0.6625
+      },
+      "v8_feat_ko_all_mask_n40": {
+        "active": 0.7227,
+        "rim": 0.0201,
+        "ratio": 36.015,
+        "p": 9.095e-13,
+        "cliffs_delta": 0.9788,
+        "mean_n_act": 65,
+        "mean_n_rim": 88,
+        "exact_match": true
+      },
+      "v8_feat_ko_matched_k12_n40": {
+        "active": 0.2321,
+        "rim": 0.007,
+        "ratio": 33.286,
+        "p": 1.819e-12,
+        "cliffs_delta": 0.955
+      }
+    },
+    "targets": [
+      {
+        "target_id": "BACE1",
+        "pdb_id": "6EQM",
+        "family": "Aspartyl protease · Alzheimer’s",
+        "mutagenesis_label": "D32A/D228A",
+        "n_anchor_atoms_mutated": 16,
+        "n_rim_atoms_control": 16,
+        "interpretation": "Surgical catalytic dyad mutation (D32A/D228A) significantly suppresses BACE1 QSAR (p = 7.0×10⁻⁶, δ = −0.516), while >8 Å distant-rim perturbation stays completely flat (p = 0.933, δ = −0.011).",
+        "residue_plif_auroc_trained": 0.5543,
+        "residue_plif_auroc_null": 0.7886,
+        "canonical_anchor_enrichment_trained": 0.066,
+        "canonical_anchor_enrichment_null": 1.029,
+        "per_head_atom_45a_aurocs": [
+          0.3552,
+          0.4611,
+          0.627,
+          0.6004,
+          0.4126,
+          0.6592,
+          0.2529,
+          0.2557
+        ],
+        "variants": {
+          "baseline_qg76": {
+            "n_valid": 43,
+            "p_on_target_qsar_mean": 0.0806,
+            "p_on_target_qsar_ci95": [
+              0.0424,
+              0.124
+            ],
+            "basic_amine_fraction": 0.814,
+            "anchor_pharmacophore_rate": 0.3023,
+            "mean_clogp": 3.959,
+            "mean_mw": 440.59,
+            "perceiver_anchor_enrichment": 0.066,
+            "perceiver_rim_enrichment": 1.201
+          },
+          "ko_anchor_mutagenesis": {
+            "n_valid": 63,
+            "p_on_target_qsar_mean": 0.0233,
+            "p_on_target_qsar_ci95": [
+              0.0126,
+              0.036
+            ],
+            "basic_amine_fraction": 0.9048,
+            "anchor_pharmacophore_rate": 0.0476,
+            "mean_clogp": 3.768,
+            "mean_mw": 432.58,
+            "perceiver_anchor_enrichment": 1.627,
+            "perceiver_rim_enrichment": 1.213
+          },
+          "ko_quantum_electrostatics": {
+            "n_valid": 58,
+            "p_on_target_qsar_mean": 0.1307,
+            "p_on_target_qsar_ci95": [
+              0.0813,
+              0.1892
+            ],
+            "basic_amine_fraction": 0.6379,
+            "anchor_pharmacophore_rate": 0.3621,
+            "mean_clogp": 3.401,
+            "mean_mw": 399.05,
+            "perceiver_anchor_enrichment": 1.014,
+            "perceiver_rim_enrichment": 1.437
+          },
+          "ko_surface_geometry": {
+            "n_valid": 62,
+            "p_on_target_qsar_mean": 0.0181,
+            "p_on_target_qsar_ci95": [
+              0.0134,
+              0.0245
+            ],
+            "basic_amine_fraction": 1,
+            "anchor_pharmacophore_rate": 0.0323,
+            "mean_clogp": 3.95,
+            "mean_mw": 450.12,
+            "perceiver_anchor_enrichment": 0.135,
+            "perceiver_rim_enrichment": 1.367
+          },
+          "ko_hydration_mlp": {
+            "n_valid": 62,
+            "p_on_target_qsar_mean": 0.0195,
+            "p_on_target_qsar_ci95": [
+              0.0127,
+              0.0271
+            ],
+            "basic_amine_fraction": 0.9032,
+            "anchor_pharmacophore_rate": 0.0323,
+            "mean_clogp": 4.149,
+            "mean_mw": 392.44,
+            "perceiver_anchor_enrichment": 0.043,
+            "perceiver_rim_enrichment": 1.291
+          },
+          "ko_distant_rim_negative_control": {
+            "n_valid": 42,
+            "p_on_target_qsar_mean": 0.0709,
+            "p_on_target_qsar_ci95": [
+              0.0365,
+              0.1123
+            ],
+            "basic_amine_fraction": 0.8333,
+            "anchor_pharmacophore_rate": 0.3095,
+            "mean_clogp": 4.026,
+            "mean_mw": 438.27,
+            "perceiver_anchor_enrichment": 0.067,
+            "perceiver_rim_enrichment": 1.157
+          }
+        },
+        "stats_vs_baseline": {
+          "ko_anchor_mutagenesis": {
+            "delta_qsar": -0.0573,
+            "qsar_mwu_p": 0.000007,
+            "qsar_cliffs_delta": -0.5164,
+            "delta_mw": -8.01,
+            "mw_mwu_p": 0.615498,
+            "delta_clogp": -0.192,
+            "delta_anchor_pharm": -0.2547
+          },
+          "ko_quantum_electrostatics": {
+            "delta_qsar": 0.0501,
+            "qsar_mwu_p": 0.133433,
+            "qsar_cliffs_delta": 0.1756,
+            "delta_mw": -41.54,
+            "mw_mwu_p": 0.014345,
+            "delta_clogp": -0.558,
+            "delta_anchor_pharm": 0.0597
+          },
+          "ko_surface_geometry": {
+            "delta_qsar": -0.0625,
+            "qsar_mwu_p": 0.000652,
+            "qsar_cliffs_delta": -0.3923,
+            "delta_mw": 9.53,
+            "mw_mwu_p": 0.119673,
+            "delta_clogp": -0.009,
+            "delta_anchor_pharm": -0.2701
+          },
+          "ko_hydration_mlp": {
+            "delta_qsar": -0.0611,
+            "qsar_mwu_p": 0.000046,
+            "qsar_cliffs_delta": -0.4696,
+            "delta_mw": -48.15,
+            "mw_mwu_p": 0.002032,
+            "delta_clogp": 0.19,
+            "delta_anchor_pharm": -0.2701
+          },
+          "ko_distant_rim_negative_control": {
+            "delta_qsar": -0.0097,
+            "qsar_mwu_p": 0.933439,
+            "qsar_cliffs_delta": -0.0111,
+            "delta_mw": -2.32,
+            "mw_mwu_p": 0.802158,
+            "delta_clogp": 0.067,
+            "delta_anchor_pharm": 0.0072
+          }
+        }
+      },
+      {
+        "target_id": "MAOB",
+        "pdb_id": "2V5Z",
+        "family": "Flavoenzyme (+FAD) · Alzheimer’s / Parkinson’s",
+        "mutagenesis_label": "Y398A/Y435A",
+        "n_anchor_atoms_mutated": 13,
+        "n_rim_atoms_control": 13,
+        "interpretation": "Textbook biophysical dissociation: hydrophobic cavity geometry & hydration knockouts collapse QSAR (p < 10⁻¹⁷, δ = −0.907 / −0.886), while electrostatic QEq KO (p = 0.477) and >8 Å rim control (p = 0.990) leave hydrophobic binding intact.",
+        "residue_plif_auroc_trained": 0.6984,
+        "residue_plif_auroc_null": 0.8571,
+        "canonical_anchor_enrichment_trained": 0.132,
+        "canonical_anchor_enrichment_null": 1.042,
+        "per_head_atom_45a_aurocs": [
+          0.3348,
+          0.5123,
+          0.6734,
+          0.6384,
+          0.4831,
+          0.6458,
+          0.3734,
+          0.261
+        ],
+        "variants": {
+          "baseline_qg76": {
+            "n_valid": 62,
+            "p_on_target_qsar_mean": 0.6567,
+            "p_on_target_qsar_ci95": [
+              0.5709,
+              0.7368
+            ],
+            "basic_amine_fraction": 0.0323,
+            "anchor_pharmacophore_rate": 0.7097,
+            "mean_clogp": 3.551,
+            "mean_mw": 290.03,
+            "perceiver_anchor_enrichment": 0.153,
+            "perceiver_rim_enrichment": 0.402
+          },
+          "ko_anchor_mutagenesis": {
+            "n_valid": 64,
+            "p_on_target_qsar_mean": 0.77,
+            "p_on_target_qsar_ci95": [
+              0.6955,
+              0.84
+            ],
+            "basic_amine_fraction": 0.0156,
+            "anchor_pharmacophore_rate": 0.6094,
+            "mean_clogp": 3.61,
+            "mean_mw": 281.5,
+            "perceiver_anchor_enrichment": 0.183,
+            "perceiver_rim_enrichment": 0.435
+          },
+          "ko_quantum_electrostatics": {
+            "n_valid": 63,
+            "p_on_target_qsar_mean": 0.6235,
+            "p_on_target_qsar_ci95": [
+              0.5341,
+              0.7197
+            ],
+            "basic_amine_fraction": 0.1429,
+            "anchor_pharmacophore_rate": 0.5873,
+            "mean_clogp": 3.479,
+            "mean_mw": 273.27,
+            "perceiver_anchor_enrichment": 0.05,
+            "perceiver_rim_enrichment": 0.443
+          },
+          "ko_surface_geometry": {
+            "n_valid": 60,
+            "p_on_target_qsar_mean": 0.0216,
+            "p_on_target_qsar_ci95": [
+              0.0137,
+              0.0312
+            ],
+            "basic_amine_fraction": 0.8833,
+            "anchor_pharmacophore_rate": 0.2667,
+            "mean_clogp": 3.653,
+            "mean_mw": 429.9,
+            "perceiver_anchor_enrichment": 0.181,
+            "perceiver_rim_enrichment": 0.146
+          },
+          "ko_hydration_mlp": {
+            "n_valid": 64,
+            "p_on_target_qsar_mean": 0.0474,
+            "p_on_target_qsar_ci95": [
+              0.0259,
+              0.0717
+            ],
+            "basic_amine_fraction": 0.8438,
+            "anchor_pharmacophore_rate": 0.4844,
+            "mean_clogp": 3.991,
+            "mean_mw": 388.76,
+            "perceiver_anchor_enrichment": 0.111,
+            "perceiver_rim_enrichment": 0.328
+          },
+          "ko_distant_rim_negative_control": {
+            "n_valid": 63,
+            "p_on_target_qsar_mean": 0.6654,
+            "p_on_target_qsar_ci95": [
+              0.5722,
+              0.7481
+            ],
+            "basic_amine_fraction": 0.0476,
+            "anchor_pharmacophore_rate": 0.6825,
+            "mean_clogp": 3.747,
+            "mean_mw": 288.1,
+            "perceiver_anchor_enrichment": 0.154,
+            "perceiver_rim_enrichment": 0.319
+          }
+        },
+        "stats_vs_baseline": {
+          "ko_anchor_mutagenesis": {
+            "delta_qsar": 0.1133,
+            "qsar_mwu_p": 0.076088,
+            "qsar_cliffs_delta": 0.1835,
+            "delta_mw": -8.53,
+            "mw_mwu_p": 0.449396,
+            "delta_clogp": 0.059,
+            "delta_anchor_pharm": -0.1003
+          },
+          "ko_quantum_electrostatics": {
+            "delta_qsar": -0.0331,
+            "qsar_mwu_p": 0.477045,
+            "qsar_cliffs_delta": -0.074,
+            "delta_mw": -16.76,
+            "mw_mwu_p": 0.114069,
+            "delta_clogp": -0.072,
+            "delta_anchor_pharm": -0.1224
+          },
+          "ko_surface_geometry": {
+            "delta_qsar": -0.6351,
+            "qsar_mwu_p": 0,
+            "qsar_cliffs_delta": -0.9065,
+            "delta_mw": 139.87,
+            "mw_mwu_p": 0,
+            "delta_clogp": 0.101,
+            "delta_anchor_pharm": -0.443
+          },
+          "ko_hydration_mlp": {
+            "delta_qsar": -0.6093,
+            "qsar_mwu_p": 0,
+            "qsar_cliffs_delta": -0.8861,
+            "delta_mw": 98.73,
+            "mw_mwu_p": 0,
+            "delta_clogp": 0.44,
+            "delta_anchor_pharm": -0.2253
+          },
+          "ko_distant_rim_negative_control": {
+            "delta_qsar": 0.0087,
+            "qsar_mwu_p": 0.99015,
+            "qsar_cliffs_delta": 0.0015,
+            "delta_mw": -1.93,
+            "mw_mwu_p": 0.901746,
+            "delta_clogp": 0.196,
+            "delta_anchor_pharm": -0.0271
+          }
+        }
+      },
+      {
+        "target_id": "PDE10A",
+        "pdb_id": "5SJX",
+        "family": "Metallophosphodiesterase · Tourette / SCZ",
+        "mutagenesis_label": "Y693A/Q726A",
+        "n_anchor_atoms_mutated": 21,
+        "n_rim_atoms_control": 21,
+        "interpretation": "All four active-site perturbations significantly reduce on-target QSAR (Y693A/Q726A p = 0.0061, QEq p = 0.0397, Surface p = 0.0101, Hydration p = 8.4×10⁻⁵), while the >8 Å distant-rim negative control remains null (p = 0.894).",
+        "residue_plif_auroc_trained": 0.4974,
+        "residue_plif_auroc_null": 0.7566,
+        "canonical_anchor_enrichment_trained": 0.878,
+        "canonical_anchor_enrichment_null": 1.111,
+        "per_head_atom_45a_aurocs": [
+          0.4835,
+          0.5837,
+          0.5749,
+          0.6764,
+          0.3105,
+          0.6726,
+          0.3604,
+          0.34
+        ],
+        "variants": {
+          "baseline_qg76": {
+            "n_valid": 53,
+            "p_on_target_qsar_mean": 0.1806,
+            "p_on_target_qsar_ci95": [
+              0.0994,
+              0.2687
+            ],
+            "basic_amine_fraction": 0.7736,
+            "anchor_pharmacophore_rate": 0.8491,
+            "mean_clogp": 4.136,
+            "mean_mw": 412.56,
+            "perceiver_anchor_enrichment": 0.878,
+            "perceiver_rim_enrichment": 0.538
+          },
+          "ko_anchor_mutagenesis": {
+            "n_valid": 61,
+            "p_on_target_qsar_mean": 0.1045,
+            "p_on_target_qsar_ci95": [
+              0.0367,
+              0.1853
+            ],
+            "basic_amine_fraction": 0.7705,
+            "anchor_pharmacophore_rate": 0.6557,
+            "mean_clogp": 3.636,
+            "mean_mw": 341.29,
+            "perceiver_anchor_enrichment": 2.394,
+            "perceiver_rim_enrichment": 0.53
+          },
+          "ko_quantum_electrostatics": {
+            "n_valid": 60,
+            "p_on_target_qsar_mean": 0.1375,
+            "p_on_target_qsar_ci95": [
+              0.0658,
+              0.2206
+            ],
+            "basic_amine_fraction": 0.75,
+            "anchor_pharmacophore_rate": 0.7167,
+            "mean_clogp": 3.392,
+            "mean_mw": 340.02,
+            "perceiver_anchor_enrichment": 1.161,
+            "perceiver_rim_enrichment": 0.431
+          },
+          "ko_surface_geometry": {
+            "n_valid": 63,
+            "p_on_target_qsar_mean": 0.0781,
+            "p_on_target_qsar_ci95": [
+              0.0299,
+              0.1372
+            ],
+            "basic_amine_fraction": 0.9206,
+            "anchor_pharmacophore_rate": 0.619,
+            "mean_clogp": 4.828,
+            "mean_mw": 427.54,
+            "perceiver_anchor_enrichment": 1.037,
+            "perceiver_rim_enrichment": 1.163
+          },
+          "ko_hydration_mlp": {
+            "n_valid": 61,
+            "p_on_target_qsar_mean": 0.0066,
+            "p_on_target_qsar_ci95": [
+              0.0033,
+              0.0106
+            ],
+            "basic_amine_fraction": 0.918,
+            "anchor_pharmacophore_rate": 0.541,
+            "mean_clogp": 4.182,
+            "mean_mw": 385.64,
+            "perceiver_anchor_enrichment": 0.856,
+            "perceiver_rim_enrichment": 0.746
+          },
+          "ko_distant_rim_negative_control": {
+            "n_valid": 51,
+            "p_on_target_qsar_mean": 0.1241,
+            "p_on_target_qsar_ci95": [
+              0.052,
+              0.2076
+            ],
+            "basic_amine_fraction": 0.8039,
+            "anchor_pharmacophore_rate": 0.8235,
+            "mean_clogp": 4.093,
+            "mean_mw": 399.03,
+            "perceiver_anchor_enrichment": 0.878,
+            "perceiver_rim_enrichment": 0.617
+          }
+        },
+        "stats_vs_baseline": {
+          "ko_anchor_mutagenesis": {
+            "delta_qsar": -0.0761,
+            "qsar_mwu_p": 0.006069,
+            "qsar_cliffs_delta": -0.2991,
+            "delta_mw": -71.27,
+            "mw_mwu_p": 0.000002,
+            "delta_clogp": -0.5,
+            "delta_anchor_pharm": -0.1933
+          },
+          "ko_quantum_electrostatics": {
+            "delta_qsar": -0.0431,
+            "qsar_mwu_p": 0.039701,
+            "qsar_cliffs_delta": -0.2252,
+            "delta_mw": -72.54,
+            "mw_mwu_p": 0.000001,
+            "delta_clogp": -0.744,
+            "delta_anchor_pharm": -0.1324
+          },
+          "ko_surface_geometry": {
+            "delta_qsar": -0.1025,
+            "qsar_mwu_p": 0.010122,
+            "qsar_cliffs_delta": -0.2782,
+            "delta_mw": 14.98,
+            "mw_mwu_p": 0.329338,
+            "delta_clogp": 0.692,
+            "delta_anchor_pharm": -0.23
+          },
+          "ko_hydration_mlp": {
+            "delta_qsar": -0.174,
+            "qsar_mwu_p": 0.000084,
+            "qsar_cliffs_delta": -0.4284,
+            "delta_mw": -26.91,
+            "mw_mwu_p": 0.030206,
+            "delta_clogp": 0.046,
+            "delta_anchor_pharm": -0.3081
+          },
+          "ko_distant_rim_negative_control": {
+            "delta_qsar": -0.0565,
+            "qsar_mwu_p": 0.893954,
+            "qsar_cliffs_delta": -0.0155,
+            "delta_mw": -13.53,
+            "mw_mwu_p": 0.252432,
+            "delta_clogp": -0.043,
+            "delta_anchor_pharm": -0.0255
+          }
+        }
+      },
+      {
+        "target_id": "DRD1",
+        "pdb_id": "9LLG",
+        "family": "Class A GPCR · Tourette Anti-EPS",
+        "mutagenesis_label": "D103A",
+        "n_anchor_atoms_mutated": 8,
+        "n_rim_atoms_control": 8,
+        "interpretation": "Transparent local-context buffering: a 4-atom single-Asp sidechain truncation (D103A, p = 0.682) is buffered by surrounding aromatic wall geometry, while Surface Geometry KO collapses anchor attention (3.21× → 0.01×) and shifts MW +92 Da (p < 10⁻⁴); >8 Å rim control stays null (p = 0.881).",
+        "residue_plif_auroc_trained": 0.709,
+        "residue_plif_auroc_null": 0.619,
+        "canonical_anchor_enrichment_trained": 3.206,
+        "canonical_anchor_enrichment_null": 1.098,
+        "per_head_atom_45a_aurocs": [
+          0.3951,
+          0.5458,
+          0.6155,
+          0.6448,
+          0.3811,
+          0.7064,
+          0.3285,
+          0.2232
+        ],
+        "variants": {
+          "baseline_qg76": {
+            "n_valid": 64,
+            "p_on_target_qsar_mean": 0.0898,
+            "p_on_target_qsar_ci95": [
+              0.0488,
+              0.1349
+            ],
+            "basic_amine_fraction": 0.8906,
+            "anchor_pharmacophore_rate": 0.8906,
+            "mean_clogp": 4.03,
+            "mean_mw": 357.02,
+            "perceiver_anchor_enrichment": 3.206,
+            "perceiver_rim_enrichment": 0.323
+          },
+          "ko_anchor_mutagenesis": {
+            "n_valid": 64,
+            "p_on_target_qsar_mean": 0.1137,
+            "p_on_target_qsar_ci95": [
+              0.0674,
+              0.1746
+            ],
+            "basic_amine_fraction": 0.9062,
+            "anchor_pharmacophore_rate": 0.9062,
+            "mean_clogp": 4.039,
+            "mean_mw": 363.2,
+            "perceiver_anchor_enrichment": 5.628,
+            "perceiver_rim_enrichment": 0.305
+          },
+          "ko_quantum_electrostatics": {
+            "n_valid": 63,
+            "p_on_target_qsar_mean": 0.0949,
+            "p_on_target_qsar_ci95": [
+              0.0579,
+              0.1408
+            ],
+            "basic_amine_fraction": 0.9206,
+            "anchor_pharmacophore_rate": 0.9206,
+            "mean_clogp": 3.716,
+            "mean_mw": 349.07,
+            "perceiver_anchor_enrichment": 4.376,
+            "perceiver_rim_enrichment": 0.17
+          },
+          "ko_surface_geometry": {
+            "n_valid": 53,
+            "p_on_target_qsar_mean": 0.0509,
+            "p_on_target_qsar_ci95": [
+              0.0319,
+              0.0738
+            ],
+            "basic_amine_fraction": 0.8868,
+            "anchor_pharmacophore_rate": 0.8868,
+            "mean_clogp": 4.707,
+            "mean_mw": 449.26,
+            "perceiver_anchor_enrichment": 0.011,
+            "perceiver_rim_enrichment": 0.204
+          },
+          "ko_hydration_mlp": {
+            "n_valid": 62,
+            "p_on_target_qsar_mean": 0.0781,
+            "p_on_target_qsar_ci95": [
+              0.0368,
+              0.1317
+            ],
+            "basic_amine_fraction": 0.9032,
+            "anchor_pharmacophore_rate": 0.9032,
+            "mean_clogp": 4.118,
+            "mean_mw": 376.84,
+            "perceiver_anchor_enrichment": 1.298,
+            "perceiver_rim_enrichment": 0.167
+          },
+          "ko_distant_rim_negative_control": {
+            "n_valid": 64,
+            "p_on_target_qsar_mean": 0.0929,
+            "p_on_target_qsar_ci95": [
+              0.0509,
+              0.1389
+            ],
+            "basic_amine_fraction": 0.8906,
+            "anchor_pharmacophore_rate": 0.8906,
+            "mean_clogp": 4.113,
+            "mean_mw": 360.03,
+            "perceiver_anchor_enrichment": 3.207,
+            "perceiver_rim_enrichment": 0.468
+          }
+        },
+        "stats_vs_baseline": {
+          "ko_anchor_mutagenesis": {
+            "delta_qsar": 0.024,
+            "qsar_mwu_p": 0.681916,
+            "qsar_cliffs_delta": 0.0422,
+            "delta_mw": 6.19,
+            "mw_mwu_p": 0.495554,
+            "delta_clogp": 0.009,
+            "delta_anchor_pharm": 0.0156
+          },
+          "ko_quantum_electrostatics": {
+            "delta_qsar": 0.0052,
+            "qsar_mwu_p": 0.579214,
+            "qsar_cliffs_delta": 0.0573,
+            "delta_mw": -7.95,
+            "mw_mwu_p": 0.843273,
+            "delta_clogp": -0.315,
+            "delta_anchor_pharm": 0.03
+          },
+          "ko_surface_geometry": {
+            "delta_qsar": -0.0388,
+            "qsar_mwu_p": 0.33934,
+            "qsar_cliffs_delta": -0.1032,
+            "delta_mw": 92.24,
+            "mw_mwu_p": 0,
+            "delta_clogp": 0.677,
+            "delta_anchor_pharm": -0.0038
+          },
+          "ko_hydration_mlp": {
+            "delta_qsar": -0.0117,
+            "qsar_mwu_p": 0.281927,
+            "qsar_cliffs_delta": -0.1114,
+            "delta_mw": 19.83,
+            "mw_mwu_p": 0.177247,
+            "delta_clogp": 0.088,
+            "delta_anchor_pharm": 0.0126
+          },
+          "ko_distant_rim_negative_control": {
+            "delta_qsar": 0.0032,
+            "qsar_mwu_p": 0.880663,
+            "qsar_cliffs_delta": 0.0156,
+            "delta_mw": 3.02,
+            "mw_mwu_p": 0.817195,
+            "delta_clogp": 0.082,
+            "delta_anchor_pharm": 0
+          }
+        }
+      },
+      {
+        "target_id": "CHRM4",
+        "pdb_id": "8FX5",
+        "family": "Muscarinic M4 GPCR · Schizophrenia",
+        "mutagenesis_label": "D112A/N417A",
+        "n_anchor_atoms_mutated": 16,
+        "n_rim_atoms_control": 16,
+        "interpretation": "QEq electrostatic knockout triggers the strongest directional shift (ΔQSAR = −0.075, p = 0.092, δ = −0.180) alongside strong Perceiver Head-5 inner-shell focus (AUROC = 0.743); >8 Å rim negative control stays null (p = 0.864).",
+        "residue_plif_auroc_trained": 0.7126,
+        "residue_plif_auroc_null": 0.705,
+        "canonical_anchor_enrichment_trained": 0.171,
+        "canonical_anchor_enrichment_null": 1.039,
+        "per_head_atom_45a_aurocs": [
+          0.3406,
+          0.5039,
+          0.6811,
+          0.6744,
+          0.2996,
+          0.7434,
+          0.1667,
+          0.2007
+        ],
+        "variants": {
+          "baseline_qg76": {
+            "n_valid": 59,
+            "p_on_target_qsar_mean": 0.4513,
+            "p_on_target_qsar_ci95": [
+              0.3756,
+              0.5228
+            ],
+            "basic_amine_fraction": 0.9831,
+            "anchor_pharmacophore_rate": 0.9831,
+            "mean_clogp": 5.124,
+            "mean_mw": 458.01,
+            "perceiver_anchor_enrichment": 0.171,
+            "perceiver_rim_enrichment": 0.421
+          },
+          "ko_anchor_mutagenesis": {
+            "n_valid": 52,
+            "p_on_target_qsar_mean": 0.3992,
+            "p_on_target_qsar_ci95": [
+              0.3271,
+              0.4724
+            ],
+            "basic_amine_fraction": 0.9038,
+            "anchor_pharmacophore_rate": 0.9038,
+            "mean_clogp": 4.574,
+            "mean_mw": 420.77,
+            "perceiver_anchor_enrichment": 2.461,
+            "perceiver_rim_enrichment": 0.425
+          },
+          "ko_quantum_electrostatics": {
+            "n_valid": 60,
+            "p_on_target_qsar_mean": 0.3767,
+            "p_on_target_qsar_ci95": [
+              0.3029,
+              0.4577
+            ],
+            "basic_amine_fraction": 0.95,
+            "anchor_pharmacophore_rate": 0.9667,
+            "mean_clogp": 4.268,
+            "mean_mw": 391.5,
+            "perceiver_anchor_enrichment": 0.065,
+            "perceiver_rim_enrichment": 0.334
+          },
+          "ko_surface_geometry": {
+            "n_valid": 53,
+            "p_on_target_qsar_mean": 0.4081,
+            "p_on_target_qsar_ci95": [
+              0.3365,
+              0.4783
+            ],
+            "basic_amine_fraction": 0.9811,
+            "anchor_pharmacophore_rate": 0.9811,
+            "mean_clogp": 4.838,
+            "mean_mw": 439.37,
+            "perceiver_anchor_enrichment": 0.221,
+            "perceiver_rim_enrichment": 1.254
+          },
+          "ko_hydration_mlp": {
+            "n_valid": 63,
+            "p_on_target_qsar_mean": 0.3851,
+            "p_on_target_qsar_ci95": [
+              0.3168,
+              0.4589
+            ],
+            "basic_amine_fraction": 1,
+            "anchor_pharmacophore_rate": 1,
+            "mean_clogp": 4.527,
+            "mean_mw": 410.07,
+            "perceiver_anchor_enrichment": 0.193,
+            "perceiver_rim_enrichment": 0.35
+          },
+          "ko_distant_rim_negative_control": {
+            "n_valid": 58,
+            "p_on_target_qsar_mean": 0.4629,
+            "p_on_target_qsar_ci95": [
+              0.3879,
+              0.5364
+            ],
+            "basic_amine_fraction": 0.9828,
+            "anchor_pharmacophore_rate": 0.9828,
+            "mean_clogp": 5.091,
+            "mean_mw": 452.85,
+            "perceiver_anchor_enrichment": 0.172,
+            "perceiver_rim_enrichment": 0.44
+          }
+        },
+        "stats_vs_baseline": {
+          "ko_anchor_mutagenesis": {
+            "delta_qsar": -0.0521,
+            "qsar_mwu_p": 0.301049,
+            "qsar_cliffs_delta": -0.1144,
+            "delta_mw": -37.23,
+            "mw_mwu_p": 0.004517,
+            "delta_clogp": -0.55,
+            "delta_anchor_pharm": -0.0792
+          },
+          "ko_quantum_electrostatics": {
+            "delta_qsar": -0.0746,
+            "qsar_mwu_p": 0.091507,
+            "qsar_cliffs_delta": -0.1797,
+            "delta_mw": -66.51,
+            "mw_mwu_p": 0.000001,
+            "delta_clogp": -0.857,
+            "delta_anchor_pharm": -0.0164
+          },
+          "ko_surface_geometry": {
+            "delta_qsar": -0.0432,
+            "qsar_mwu_p": 0.343644,
+            "qsar_cliffs_delta": -0.1043,
+            "delta_mw": -18.64,
+            "mw_mwu_p": 0.102734,
+            "delta_clogp": -0.286,
+            "delta_anchor_pharm": -0.0019
+          },
+          "ko_hydration_mlp": {
+            "delta_qsar": -0.0663,
+            "qsar_mwu_p": 0.128108,
+            "qsar_cliffs_delta": -0.1601,
+            "delta_mw": -47.94,
+            "mw_mwu_p": 0.000695,
+            "delta_clogp": -0.598,
+            "delta_anchor_pharm": 0.0169
+          },
+          "ko_distant_rim_negative_control": {
+            "delta_qsar": 0.0116,
+            "qsar_mwu_p": 0.863646,
+            "qsar_cliffs_delta": 0.0187,
+            "delta_mw": -5.16,
+            "mw_mwu_p": 0.658772,
+            "delta_clogp": -0.033,
+            "delta_anchor_pharm": -0.0003
+          }
+        }
+      },
+      {
+        "target_id": "HTR2A",
+        "pdb_id": "7WC8",
+        "family": "Serotonin 5-HT2A GPCR · Psychiatry",
+        "mutagenesis_label": "D155A",
+        "n_anchor_atoms_mutated": 8,
+        "n_rim_atoms_control": 8,
+        "interpretation": "Honest single-residue buffering (4-atom D155A p = 0.951) contrasted with 2.29× trained canonical anchor enrichment and a clean >8 Å distant-rim negative control (p = 0.764, δ = −0.032).",
+        "residue_plif_auroc_trained": 0.7407,
+        "residue_plif_auroc_null": 0.873,
+        "canonical_anchor_enrichment_trained": 2.285,
+        "canonical_anchor_enrichment_null": 1.088,
+        "per_head_atom_45a_aurocs": [
+          0.3765,
+          0.4528,
+          0.5957,
+          0.5962,
+          0.4341,
+          0.5775,
+          0.3658,
+          0.263
+        ],
+        "variants": {
+          "baseline_qg76": {
+            "n_valid": 62,
+            "p_on_target_qsar_mean": 0.2088,
+            "p_on_target_qsar_ci95": [
+              0.1519,
+              0.269
+            ],
+            "basic_amine_fraction": 0.8548,
+            "anchor_pharmacophore_rate": 0.8548,
+            "mean_clogp": 4.051,
+            "mean_mw": 357.38,
+            "perceiver_anchor_enrichment": 2.285,
+            "perceiver_rim_enrichment": 0.413
+          },
+          "ko_anchor_mutagenesis": {
+            "n_valid": 63,
+            "p_on_target_qsar_mean": 0.2359,
+            "p_on_target_qsar_ci95": [
+              0.1693,
+              0.304
+            ],
+            "basic_amine_fraction": 0.8571,
+            "anchor_pharmacophore_rate": 0.8571,
+            "mean_clogp": 3.754,
+            "mean_mw": 345.8,
+            "perceiver_anchor_enrichment": 4.392,
+            "perceiver_rim_enrichment": 0.402
+          },
+          "ko_quantum_electrostatics": {
+            "n_valid": 59,
+            "p_on_target_qsar_mean": 0.2379,
+            "p_on_target_qsar_ci95": [
+              0.1621,
+              0.314
+            ],
+            "basic_amine_fraction": 0.7797,
+            "anchor_pharmacophore_rate": 0.8136,
+            "mean_clogp": 3.516,
+            "mean_mw": 337.4,
+            "perceiver_anchor_enrichment": 2.018,
+            "perceiver_rim_enrichment": 0.517
+          },
+          "ko_surface_geometry": {
+            "n_valid": 51,
+            "p_on_target_qsar_mean": 0.16,
+            "p_on_target_qsar_ci95": [
+              0.1052,
+              0.2243
+            ],
+            "basic_amine_fraction": 0.9412,
+            "anchor_pharmacophore_rate": 0.9412,
+            "mean_clogp": 5.052,
+            "mean_mw": 488.68,
+            "perceiver_anchor_enrichment": 0.307,
+            "perceiver_rim_enrichment": 0.671
+          },
+          "ko_hydration_mlp": {
+            "n_valid": 64,
+            "p_on_target_qsar_mean": 0.1796,
+            "p_on_target_qsar_ci95": [
+              0.1318,
+              0.2363
+            ],
+            "basic_amine_fraction": 0.9219,
+            "anchor_pharmacophore_rate": 0.9219,
+            "mean_clogp": 4.44,
+            "mean_mw": 389.32,
+            "perceiver_anchor_enrichment": 2.261,
+            "perceiver_rim_enrichment": 0.515
+          },
+          "ko_distant_rim_negative_control": {
+            "n_valid": 62,
+            "p_on_target_qsar_mean": 0.2051,
+            "p_on_target_qsar_ci95": [
+              0.1466,
+              0.2679
+            ],
+            "basic_amine_fraction": 0.8387,
+            "anchor_pharmacophore_rate": 0.8387,
+            "mean_clogp": 4.073,
+            "mean_mw": 358.26,
+            "perceiver_anchor_enrichment": 2.268,
+            "perceiver_rim_enrichment": 0.767
+          }
+        },
+        "stats_vs_baseline": {
+          "ko_anchor_mutagenesis": {
+            "delta_qsar": 0.0271,
+            "qsar_mwu_p": 0.950783,
+            "qsar_cliffs_delta": 0.0067,
+            "delta_mw": -11.58,
+            "mw_mwu_p": 0.429485,
+            "delta_clogp": -0.297,
+            "delta_anchor_pharm": 0.0023
+          },
+          "ko_quantum_electrostatics": {
+            "delta_qsar": 0.0291,
+            "qsar_mwu_p": 0.472635,
+            "qsar_cliffs_delta": -0.076,
+            "delta_mw": -19.98,
+            "mw_mwu_p": 0.138743,
+            "delta_clogp": -0.535,
+            "delta_anchor_pharm": -0.0413
+          },
+          "ko_surface_geometry": {
+            "delta_qsar": -0.0487,
+            "qsar_mwu_p": 0.264231,
+            "qsar_cliffs_delta": -0.1227,
+            "delta_mw": 131.3,
+            "mw_mwu_p": 0,
+            "delta_clogp": 1,
+            "delta_anchor_pharm": 0.0863
+          },
+          "ko_hydration_mlp": {
+            "delta_qsar": -0.0292,
+            "qsar_mwu_p": 0.521069,
+            "qsar_cliffs_delta": -0.0665,
+            "delta_mw": 31.94,
+            "mw_mwu_p": 0.037858,
+            "delta_clogp": 0.389,
+            "delta_anchor_pharm": 0.067
+          },
+          "ko_distant_rim_negative_control": {
+            "delta_qsar": -0.0037,
+            "qsar_mwu_p": 0.764276,
+            "qsar_cliffs_delta": -0.0315,
+            "delta_mw": 0.88,
+            "mw_mwu_p": 0.930302,
+            "delta_clogp": 0.021,
+            "delta_anchor_pharm": -0.0161
+          }
+        }
+      }
+    ]
+  },
+  "hero_complexes": [
+    {
+      "id": "cns_DRD1_hero",
+      "target": "DRD1",
+      "pdb_id": "DRD1_9LLG",
+      "title": "Tourette DRD1 Hero (9LLG)",
+      "family": "Class A Dopamine D1 GPCR",
+      "disorder": "Tourette Syndrome (Anti-EPS)",
+      "suite": "cns",
+      "mechanism": "Selective DRD1 antagonism sparing off-target DRD2 (6CM4) via Asp103 salt-bridge geometry.",
+      "source_label": "CNS Unified (Zero-Vina)",
+      "smiles": "Cc1nc(C)n(-c2ccc(C3=NCCN3)cc2)c1C",
+      "vina_dg": -8.204,
+      "native_vina_dg": -9.728,
+      "delta_vs_native_kcal": 1.524,
+      "counter_target": "DRD2",
+      "off_target_vina_dg": -7.791,
+      "paralog_ddg_kcal": -0.413,
+      "le": 0.4318,
+      "mw": 254.15,
+      "qed": 0.8919,
+      "sa": 2.5289,
+      "sa_norm": 0.8301,
+      "cns_mpo_v2": 5.667,
+      "bbb_prob": 0.8996,
+      "herg_prob": 0.1291,
+      "v4_12ep_safe": true,
+      "pb_valid": true,
+      "beyond_pb_physical": true,
+      "beyond_pb_all7": true,
+      "reality_score": 0.9958,
+      "top1_anchor": true,
+      "canonical_anchors": [
+        "ASP103"
+      ],
+      "n_interactions": 13,
+      "counts_by_type": {
+        "salt_bridge": 2,
+        "pi_stacking": 1,
+        "hydrophobic": 10
+      },
+      "interactions": [
+        {
+          "kind": "salt_bridge",
+          "protein_residue": "ASP103:R",
+          "protein_atom": "OD2",
+          "ligand_element": "N",
+          "distance_angstrom": 3.207,
+          "angle_deg": null,
+          "subtype": "protein_anion"
+        },
+        {
+          "kind": "salt_bridge",
+          "protein_residue": "ASP103:R",
+          "protein_atom": "OD2",
+          "ligand_element": "N",
+          "distance_angstrom": 4.148,
+          "angle_deg": null,
+          "subtype": "protein_anion"
+        },
+        {
+          "kind": "pi_stacking",
+          "protein_residue": "PHE289:R",
+          "protein_atom": "RING",
+          "ligand_element": "RING",
+          "distance_angstrom": 4.836,
+          "angle_deg": 88.93,
+          "subtype": "t_shaped"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE104:R",
+          "protein_atom": "CG1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.466,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "PHE289:R",
+          "protein_atom": "CE2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.522,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE111:R",
+          "protein_atom": "CG2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.569,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TRP285:R",
+          "protein_atom": "CZ2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.637,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE104:R",
+          "protein_atom": "CG2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.712,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE104:R",
+          "protein_atom": "CG1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.813,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE104:R",
+          "protein_atom": "CG1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.818,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "PHE289:R",
+          "protein_atom": "CZ",
+          "ligand_element": "C",
+          "distance_angstrom": 3.82,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "PHE288:R",
+          "protein_atom": "CZ",
+          "ligand_element": "C",
+          "distance_angstrom": 3.841,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "PHE203:R",
+          "protein_atom": "CD1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.862,
+          "angle_deg": null,
+          "subtype": "apolar"
+        }
+      ],
+      "has_studio3d_target": true,
+      "detail_json_path": "data/v9_heroes/cns_DRD1_hero.json"
+    },
+    {
+      "id": "cns_MAOB_hero",
+      "target": "MAOB",
+      "pdb_id": "MAOB_2V5Z",
+      "title": "Alzheimer's MAO-B Hero (2V5Z)",
+      "family": "Mitochondrial Flavoenzyme (+FAD)",
+      "disorder": "Alzheimer's / Parkinson's",
+      "suite": "cns",
+      "mechanism": "Aromatic-cage engagement (TYR398, PHE343, TYR326, ILE199) achieving −2.242 kcal/mol selectivity over MAO-A.",
+      "source_label": "CNS Unified (Zero-Vina)",
+      "smiles": "O=C1Cc2ccc(O)cc2CN1CC=Cc1ccccc1",
+      "vina_dg": -11.074,
+      "native_vina_dg": -9.967,
+      "delta_vs_native_kcal": -1.107,
+      "counter_target": "MAOA",
+      "off_target_vina_dg": -8.832,
+      "paralog_ddg_kcal": -2.242,
+      "le": 0.5273,
+      "mw": 279.13,
+      "qed": 0.938,
+      "sa": 2.3808,
+      "sa_norm": 0.8466,
+      "cns_mpo_v2": 5.667,
+      "bbb_prob": 0.8614,
+      "herg_prob": 0.0851,
+      "v4_12ep_safe": true,
+      "pb_valid": true,
+      "beyond_pb_physical": true,
+      "beyond_pb_all7": false,
+      "reality_score": 0.9312,
+      "top1_anchor": true,
+      "canonical_anchors": [
+        "TYR398",
+        "TYR435",
+        "FAD500",
+        "FAD"
+      ],
+      "n_interactions": 18,
+      "counts_by_type": {
+        "hydrophobic": 18
+      },
+      "interactions": [
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "LEU171:A",
+          "protein_atom": "CD2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.439,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "LEU164:A",
+          "protein_atom": "CD1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.454,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR398:A",
+          "protein_atom": "CE2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.616,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE199:A",
+          "protein_atom": "CB",
+          "ligand_element": "C",
+          "distance_angstrom": 3.682,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "PHE168:A",
+          "protein_atom": "CB",
+          "ligand_element": "C",
+          "distance_angstrom": 3.699,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR398:A",
+          "protein_atom": "CE2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.727,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "PHE343:A",
+          "protein_atom": "CE1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.757,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR326:A",
+          "protein_atom": "CE1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.785,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE199:A",
+          "protein_atom": "CB",
+          "ligand_element": "C",
+          "distance_angstrom": 3.795,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE316:A",
+          "protein_atom": "CD1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.805,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "LEU171:A",
+          "protein_atom": "CG",
+          "ligand_element": "C",
+          "distance_angstrom": 3.833,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "LEU171:A",
+          "protein_atom": "CD2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.919,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE199:A",
+          "protein_atom": "CB",
+          "ligand_element": "C",
+          "distance_angstrom": 3.922,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE316:A",
+          "protein_atom": "CD1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.93,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "LEU171:A",
+          "protein_atom": "CD2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.957,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "LEU167:A",
+          "protein_atom": "CD2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.978,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "GLN206:A",
+          "protein_atom": "CG",
+          "ligand_element": "C",
+          "distance_angstrom": 3.98,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ILE199:A",
+          "protein_atom": "CG2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.984,
+          "angle_deg": null,
+          "subtype": "apolar"
+        }
+      ],
+      "has_studio3d_target": true,
+      "detail_json_path": "data/v9_heroes/cns_MAOB_hero.json"
+    },
+    {
+      "id": "cns_BACE1_hero",
+      "target": "BACE1",
+      "pdb_id": "BACE1_6EQM",
+      "title": "Alzheimer's BACE1 Hero (6EQM)",
+      "family": "β-Secretase Aspartyl Protease",
+      "disorder": "Alzheimer's Disease",
+      "suite": "cns",
+      "mechanism": "Direct catalytic ASP32 (3.08 Å) & SER35 (3.15 Å) H-bonding plus dual parallel TYR71 π-stacking.",
+      "source_label": "CNS Unified (Zero-Vina)",
+      "smiles": "Cc1nnc(C2CC2)n1-c1ccc2nc(N)nc(C3CC3)c2c1",
+      "vina_dg": -7.14,
+      "native_vina_dg": -10.148,
+      "delta_vs_native_kcal": 3.008,
+      "counter_target": "BACE2",
+      "off_target_vina_dg": -6.899,
+      "paralog_ddg_kcal": -0.241,
+      "le": 0.3104,
+      "mw": 306.16,
+      "qed": 0.8042,
+      "sa": 2.6371,
+      "sa_norm": 0.8181,
+      "cns_mpo_v2": 5.667,
+      "bbb_prob": 0.646,
+      "herg_prob": 0.2285,
+      "v4_12ep_safe": false,
+      "pb_valid": true,
+      "beyond_pb_physical": true,
+      "beyond_pb_all7": true,
+      "reality_score": 0.9958,
+      "top1_anchor": true,
+      "canonical_anchors": [
+        "ASP32",
+        "ASP228",
+        "ASP93",
+        "ASP289"
+      ],
+      "n_interactions": 12,
+      "counts_by_type": {
+        "hbond": 2,
+        "pi_stacking": 2,
+        "hydrophobic": 8
+      },
+      "interactions": [
+        {
+          "kind": "hbond",
+          "protein_residue": "ASP32:A",
+          "protein_atom": "OD2",
+          "ligand_element": "N",
+          "distance_angstrom": 3.08,
+          "angle_deg": 135.32,
+          "subtype": "donor_ligand"
+        },
+        {
+          "kind": "hbond",
+          "protein_residue": "SER35:A",
+          "protein_atom": "OG",
+          "ligand_element": "N",
+          "distance_angstrom": 3.152,
+          "angle_deg": 145.52,
+          "subtype": "donor_ligand"
+        },
+        {
+          "kind": "pi_stacking",
+          "protein_residue": "TYR71:A",
+          "protein_atom": "RING",
+          "ligand_element": "RING",
+          "distance_angstrom": 3.751,
+          "angle_deg": 7.89,
+          "subtype": "parallel"
+        },
+        {
+          "kind": "pi_stacking",
+          "protein_residue": "TYR71:A",
+          "protein_atom": "RING",
+          "ligand_element": "RING",
+          "distance_angstrom": 4.084,
+          "angle_deg": 7.66,
+          "subtype": "parallel"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "PHE108:A",
+          "protein_atom": "CD1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.563,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR71:A",
+          "protein_atom": "CD2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.588,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "PHE108:A",
+          "protein_atom": "CD1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.647,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR71:A",
+          "protein_atom": "CE1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.719,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR71:A",
+          "protein_atom": "CD1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.845,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR71:A",
+          "protein_atom": "CD1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.894,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR71:A",
+          "protein_atom": "CD1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.973,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "THR231:A",
+          "protein_atom": "CG2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.974,
+          "angle_deg": null,
+          "subtype": "apolar"
+        }
+      ],
+      "has_studio3d_target": true,
+      "detail_json_path": "data/v9_heroes/cns_BACE1_hero.json"
+    },
+    {
+      "id": "casf_hero",
+      "target": "2WBG",
+      "pdb_id": "2wbg",
+      "title": "CASF-2016 Hero 2WBG",
+      "family": "General SBDD Blind Test Complex",
+      "disorder": "CASF-2016 Blind Benchmark",
+      "suite": "casf",
+      "mechanism": "Beats native co-crystal Vina by −2.260 kcal/mol with TRP324/HIS180 H-bonds and TYR295/TRP324 π-stacking.",
+      "source_label": "General SBDD (NovoMolGen-157M · Zero-Vina)",
+      "smiles": "CN1C(=O)c2cc(NS(=O)(=O)c3cccc(-c4ccc(Cl)cc4)c3)ccc2S1(=O)=O",
+      "vina_dg": -9.958,
+      "native_vina_dg": -7.698,
+      "delta_vs_native_kcal": -2.26,
+      "counter_target": null,
+      "off_target_vina_dg": null,
+      "paralog_ddg_kcal": null,
+      "le": 0.3319,
+      "mw": 462.01,
+      "qed": 0.6382,
+      "sa": 2.365,
+      "sa_norm": 0.8483,
+      "cns_mpo_v2": null,
+      "bbb_prob": null,
+      "herg_prob": null,
+      "v4_12ep_safe": null,
+      "pb_valid": true,
+      "beyond_pb_physical": true,
+      "beyond_pb_all7": true,
+      "reality_score": 0.9235,
+      "top1_anchor": null,
+      "canonical_anchors": [
+        "TRP324:A",
+        "HIS180:A",
+        "TYR295:A",
+        "VAL173:A",
+        "VAL169:A"
+      ],
+      "n_interactions": 16,
+      "counts_by_type": {
+        "hbond": 2,
+        "pi_stacking": 2,
+        "hydrophobic": 12
+      },
+      "interactions": [
+        {
+          "kind": "hbond",
+          "protein_residue": "TRP324:A",
+          "protein_atom": "NE1",
+          "ligand_element": "O",
+          "distance_angstrom": 3.143,
+          "angle_deg": 128.93,
+          "subtype": "donor_protein"
+        },
+        {
+          "kind": "hbond",
+          "protein_residue": "HIS180:A",
+          "protein_atom": "NE2",
+          "ligand_element": "O",
+          "distance_angstrom": 3.332,
+          "angle_deg": null,
+          "subtype": "donor_protein"
+        },
+        {
+          "kind": "pi_stacking",
+          "protein_residue": "TYR295:A",
+          "protein_atom": "RING",
+          "ligand_element": "RING",
+          "distance_angstrom": 4.052,
+          "angle_deg": 7.97,
+          "subtype": "parallel"
+        },
+        {
+          "kind": "pi_stacking",
+          "protein_residue": "TRP324:A",
+          "protein_atom": "RING",
+          "ligand_element": "RING",
+          "distance_angstrom": 4.71,
+          "angle_deg": 55.62,
+          "subtype": "t_shaped"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TRP324:A",
+          "protein_atom": "CH2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.222,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TRP324:A",
+          "protein_atom": "CZ3",
+          "ligand_element": "C",
+          "distance_angstrom": 3.468,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR295:A",
+          "protein_atom": "CB",
+          "ligand_element": "C",
+          "distance_angstrom": 3.713,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR295:A",
+          "protein_atom": "CE1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.714,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR295:A",
+          "protein_atom": "CE1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.771,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR295:A",
+          "protein_atom": "CE1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.786,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "VAL173:A",
+          "protein_atom": "CG2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.843,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "VAL173:A",
+          "protein_atom": "CG2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.884,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR295:A",
+          "protein_atom": "CE1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.913,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR295:A",
+          "protein_atom": "CE1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.926,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR295:A",
+          "protein_atom": "CD1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.941,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "VAL169:A",
+          "protein_atom": "CG2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.967,
+          "angle_deg": null,
+          "subtype": "apolar"
+        }
+      ],
+      "has_studio3d_target": false,
+      "detail_json_path": "data/v9_heroes/casf_hero.json"
+    },
+    {
+      "id": "casf_hero_2",
+      "target": "1LPG",
+      "pdb_id": "1lpg",
+      "title": "CASF-2016 Hero 1LPG (Factor Xa)",
+      "family": "General SBDD Blind Test Complex",
+      "disorder": "CASF-2016 Blind Benchmark",
+      "suite": "casf",
+      "mechanism": "High-affinity Factor Xa hit (−9.786 kcal/mol, QED 0.690, Beyond-PB All-7 PASS) locking ALA190 H-bond & TYR99 π-stack.",
+      "source_label": "General SBDD (NovoMolGen-157M · Zero-Vina)",
+      "smiles": "CC(C)n1nc2c(c1-c1ccc3c(c1)CN(C(=O)c1ccc(O)cc1)CC3)CS2",
+      "vina_dg": -9.786,
+      "native_vina_dg": -10.523,
+      "delta_vs_native_kcal": 0.737,
+      "counter_target": null,
+      "off_target_vina_dg": null,
+      "paralog_ddg_kcal": null,
+      "le": 0.3374,
+      "mw": 405.15,
+      "qed": 0.6896,
+      "sa": 2.8184,
+      "sa_norm": 0.798,
+      "cns_mpo_v2": null,
+      "bbb_prob": null,
+      "herg_prob": null,
+      "v4_12ep_safe": null,
+      "pb_valid": true,
+      "beyond_pb_physical": true,
+      "beyond_pb_all7": true,
+      "reality_score": 0.752,
+      "top1_anchor": null,
+      "canonical_anchors": [
+        "ALA190:B",
+        "TYR99:B",
+        "TRP215:B",
+        "VAL213:B",
+        "PHE174:B"
+      ],
+      "n_interactions": 10,
+      "counts_by_type": {
+        "hbond": 1,
+        "pi_stacking": 1,
+        "hydrophobic": 8
+      },
+      "interactions": [
+        {
+          "kind": "hbond",
+          "protein_residue": "ALA190:B",
+          "protein_atom": "O",
+          "ligand_element": "O",
+          "distance_angstrom": 3.245,
+          "angle_deg": 150.52,
+          "subtype": "donor_ligand"
+        },
+        {
+          "kind": "pi_stacking",
+          "protein_residue": "TYR99:B",
+          "protein_atom": "RING",
+          "ligand_element": "RING",
+          "distance_angstrom": 4.173,
+          "angle_deg": 23.89,
+          "subtype": "parallel"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TRP215:B",
+          "protein_atom": "CD2",
+          "ligand_element": "C",
+          "distance_angstrom": 3.547,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "VAL213:B",
+          "protein_atom": "CG1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.587,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TYR99:B",
+          "protein_atom": "CG",
+          "ligand_element": "C",
+          "distance_angstrom": 3.683,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TRP215:B",
+          "protein_atom": "CE3",
+          "ligand_element": "C",
+          "distance_angstrom": 3.704,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "PHE174:B",
+          "protein_atom": "CG",
+          "ligand_element": "C",
+          "distance_angstrom": 3.797,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "VAL213:B",
+          "protein_atom": "CG1",
+          "ligand_element": "C",
+          "distance_angstrom": 3.809,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "ALA190:B",
+          "protein_atom": "CB",
+          "ligand_element": "C",
+          "distance_angstrom": 3.975,
+          "angle_deg": null,
+          "subtype": "apolar"
+        },
+        {
+          "kind": "hydrophobic",
+          "protein_residue": "TRP215:B",
+          "protein_atom": "CB",
+          "ligand_element": "C",
+          "distance_angstrom": 3.997,
+          "angle_deg": null,
+          "subtype": "apolar"
+        }
+      ],
+      "has_studio3d_target": false,
+      "detail_json_path": "data/v9_heroes/casf_hero_2.json"
+    }
+  ],
+  "discoveries": {
+    "law1_physics": {
+      "bootstrap_eht_vs_qeq_lp": {
+        "r_base": 0.5835,
+        "r_new": 0.5277,
+        "delta_r": -0.0558,
+        "ci95_low": -0.0745,
+        "ci95_high": -0.0364,
+        "p_value_one_sided": 1
+      },
+      "models": [
+        {
+          "key": "size_only",
+          "label": "Size-Only Control (2D)",
+          "coupled_only": false,
+          "n_features": 2,
+          "lp_ood_r": 0.4186,
+          "casf_r": 0.4909,
+          "lp_ood_rmse": 1.7268
+        },
+        {
+          "key": "classical_static",
+          "label": "Classical Static (9D)",
+          "coupled_only": true,
+          "n_features": 9,
+          "lp_ood_r": 0.4675,
+          "casf_r": 0.6646,
+          "lp_ood_rmse": 1.6768
+        },
+        {
+          "key": "geom_only",
+          "label": "3D Cavity Geometry Only (10D)",
+          "coupled_only": true,
+          "n_features": 10,
+          "lp_ood_r": 0.5725,
+          "casf_r": 0.7161,
+          "lp_ood_rmse": 1.5315
+        },
+        {
+          "key": "classical_qeq",
+          "label": "Coupled QEq Interface (16D)",
+          "coupled_only": true,
+          "n_features": 16,
+          "lp_ood_r": 0.5835,
+          "casf_r": 0.6982,
+          "lp_ood_rmse": 1.5173
+        },
+        {
+          "key": "quantum_eht_qeq",
+          "label": "+ Uncoupled Global EHT (20D · Trap!)",
+          "coupled_only": false,
+          "n_features": 20,
+          "lp_ood_r": 0.5277,
+          "casf_r": 0.7129,
+          "lp_ood_rmse": 1.6056
+        },
+        {
+          "key": "quantum_eht_coupled_only",
+          "label": "Coupled EHT Only (17D · Recovered)",
+          "coupled_only": true,
+          "n_features": 17,
+          "lp_ood_r": 0.5719,
+          "casf_r": 0.6962,
+          "lp_ood_rmse": 1.5268
+        }
+      ]
+    },
+    "law1_neural": {
+      "lp_v6_baseline_r": 0.3138,
+      "lp_ecfp": {
+        "r": 0.4072,
+        "shuffled_r": 0.1462,
+        "causal_delta_r": 0.261,
+        "clip_auc": 0.7456
+      },
+      "lp_dual": {
+        "r": 0.3625,
+        "shuffled_r": 0.3415,
+        "causal_delta_r": 0.021,
+        "clip_auc": 0.8502
+      },
+      "casf_ecfp": {
+        "r": 0.722,
+        "shuffled_r": 0.4197,
+        "causal_delta_r": 0.3023
+      },
+      "casf_dual": {
+        "r": 0.7166,
+        "shuffled_r": 0.708,
+        "causal_delta_r": 0.0086
+      }
+    },
+    "law2_kernels_vs_trees": {
+      "models": [
+        {
+          "key": "krr_rbf_std",
+          "label": "KRR-RBF (Std)",
+          "family": "Smooth Kernel",
+          "lp_v6_900_r": 0.6123,
+          "lp_full_1333_r": 0.565,
+          "casf_285_r": 0.7096
+        },
+        {
+          "key": "svr_rbf_qt",
+          "label": "SVR-RBF (QT)",
+          "family": "Smooth Kernel",
+          "lp_v6_900_r": 0.6091,
+          "lp_full_1333_r": 0.5773,
+          "casf_285_r": 0.7285
+        },
+        {
+          "key": "krr_lap_std",
+          "label": "KRR-Laplacian",
+          "family": "Smooth Kernel",
+          "lp_v6_900_r": 0.5955,
+          "lp_full_1333_r": 0.5724,
+          "casf_285_r": 0.737
+        },
+        {
+          "key": "svr_rbf_std",
+          "label": "SVR-RBF (Std)",
+          "family": "Smooth Kernel",
+          "lp_v6_900_r": 0.5935,
+          "lp_full_1333_r": 0.5567,
+          "casf_285_r": 0.7437
+        },
+        {
+          "key": "hgb_bag5",
+          "label": "HistGBR (Bag5)",
+          "family": "Decision Tree",
+          "lp_v6_900_r": 0.5432,
+          "lp_full_1333_r": 0.508,
+          "casf_285_r": 0.7384
+        },
+        {
+          "key": "random_forest",
+          "label": "Random Forest",
+          "family": "Decision Tree",
+          "lp_v6_900_r": 0.542,
+          "lp_full_1333_r": 0.4945,
+          "casf_285_r": 0.7541
+        },
+        {
+          "key": "extra_trees",
+          "label": "ExtraTrees",
+          "family": "Decision Tree",
+          "lp_v6_900_r": 0.5297,
+          "lp_full_1333_r": 0.4867,
+          "casf_285_r": 0.7539
+        },
+        {
+          "key": "ridge",
+          "label": "Ridge Linear",
+          "family": "Linear",
+          "lp_v6_900_r": 0.5348,
+          "lp_full_1333_r": 0.5107,
+          "casf_285_r": 0.6817
+        }
+      ],
+      "ensemble_30d": {
+        "lp_v6_900_r": 0.6168,
+        "lp_v6_900_rmse": 1.4426,
+        "lp_full_1333_r": 0.5888,
+        "lp_full_1333_rmse": 1.4652,
+        "casf_285_r": 0.7509,
+        "casf_285_rmse": 1.4945,
+        "conformal_lp_pct": 90.17,
+        "conformal_casf_pct": 89.82
+      },
+      "crystal_38d_v9": {
+        "lp_v6_900_r": 0.6143,
+        "lp_full_1333_r": 0.5814,
+        "casf_285_r": 0.7578,
+        "casf_285_rmse": 1.4835,
+        "casf_wrong_pocket_r": -0.3089,
+        "bootstrap_casf_delta_r": 0.0069,
+        "bootstrap_casf_p": 0.006993
+      },
+      "hybrid_stacking": {
+        "casf_5model_v9_r": 0.7908,
+        "casf_5model_v9_rho": 0.7945,
+        "casf_5model_v9_rmse": 1.3915,
+        "casf_5model_v9_conformal_pct": 89.47,
+        "casf_strict_lp_zero_overlap_r": 0.7776,
+        "casf_strict_lp_zero_overlap_rmse": 1.4411,
+        "lp_ood_hybrid_r": 0.5554
+      },
+      "fast3d_domain_collapse": {
+        "crystal_on_placed_r": 0.0282,
+        "crystal_on_placed_rmse": 3.1029,
+        "placed_38d_v9_casf_r": 0.6886,
+        "placed_38d_v9_casf_rmse": 1.6227,
+        "placed_38d_v9_ph74_casf_r": 0.6881,
+        "placed_38d_v9_ph74_lp_r": 0.5224,
+        "placed_30d_v8_casf_r": 0.6725,
+        "placed_30d_v8_ph74_lp_r": 0.5304,
+        "placed_16d_v7_casf_r": 0.6576,
+        "wrong_pocket_casf_r": 0.4426,
+        "size_only_casf_r": 0.5121,
+        "autodock_vina_casf_r": 0.604,
+        "lin_f9_casf_r": 0.68,
+        "median_clash_v8_1conf": 2.489,
+        "median_clash_v9_mc6dof": 1.143,
+        "bootstrap_delta_r_vs_collapse": 0.6443
+      }
+    },
+    "casf_v9_5arm_pareto": {
+      "benchmark": "CASF-2016 30-pocket blind AutoDock Vina v1.2.7 + 7-Axis Beyond-PB",
+      "native_vina_mean": -8.2455,
+      "v8_flagship_vina": -7.4998,
+      "v8_best_vina": -7.5585,
+      "arms_passing_q1s_lt_005": 3,
+      "arms": [
+        {
+          "key": "v9_tri_brics_h2l",
+          "label": "v9 Tri-BRICS-H2L (Flagship)",
+          "role": "Best Mean Vina & PB (95.3%)",
+          "grammar": "Tri-Pool + 1R Diverse BRICS",
+          "vina_mean": -7.7303,
+          "vina_median": -7.746,
+          "vina_best_of_5": -8.5512,
+          "high_affinity_pct": 42.7,
+          "qed_mean": 0.6829,
+          "sa_norm_mean": 0.8465,
+          "posebusters_pct": 95.3,
+          "beyond_pb_all7_pct": 63.3,
+          "delta_vina_kcal": -0.9646,
+          "pockets_matched_better": 20,
+          "wilcoxon_p_1s": 0.015492,
+          "wilcoxon_p_2s": 0.030985,
+          "bh_fdr_q_1s": 0.02582,
+          "bh_fdr_q_2s": 0.051642,
+          "cliffs_delta": 0.16
+        },
+        {
+          "key": "v9_duo_novosafe",
+          "label": "v9 Duo Novo+SAFE (0R)",
+          "role": "Record Best-5 (−8.667) & HA (44.7%)",
+          "grammar": "NovoMolGen + SAFE-GPT",
+          "vina_mean": -7.7181,
+          "vina_median": -7.7055,
+          "vina_best_of_5": -8.6666,
+          "high_affinity_pct": 44.7,
+          "qed_mean": 0.6945,
+          "sa_norm_mean": 0.8603,
+          "posebusters_pct": 94.7,
+          "beyond_pb_all7_pct": 60,
+          "delta_vina_kcal": -0.9285,
+          "pockets_matched_better": 18,
+          "wilcoxon_p_1s": 0.014663,
+          "wilcoxon_p_2s": 0.029326,
+          "bh_fdr_q_1s": 0.02582,
+          "bh_fdr_q_2s": 0.051642,
+          "cliffs_delta": 0.1822
+        },
+        {
+          "key": "v9_tri_stratified",
+          "label": "v9 Tri-Stratified (0R)",
+          "role": "Record Causality (ΔVina −1.104, q₂ₛ 0.022)",
+          "grammar": "3-Backbone Stratified",
+          "vina_mean": -7.718,
+          "vina_median": -7.7565,
+          "vina_best_of_5": -8.5468,
+          "high_affinity_pct": 44,
+          "qed_mean": 0.6925,
+          "sa_norm_mean": 0.8616,
+          "posebusters_pct": 92.7,
+          "beyond_pb_all7_pct": 54,
+          "delta_vina_kcal": -1.104,
+          "pockets_matched_better": 22,
+          "wilcoxon_p_1s": 0.002169,
+          "wilcoxon_p_2s": 0.004338,
+          "bh_fdr_q_1s": 0.010845,
+          "bh_fdr_q_2s": 0.02169,
+          "cliffs_delta": 0.2289
+        },
+        {
+          "key": "v9_novomolgen157m",
+          "label": "v9 NovoMolGen-157M",
+          "role": "Record BPB-All7 (65.3%) · Synergy Control",
+          "grammar": "BPE SMILES",
+          "vina_mean": -7.6585,
+          "vina_median": -7.4495,
+          "vina_best_of_5": -8.4276,
+          "high_affinity_pct": 40,
+          "qed_mean": 0.6814,
+          "sa_norm_mean": 0.842,
+          "posebusters_pct": 93.3,
+          "beyond_pb_all7_pct": 65.3,
+          "delta_vina_kcal": -0.7507,
+          "pockets_matched_better": 17,
+          "wilcoxon_p_1s": 0.042033,
+          "wilcoxon_p_2s": 0.084065,
+          "bh_fdr_q_1s": 0.05242,
+          "bh_fdr_q_2s": 0.10484,
+          "cliffs_delta": 0.1689
+        },
+        {
+          "key": "v9_tri_h2l_2round",
+          "label": "v9 Tri-H2L 2-Round (Ablation)",
+          "role": "Honest 2R Greedy Goodharting Control",
+          "grammar": "Tri-Pool + 2R Greedy H2L",
+          "vina_mean": -7.5412,
+          "vina_median": -7.518,
+          "vina_best_of_5": -8.2665,
+          "high_affinity_pct": 40.7,
+          "qed_mean": 0.6799,
+          "sa_norm_mean": 0.8099,
+          "posebusters_pct": 91.3,
+          "beyond_pb_all7_pct": 49.3,
+          "delta_vina_kcal": -0.7015,
+          "pockets_matched_better": 19,
+          "wilcoxon_p_1s": 0.05242,
+          "wilcoxon_p_2s": 0.10484,
+          "bh_fdr_q_1s": 0.05242,
+          "bh_fdr_q_2s": 0.10484,
+          "cliffs_delta": 0.0422
+        }
+      ]
+    },
+    "cns_and_bioemu": {
+      "cns_unified_v9": {
+        "vina_mean": -7.7675,
+        "vina_best": -11.421,
+        "v8_vina_mean": -7.9062,
+        "qed_mean": 0.7928,
+        "posebusters_pct": 92,
+        "beyond_pb_phys_pct": 48,
+        "v8_beyond_pb_phys_pct": 60,
+        "beyond_pb_all7_pct": 12,
+        "beyond_pb_all7_shuffled_pct": 6,
+        "top1_anchor_pct": 42,
+        "top1_anchor_shuffled_pct": 28,
+        "v8_top1_anchor_pct": 30,
+        "top5_12ep_safe_pct": 44,
+        "v8_top5_12ep_safe_pct": 42,
+        "top5_herg_mean": 0.227,
+        "top5_mpo_mean": 5.3615,
+        "delta_qsar": 0.2381,
+        "delta_qsar_p_1s": 0.013672,
+        "delta_qsar_p_2s": 0.027344,
+        "delta_qsar_cliffs_delta": 0.62,
+        "delta_vina_kcal": 0.0384,
+        "delta_vina_p_2s": 1,
+        "paralog_overall_ddg": -0.216,
+        "v8_paralog_overall_ddg": 0.051,
+        "paralog_selective_pct": 40,
+        "paralog_panels": [
+          {
+            "panel": "PDE10A_vs_VMAT2",
+            "mean_ddg_kcal": 1.005,
+            "best_ddg_kcal": 0.694,
+            "selective_pct": 0,
+            "on_vina_mean": -7.331,
+            "off_vina_mean": -8.336
+          },
+          {
+            "panel": "CHRM4_vs_CHRM1",
+            "mean_ddg_kcal": -0.564,
+            "best_ddg_kcal": -3.09,
+            "selective_pct": 60,
+            "on_vina_mean": -5.954,
+            "off_vina_mean": -5.389
+          },
+          {
+            "panel": "BACE1_vs_BACE2",
+            "mean_ddg_kcal": 0.353,
+            "best_ddg_kcal": 0.005,
+            "selective_pct": 0,
+            "on_vina_mean": -6.713,
+            "off_vina_mean": -7.066
+          },
+          {
+            "panel": "MAOB_vs_MAOA",
+            "mean_ddg_kcal": -1.941,
+            "best_ddg_kcal": -5.136,
+            "selective_pct": 100,
+            "on_vina_mean": -8.941,
+            "off_vina_mean": -7
+          },
+          {
+            "panel": "DRD1_vs_DRD2",
+            "mean_ddg_kcal": 0.069,
+            "best_ddg_kcal": -0.504,
+            "selective_pct": 40,
+            "on_vina_mean": -8.666,
+            "off_vina_mean": -8.735
+          }
+        ]
+      },
+      "safegpt_rescue": {
+        "v4_uniqueness_pct": 57.5,
+        "v7_uniqueness_pct": 99.15,
+        "v4_mw_mean": 189.1,
+        "v7_mw_mean": 349.48,
+        "v4_vina_10target": -7.069,
+        "v7_vina_10target": -8.3743,
+        "delta_qsar": 0.1616,
+        "wilcoxon_p_qsar": 0.009766,
+        "cliffs_delta_qsar": 0.46
+      },
+      "bioemu_7rec_v9": {
+        "n_receptors": 7,
+        "n_ligands_ms": 140,
+        "n_ligands_ss": 139,
+        "receptors_multistate_better": "3/7",
+        "single_heldout_vina": -6.7091,
+        "multi_heldout_vina": -7.2269,
+        "single_degradation": 1.2761,
+        "multi_degradation": 1.0306,
+        "single_heldout_pb_pct": 91.4,
+        "multi_heldout_pb_pct": 92.1,
+        "single_heldout_bpb_pct": 38.9,
+        "multi_heldout_bpb_pct": 47.1,
+        "delta_heldout_vina": -0.5179,
+        "stratified_perm_1s": 0.044896,
+        "stratified_perm_2s": 0.093891,
+        "stratified_perm_worst_1s": 0.047095,
+        "wilcoxon_p_receptor_1s": 0.34375,
+        "mwu_p_1s": 0.436917,
+        "per_receptor": [
+          {
+            "receptor": "DRD1",
+            "heldout_state": "DRD1_9URL",
+            "ensemble_source": "Cryo-EM",
+            "single_heldout_vina": -7.714,
+            "multi_heldout_vina": -7.558,
+            "single_pb_pct": 100,
+            "multi_pb_pct": 100
+          },
+          {
+            "receptor": "VMAT2",
+            "heldout_state": "VMAT2_9KQ8",
+            "ensemble_source": "pfANM",
+            "single_heldout_vina": -7.747,
+            "multi_heldout_vina": -7.683,
+            "single_pb_pct": 100,
+            "multi_pb_pct": 100
+          },
+          {
+            "receptor": "ADRA2A",
+            "heldout_state": "ADRA2A_7EJ8",
+            "ensemble_source": "Cryo-EM",
+            "single_heldout_vina": -6.559,
+            "multi_heldout_vina": -6.047,
+            "single_pb_pct": 95,
+            "multi_pb_pct": 85
+          },
+          {
+            "receptor": "DRD2",
+            "heldout_state": "DRD2_6LUQ",
+            "ensemble_source": "pfANM",
+            "single_heldout_vina": -8.431,
+            "multi_heldout_vina": -9.184,
+            "single_pb_pct": 100,
+            "multi_pb_pct": 100
+          },
+          {
+            "receptor": "PDE10A",
+            "heldout_state": "PDE10A_5SFE",
+            "ensemble_source": "Cryo-EM",
+            "single_heldout_vina": -7.495,
+            "multi_heldout_vina": -7.748,
+            "single_pb_pct": 100,
+            "multi_pb_pct": 100
+          },
+          {
+            "receptor": "CHRM4",
+            "heldout_state": "CHRM4_7TRK",
+            "ensemble_source": "Cryo-EM",
+            "single_heldout_vina": -0.023,
+            "multi_heldout_vina": -3.57,
+            "single_pb_pct": 45,
+            "multi_pb_pct": 60
+          },
+          {
+            "receptor": "HTR2A",
+            "heldout_state": "HTR2A_9WZO",
+            "ensemble_source": "Cryo-EM",
+            "single_heldout_vina": -9.046,
+            "multi_heldout_vina": -8.798,
+            "single_pb_pct": 100,
+            "multi_pb_pct": 100
+          }
+        ]
+      }
+    }
+  },
+  "v8_figures": [
+    "v8_fig01_cvpr_system_architecture.png",
+    "v8_fig02_cvpr_qg_vector_painn_and_shortcut.png",
+    "v8_fig03_datasets_atlas_and_splits.png",
+    "v8_fig04_3d_quantum_pocket_fields.png",
+    "v8_fig05_3d_docked_hero_complexes.png",
+    "v8_fig06_ood_laws_and_scoring_breakthrough.png",
+    "v8_fig07_general_sbdd_pareto_frontier.png",
+    "v8_fig08_neuroscience_pareto_selectivity_safegpt.png",
+    "v8_fig09_bioemu_3d_ensemble_and_robustness.png",
+    "v8_fig10_jimenez_luna_causal_xai.png"
+  ]
+}

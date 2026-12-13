@@ -1,0 +1,715 @@
+{
+  "sources": {
+    "scores": "results/tables/v9_arch_scoring_push.json",
+    "references": "results/tables/qg_v6_quantum_physics_scoring.json",
+    "previous": "results/tables/v8_arch_fast3d_30d.json",
+    "cases": "web/public/data/experiments.json",
+    "overview": "web/public/data/overview.json",
+    "showcase": "web/public/data/v9_quantum_showcase.json",
+    "llms": "web/public/data/v4_benchmarks.json",
+    "generator": "web/public/models/generator_manifest.json",
+    "structures": "web/public/data/molecules_index.json"
+  },
+  "casf": {
+    "n": 285,
+    "pearson_r": 0.6886,
+    "rmse": 1.6227,
+    "spearman_rho": 0.6816,
+    "mae": 1.3194,
+    "wrong": 0.4426,
+    "simple": 0.5121,
+    "vsWrong": {
+      "delta_r": 0.246,
+      "ci95_low": 0.1623,
+      "ci95_high": 0.3395
+    },
+    "vsSimple": {
+      "delta_r": 0.1765,
+      "ci95_low": 0.1118,
+      "ci95_high": 0.2423
+    },
+    "coverage": 87.37
+  },
+  "lp": {
+    "n": 1321,
+    "pearson_r": 0.5016,
+    "rmse": 1.5948,
+    "spearman_rho": 0.4474,
+    "mae": 1.2789,
+    "wrong": 0.3503,
+    "simple": 0.3988,
+    "vsWrong": {
+      "delta_r": 0.1513,
+      "ci95_low": 0.115,
+      "ci95_high": 0.19
+    },
+    "vsSimple": {
+      "delta_r": 0.1028,
+      "ci95_low": 0.0677,
+      "ci95_high": 0.136
+    },
+    "coverage": 88.27
+  },
+  "counts": {
+    "crystal_lp_train": 2878,
+    "crystal_lp_val": 590,
+    "crystal_lp_test_full": 1333,
+    "crystal_lp_test_v6_900": 900,
+    "casf_val_strict_oos": 179,
+    "casf2016_blind": 285,
+    "placed_lp_train": 2795,
+    "placed_lp_test": 1321,
+    "placed_casf2016": 285
+  },
+  "overlap": 0,
+  "references": {
+    "autodock_vina_casf2016_r": 0.604,
+    "lin_f9_best_classical_casf2016_r": 0.68
+  },
+  "v8": {
+    "crystal": 0.7509,
+    "transferred": 0.0282,
+    "placed": 0.6725,
+    "vsPrevious": {
+      "delta_r": 0.016,
+      "ci95_low": -0.0141,
+      "ci95_high": 0.0435
+    }
+  },
+  "ensemble": {
+    "crystal": 0.7578,
+    "hybrid": 0.7908,
+    "placed": 0.7725
+  },
+  "latency": {
+    "kernel_38d_12model_multiview_blas_mean_ms": 0.896,
+    "v9_mc3_6dof_all_smiles_median_ms": 137.88
+  },
+  "rotation": 5.596e-14,
+  "xai": {
+    "n_targets": 10,
+    "mean_residue_plif_auroc_trained": 0.6485,
+    "mean_residue_plif_auroc_null": 0.7945,
+    "rim": {
+      "n_targets": 6,
+      "rim_p_min": 0.764,
+      "rim_p_max": 0.99,
+      "rim_max_abs_cliffs_delta": 0.0315
+    }
+  },
+  "shortcut": {
+    "r_base": 0.5835,
+    "r_new": 0.5277,
+    "delta_r": -0.0558,
+    "ci95_low": -0.0745,
+    "ci95_high": -0.0364
+  },
+  "neural": {
+    "casf_ecfp": {
+      "r": 0.722,
+      "shuffled_r": 0.4197,
+      "causal_delta_r": 0.3023
+    },
+    "casf_dual": {
+      "r": 0.7166,
+      "shuffled_r": 0.708,
+      "causal_delta_r": 0.0086
+    }
+  },
+  "kernel": [
+    {
+      "label": "KRR-RBF (Std)",
+      "lp_v6_900_r": 0.6123
+    },
+    {
+      "label": "SVR-RBF (QT)",
+      "lp_v6_900_r": 0.6091
+    },
+    {
+      "label": "KRR-Laplacian",
+      "lp_v6_900_r": 0.5955
+    },
+    {
+      "label": "SVR-RBF (Std)",
+      "lp_v6_900_r": 0.5935
+    },
+    {
+      "label": "HistGBR (Bag5)",
+      "lp_v6_900_r": 0.5432
+    },
+    {
+      "label": "Random Forest",
+      "lp_v6_900_r": 0.542
+    },
+    {
+      "label": "ExtraTrees",
+      "lp_v6_900_r": 0.5297
+    },
+    {
+      "label": "Ridge Linear",
+      "lp_v6_900_r": 0.5348
+    }
+  ],
+  "generation": [
+    {
+      "key": "v9_tri_brics_h2l",
+      "vina_mean": -7.7303,
+      "vina_best_of_5": -8.5512,
+      "beyond_pb_all7_pct": 63.3,
+      "posebusters_pct": 95.3,
+      "bh_fdr_q_2s": 0.051642
+    },
+    {
+      "key": "v9_duo_novosafe",
+      "vina_mean": -7.7181,
+      "vina_best_of_5": -8.6666,
+      "beyond_pb_all7_pct": 60,
+      "posebusters_pct": 94.7,
+      "bh_fdr_q_2s": 0.051642
+    },
+    {
+      "key": "v9_tri_stratified",
+      "vina_mean": -7.718,
+      "vina_best_of_5": -8.5468,
+      "beyond_pb_all7_pct": 54,
+      "posebusters_pct": 92.7,
+      "bh_fdr_q_2s": 0.02169
+    },
+    {
+      "key": "v9_novomolgen157m",
+      "vina_mean": -7.6585,
+      "vina_best_of_5": -8.4276,
+      "beyond_pb_all7_pct": 65.3,
+      "posebusters_pct": 93.3,
+      "bh_fdr_q_2s": 0.10484
+    },
+    {
+      "key": "v9_tri_h2l_2round",
+      "vina_mean": -7.5412,
+      "vina_best_of_5": -8.2665,
+      "beyond_pb_all7_pct": 49.3,
+      "posebusters_pct": 91.3,
+      "bh_fdr_q_2s": 0.10484
+    }
+  ],
+  "cns": {
+    "top1_anchor_pct": 42,
+    "v8_top1_anchor_pct": 30,
+    "beyond_pb_phys_pct": 48,
+    "v8_beyond_pb_phys_pct": 60,
+    "delta_qsar": 0.2381,
+    "delta_qsar_p_2s": 0.027344,
+    "delta_vina_kcal": 0.0384,
+    "delta_vina_p_2s": 1
+  },
+  "states": {
+    "n_receptors": 7,
+    "n_ligands_ms": 140,
+    "n_ligands_ss": 139,
+    "receptors_multistate_better": "3/7",
+    "delta_heldout_vina": -0.5179,
+    "stratified_perm_1s": 0.044896,
+    "stratified_perm_2s": 0.093891
+  },
+  "gate1": {
+    "n_complexes": 10,
+    "median_top1_rmsd_angstrom": 1.02,
+    "pct_top1_le_2A": 80,
+    "pct_best3_le_2A": 90
+  },
+  "gate1Passed": false,
+  "gate2": {
+    "auc": 0.9795,
+    "qsar": [
+      {
+        "target": "DRD1",
+        "n_samples": 1716,
+        "roc_auc": 0.9901
+      },
+      {
+        "target": "DRD2",
+        "n_samples": 10862,
+        "roc_auc": 0.9698
+      },
+      {
+        "target": "DRD3",
+        "n_samples": 10214,
+        "roc_auc": 0.9856
+      },
+      {
+        "target": "VMAT2",
+        "n_samples": 685,
+        "roc_auc": 0.9809
+      },
+      {
+        "target": "ADRA2A",
+        "n_samples": 1425,
+        "roc_auc": 0.9569
+      },
+      {
+        "target": "HRH3",
+        "n_samples": 9394,
+        "roc_auc": 0.9965
+      },
+      {
+        "target": "PDE10A",
+        "n_samples": 10485,
+        "roc_auc": 0.9989
+      },
+      {
+        "target": "CHRM4",
+        "n_samples": 2214,
+        "roc_auc": 0.9759
+      },
+      {
+        "target": "HTR2A",
+        "n_samples": 9876,
+        "roc_auc": 0.9766
+      },
+      {
+        "target": "SERT",
+        "n_samples": 9504,
+        "roc_auc": 0.986
+      },
+      {
+        "target": "TAAR1",
+        "n_samples": 853,
+        "roc_auc": 0.9503
+      },
+      {
+        "target": "DAT",
+        "n_samples": 5292,
+        "roc_auc": 0.9859
+      }
+    ],
+    "calibration": [
+      {
+        "key": "bbb",
+        "label": "BBB (B3DB)",
+        "roc_auc": 0.915,
+        "ece_raw": 0.0398,
+        "ece_cal": 0.0304
+      },
+      {
+        "key": "pgp",
+        "label": "P-gp (TDC)",
+        "roc_auc": 0.9269,
+        "ece_raw": 0.0481,
+        "ece_cal": 0.0253
+      },
+      {
+        "key": "herg",
+        "label": "hERG (Karim)",
+        "roc_auc": 0.8532,
+        "ece_raw": 0.0551,
+        "ece_cal": 0.0126
+      }
+    ]
+  },
+  "matrix": {
+    "col_zscore_selectivity": {
+      "diagonal_mean": 0.3457,
+      "off_diagonal_mean": -0.0384,
+      "enrichment_margin": 0.3841,
+      "permutation_p_10k": 0.008099,
+      "n_targets_above_pocket_mean": 9
+    },
+    "plif_tanimoto": {
+      "diagonal_mean": 0.2633,
+      "off_diagonal_mean": 0.2567,
+      "enrichment_margin": 0.0066,
+      "permutation_p_10k": 0.344266,
+      "n_targets_above_pocket_mean": 10
+    }
+  },
+  "drd": {
+    "n": 10,
+    "mean_ddg_d2_mean": -0.23,
+    "median_ddg_d2_mean": -0.016
+  },
+  "loop": [
+    {
+      "key": "Iter-0",
+      "validity_pct": 98.18,
+      "strict_novelty_pct": 98.94,
+      "int_div_1": 0.856,
+      "posebusters_core10_pct": 99
+    },
+    {
+      "key": "Iter-1",
+      "validity_pct": 98.5,
+      "strict_novelty_pct": 99.19,
+      "int_div_1": 0.863,
+      "posebusters_core10_pct": 97
+    },
+    {
+      "key": "Iter-2",
+      "validity_pct": 99.41,
+      "strict_novelty_pct": 98.92,
+      "int_div_1": 0.852,
+      "posebusters_core10_pct": 100
+    },
+    {
+      "key": "Iter-2_Shuffled",
+      "validity_pct": 99.41,
+      "strict_novelty_pct": 99.07,
+      "int_div_1": 0.854,
+      "posebusters_core10_pct": 94
+    }
+  ],
+  "physical": {
+    "n_succeeded": 100,
+    "top1_anchor_engaged_pct": 25,
+    "anchor_any_mode_engaged_pct": 65
+  },
+  "models": [
+    {
+      "name": "2021 Thesis Baseline (e3nn+LSTM)",
+      "r": 0.5025,
+      "qed": 0.45,
+      "validity": 0.65
+    },
+    {
+      "name": "PaiNN-PocketFormer (Pretrained)",
+      "r": null,
+      "qed": 0.48748,
+      "validity": 0.92148
+    },
+    {
+      "name": "GenEuclidean v2 (SchNet)",
+      "r": 0.72167,
+      "qed": 0.48132,
+      "validity": 0.89961
+    },
+    {
+      "name": "GenEuclidean v2 (EGNN)",
+      "r": 0.72931,
+      "qed": 0.48472,
+      "validity": 0.89805
+    },
+    {
+      "name": "GenEuclidean v2 (SELFIES)",
+      "r": 0.73085,
+      "qed": 0.42232,
+      "validity": 1
+    },
+    {
+      "name": "GenEuclidean v2 (PaiNN-SE3)",
+      "r": 0.74607,
+      "qed": 0.46352,
+      "validity": 0.89336
+    },
+    {
+      "name": "GenEuclidean v2 (PaiNN-SE3+DPO)",
+      "r": 0.74607,
+      "qed": 0.52106,
+      "validity": 0.91641
+    },
+    {
+      "name": "GenEuclidean v3 (PaiNN-SE3 + Qwen2.5-0.5B)",
+      "r": 0.74607,
+      "qed": 0.43282,
+      "validity": 0.43229
+    },
+    {
+      "name": "GenEuclidean v3 (PaiNN-SE3 + GPT2-ZINC-87M)",
+      "r": 0.74607,
+      "qed": 0.46401,
+      "validity": 0.88187
+    },
+    {
+      "name": "GenEuclidean v3 (GP-MoLFormer Iter1 Rand-SMILES)",
+      "r": 0.74607,
+      "qed": 0.47885,
+      "validity": 0.70898
+    },
+    {
+      "name": "GenEuclidean v3 (PaiNN-SE3 + GP-MoLFormer-Uniq)",
+      "r": 0.74607,
+      "qed": 0.47129,
+      "validity": 0.90352
+    },
+    {
+      "name": "GenEuclidean v3 (PaiNN-SE3 + GP-MoLFormer + RPO-DPO)",
+      "r": 0.74607,
+      "qed": 0.56029,
+      "validity": 0.94883
+    }
+  ],
+  "llms": [
+    {
+      "key": "Ctrl-ZINC",
+      "uniqueness_pct": 100,
+      "validity_pct": 100,
+      "int_div_1": 0.879
+    },
+    {
+      "key": "v3.1_GP-MoLFormer",
+      "uniqueness_pct": 93.8,
+      "validity_pct": 98.3,
+      "int_div_1": 0.86
+    },
+    {
+      "key": "v4.0_GP-MoLFormer",
+      "uniqueness_pct": 88.2,
+      "validity_pct": 98.6,
+      "int_div_1": 0.844
+    },
+    {
+      "key": "v4.0_NovoMolGen-157M",
+      "uniqueness_pct": 93.2,
+      "validity_pct": 90.1,
+      "int_div_1": 0.892
+    },
+    {
+      "key": "v4.0_SAFE-GPT-87M",
+      "uniqueness_pct": 57.5,
+      "validity_pct": 99.5,
+      "int_div_1": 0.839
+    }
+  ],
+  "manifest": {
+    "bytes": 1792940,
+    "n_layers": 4,
+    "n_heads": 6,
+    "vocab_size": 75,
+    "pocket_dim": 256
+  },
+  "targets": [
+    {
+      "target": "DRD1",
+      "title": "Dopamine D1 Receptor (DRD1)",
+      "pdb_id": "9LLG",
+      "disorders": [
+        "Tourette (CSTC+GABA)"
+      ]
+    },
+    {
+      "target": "DRD2",
+      "title": "Dopamine D2 Receptor (DRD2)",
+      "pdb_id": "6CM4",
+      "disorders": [
+        "Tourette (CSTC+GABA)",
+        "Schizophrenia"
+      ]
+    },
+    {
+      "target": "DRD3",
+      "title": "Dopamine D3 Receptor (DRD3)",
+      "pdb_id": "3PBL",
+      "disorders": [
+        "Schizophrenia"
+      ]
+    },
+    {
+      "target": "VMAT2",
+      "title": "Vesicular Monoamine Transporter 2 (VMAT2)",
+      "pdb_id": "8T69",
+      "disorders": [
+        "Tourette (CSTC+GABA)"
+      ]
+    },
+    {
+      "target": "ADRA2A",
+      "title": "α2A-Adrenergic Receptor (ADRA2A)",
+      "pdb_id": "7EJ8",
+      "disorders": [
+        "Tourette (CSTC+GABA)",
+        "OCD / ADHD"
+      ]
+    },
+    {
+      "target": "HRH3",
+      "title": "Histamine H3 Receptor (HRH3)",
+      "pdb_id": "7F61",
+      "disorders": [
+        "Tourette (CSTC+GABA)",
+        "Alzheimer's Disease"
+      ]
+    },
+    {
+      "target": "PDE10A",
+      "title": "Phosphodiesterase 10A (PDE10A)",
+      "pdb_id": "5SJX",
+      "disorders": [
+        "Schizophrenia",
+        "Tourette (CSTC+GABA)"
+      ]
+    },
+    {
+      "target": "CHRM4",
+      "title": "Muscarinic M4 Receptor (CHRM4)",
+      "pdb_id": "8FX5",
+      "disorders": [
+        "Schizophrenia",
+        "Alzheimer's Disease"
+      ]
+    },
+    {
+      "target": "HTR2A",
+      "title": "Serotonin 5-HT2A Receptor (HTR2A)",
+      "pdb_id": "7WC8",
+      "disorders": [
+        "Schizophrenia",
+        "Tourette (CSTC+GABA)",
+        "Alzheimer's Disease"
+      ]
+    },
+    {
+      "target": "SERT",
+      "title": "Serotonin Transporter (SERT / SLC6A4)",
+      "pdb_id": "5I6X",
+      "disorders": [
+        "OCD / ADHD"
+      ]
+    },
+    {
+      "target": "TAAR1",
+      "title": "Trace Amine-Associated Receptor 1 (TAAR1)",
+      "pdb_id": "8W88",
+      "disorders": [
+        "Schizophrenia"
+      ]
+    },
+    {
+      "target": "DAT",
+      "title": "Dopamine Transporter (DAT / SLC6A3)",
+      "pdb_id": "9JKI",
+      "disorders": [
+        "OCD / ADHD"
+      ]
+    },
+    {
+      "target": "ACHE",
+      "title": "Acetylcholinesterase (AChE)",
+      "pdb_id": "4EY7",
+      "disorders": [
+        "Alzheimer's Disease"
+      ]
+    },
+    {
+      "target": "MAOB",
+      "title": "Monoamine Oxidase B (MAO-B + FAD)",
+      "pdb_id": "2V5Z",
+      "disorders": [
+        "Alzheimer's Disease"
+      ]
+    },
+    {
+      "target": "NLRP3",
+      "title": "NLRP3 Inflammasome NACHT (NLRP3 + ADP)",
+      "pdb_id": "9GU4",
+      "disorders": [
+        "Alzheimer's Disease"
+      ]
+    },
+    {
+      "target": "OGA",
+      "title": "O-GlcNAcase (OGA / MGEA5)",
+      "pdb_id": "9BA8",
+      "disorders": [
+        "Alzheimer's Disease"
+      ]
+    },
+    {
+      "target": "GSK3B",
+      "title": "Glycogen Synthase Kinase-3β (GSK3β)",
+      "pdb_id": "7SXJ",
+      "disorders": [
+        "Alzheimer's Disease"
+      ]
+    },
+    {
+      "target": "BACE1",
+      "title": "β-Site APP Cleaving Enzyme 1 (BACE1)",
+      "pdb_id": "6EQM",
+      "disorders": [
+        "Alzheimer's Disease"
+      ]
+    },
+    {
+      "target": "CHRM1",
+      "title": "Muscarinic M1 Receptor (CHRM1)",
+      "pdb_id": "9UCP",
+      "disorders": [
+        "Schizophrenia",
+        "Alzheimer's Disease"
+      ]
+    },
+    {
+      "target": "HTR1A",
+      "title": "Serotonin 5-HT1A Receptor (HTR1A)",
+      "pdb_id": "9VJE",
+      "disorders": [
+        "Schizophrenia",
+        "OCD / ADHD"
+      ]
+    },
+    {
+      "target": "GLYT1",
+      "title": "Glycine Transporter 1 (GlyT1 / SLC6A9)",
+      "pdb_id": "9J8D",
+      "disorders": [
+        "Schizophrenia"
+      ]
+    },
+    {
+      "target": "GPR52",
+      "title": "Orphan Striatal GPCR 52 (GPR52)",
+      "pdb_id": "8HMP",
+      "disorders": [
+        "Schizophrenia",
+        "Tourette (CSTC+GABA)"
+      ]
+    },
+    {
+      "target": "MGLL",
+      "title": "Monoacylglycerol Lipase (MAGL / MGLL)",
+      "pdb_id": "9F8D",
+      "disorders": [
+        "Tourette (CSTC+GABA)"
+      ]
+    },
+    {
+      "target": "PDE1B",
+      "title": "Phosphodiesterase 1B (PDE1B + Zn/Mg)",
+      "pdb_id": "5UOY",
+      "disorders": [
+        "Schizophrenia",
+        "Tourette (CSTC+GABA)"
+      ]
+    },
+    {
+      "target": "GABRA5",
+      "title": "GABA-A α5/γ2 Receptor (GABRA5)",
+      "pdb_id": "8BHG",
+      "disorders": [
+        "Tourette (CSTC+GABA)"
+      ]
+    },
+    {
+      "target": "GAT1",
+      "title": "GABA Transporter 1 (GAT1 / SLC6A1)",
+      "pdb_id": "7Y7Z",
+      "disorders": [
+        "Tourette (CSTC+GABA)"
+      ]
+    },
+    {
+      "target": "ADORA2A",
+      "title": "Adenosine A2A Receptor (ADORA2A)",
+      "pdb_id": "9EE8",
+      "disorders": [
+        "Tourette (CSTC+GABA)"
+      ]
+    },
+    {
+      "target": "GRM5",
+      "title": "Metabotropic Glutamate Receptor 5 (mGluR5)",
+      "pdb_id": "4OO9",
+      "disorders": [
+        "Tourette (CSTC+GABA)"
+      ]
+    }
+  ]
+}
