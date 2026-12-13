@@ -2490,8 +2490,8 @@
     }
   },
   "v8_figures": [
-    "v8_fig01_cvpr_system_architecture.png",
-    "v8_fig02_cvpr_qg_vector_painn_and_shortcut.png",
+    "v8_fig01_system_architecture.png",
+    "v8_fig02_qg_vector_painn_and_shortcut.png",
     "v8_fig03_datasets_atlas_and_splits.png",
     "v8_fig04_3d_quantum_pocket_fields.png",
     "v8_fig05_3d_docked_hero_complexes.png",
