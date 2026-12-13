@@ -235,3 +235,7 @@ $('download').onclick=()=>{
  const a=document.createElement('a');a.download=j.id+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
 render();
+// A cold page can paint before this script arrives. Reveal the controls
+// only after the saved state and all event handlers are ready.
+$('startup').hidden=true;
+$('simulation').hidden=false;

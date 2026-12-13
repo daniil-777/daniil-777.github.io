@@ -48,6 +48,8 @@ dialog{max-width:min(430px,calc(100vw - 25px));width:100%;border:1px solid var(-
 </style>
 </head>
 <body>
+<p id="startup" class="small" role="status">Loading the simulation… <a href="">Reload</a></p>
+<div id="simulation" hidden>
 <header><div class="pair"><div class="brand"><svg viewBox="0 0 26 26" width="35" height="35" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="13" cy="13" r="10" stroke-dasharray="16 5 20 5 12 5"/><circle cx="13" cy="13" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="6" cy="20" r="2"/></svg>GenEuclidean<span class="divider"></span><span class="crumb">Autonomous pipeline</span></div><span class="tag">Preview · No charges</span></div></header>
 <main>
 <div class="pair" id="toolbar"><div class="title"><div class="eyebrow">Execution runtime &nbsp;/&nbsp; Copilot</div><h1>Run on Azure</h1></div><div class="row scene"><label for="scenario">Preview scenario</label><select id="scenario">
@@ -105,6 +107,7 @@ dialog{max-width:min(430px,calc(100vw - 25px));width:100%;border:1px solid var(-
 <footer><strong>Design preview.</strong> All access, status and results are simulated. The demo stores its settings and example history in this tab. Reset restores the initial examples.</footer>
 </main>
 <dialog id="confirm" aria-labelledby="modalTitle"><div class="stack"><div class="eyebrow">Simulation · No charges</div><h2 id="modalTitle"></h2><p class="small" id="modalInfo"></p><div id="modalDetails" class="inset small"></div><div class="actions"><button id="back">Back</button><button id="accept" class="primary">Simulate submission</button></div></div></dialog>
-<script src="./azure-preview.js"></script>
+</div>
+<script src="./azure-preview.js?v=2"></script>
 </body>
 </html>
