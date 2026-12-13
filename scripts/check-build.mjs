@@ -31,6 +31,18 @@ const widgetsBudget = JSON.parse(readFileSync(path.join(root, 'scripts/ai-widget
 const actionsBudget = JSON.parse(readFileSync(path.join(root, 'scripts/portfolio-actions-budget.json'), 'utf8'));
 const catalogBudget = JSON.parse(readFileSync(path.join(root, 'scripts/catalog-budget.json'), 'utf8'));
 const BINARY_MAX = 1024 * 1024;
+// Studio workers load these runtimes on demand. Bind each budget to the exact
+// upstream artifact so a different binary or a new release needs review.
+const studioRuntimes = new Map([
+  // @rdkit/rdkit 2025.3.4-1.0.0
+  ['geneuclidean/assets/RDKit_minimal-tnscgqxm.wasm', {
+    bytes: 6914823, sha256: 'e0967d44fed59e44a2d07bfc08f3a86821c54a14c95bb7e6e392fe867333b8c8',
+  }],
+  // onnxruntime-web 1.31.0-dev.20260914-8d85527a0
+  ['geneuclidean/assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm', {
+    bytes: 26861777, sha256: '49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082',
+  }],
+]);
 
 const problems = [];
 const warnings = [];
@@ -133,9 +145,28 @@ if (home.includes('data-live-preview="2d"')) {
   console.log(`drawing activated local files: ${drawingBytes} bytes (cap ${architectureBudget.drawingActivatedLocalMaxBytes}; shares the cached graphics runtime with the 3D preview)`);
   if (drawingBytes > architectureBudget.drawingActivatedLocalMaxBytes) problems.push('drawing activated local payload exceeds its explicit budget');
 }
+const studioHtml = readFileSync(path.join(build, 'geneuclidean/index.html'), 'utf8');
+for (const [file, runtime] of studioRuntimes) {
+  if (!files.includes(file)) {
+    problems.push(`Missing Studio runtime: ${file}`);
+    continue;
+  }
+  if (home.includes(path.basename(file)) || studioHtml.includes(path.basename(file))) {
+    problems.push(`Studio runtime must not load eagerly: ${file}`);
+  }
+  const binary = readFileSync(path.join(build, file));
+  if (binary.length !== runtime.bytes || createHash('sha256').update(binary).digest('hex') !== runtime.sha256) {
+    problems.push(`Studio runtime differs from its pinned npm artifact: ${file}`);
+  }
+}
 for (const file of files) {
   if (!/\.(wasm|onnx)$/.test(file)) continue;
-  const limit = file.startsWith('watch/language/') ? (file.endsWith('.onnx') ? watchBudget.deferredModelMaxBytes : watchBudget.deferredRuntimeMaxBytes) : file.startsWith('chat/runtime/') ? 32 * 1024 ** 2 : BINARY_MAX;
+  let limit = studioRuntimes.get(file)?.bytes ?? BINARY_MAX;
+  if (file.startsWith('watch/language/')) {
+    limit = file.endsWith('.onnx') ? watchBudget.deferredModelMaxBytes : watchBudget.deferredRuntimeMaxBytes;
+  } else if (file.startsWith('chat/runtime/')) {
+    limit = 32 * 1024 ** 2;
+  }
   if (statSync(path.join(build, file)).size > limit) problems.push(`${file} exceeds its scoped binary budget of ${limit} bytes`);
 }
 if (hasWatch) {
