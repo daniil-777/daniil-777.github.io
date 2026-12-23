@@ -1,0 +1,226 @@
+<mujoco model="smartbot_humanoid_38dof">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" gravity="0.0 0.0 -9.80665">
+    <flag autoreset="disable" />
+  </option>
+  <default>
+    <geom contype="0" conaffinity="1" condim="3" solref="0.02 1.0" solimp="0.95 0.99 0.001 0.5 2.0" friction="1.0 0.005 0.0001" />
+    <site size="0.01" />
+  </default>
+  <worldbody>
+    <light name="studio_sun" directional="true" diffuse="0.85 0.87 0.90" specular="0.25 0.25 0.28" pos="2.0 -2.0 4.5" dir="-0.35 0.35 -0.87" />
+    <geom name="floor" type="plane" size="0 0 1" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" />
+    <body name="pelvis" pos="0.0 0.0 0.93">
+      <freejoint name="root" />
+      <site name="pelvis_imu_site" pos="0 0 0" />
+      <inertial pos="0.0 0.0 0.0369075" mass="7.5956" fullinertia="0.025927433435 0.020811936594 0.023620304875 0.0 0.0 0.0" />
+      <geom name="pelvis" type="capsule" size="0.085" fromto="0.0 -0.07 0.0475 0.0 0.07 0.0475" />
+      <body name="middle_trunk" pos="0.0 0.0 0.095">
+        <inertial pos="0.0 0.0 0.0945656" mass="11.1044" fullinertia="0.07632135422 0.048189180322 0.071952137044 0.0 0.0 0.0" />
+        <joint name="lumbar.flex" type="hinge" pos="0.0 0.0 0.0" axis="0.0 1.0 0.0" range="-0.279252680319 0.558505360638" damping="5.0" armature="0.02" />
+        <geom name="middle_trunk" type="capsule" size="0.085" fromto="0.0 -0.06 0.08600000000000001 0.0 0.06 0.08600000000000001" />
+        <body name="upper_trunk" pos="0.0 0.0 0.172">
+          <inertial pos="-0.001575931232 0.0 0.116442548424" mass="9.4928" fullinertia="0.154525500867 0.06413777667 0.135833640092 0.0 0.001375241808 0.0" />
+          <joint name="upper_trunk.flex" type="hinge" pos="0.0 0.0 0.0" axis="0.0 1.0 0.0" range="-0.314159265359 0.418879020479" damping="5.0" armature="0.02" />
+          <joint name="trunk.side" type="hinge" pos="0.0 0.0 0.0" axis="1.0 0.0 0.0" range="-0.471238898038 0.471238898038" damping="5.0" armature="0.02" />
+          <joint name="trunk.turn" type="hinge" pos="0.0 0.0 0.0" axis="0.0 0.0 1.0" range="-0.628318530718 0.628318530718" damping="5.0" armature="0.02" />
+          <geom name="upper_trunk" type="capsule" size="0.1" fromto="0.0 -0.09 0.135 0.0 0.09 0.135" />
+          <body name="head" pos="0.0 0.0 0.259">
+            <inertial pos="0.0059976 0.0 0.1129548" mass="4.7192" fullinertia="0.022175737449 0.023984411396 0.016482130171 0.0 -0.000303170167 0.0" />
+            <joint name="cervical.flex" type="hinge" pos="0.0 0.0 0.0" axis="0.0 1.0 0.0" range="-0.872664625997 0.872664625997" damping="1.0" armature="0.005" />
+            <joint name="cervical.turn" type="hinge" pos="0.0 0.0 0.0" axis="0.0 0.0 1.0" range="-0.767944870878 0.767944870878" damping="1.0" armature="0.003" />
+            <geom name="head" type="sphere" pos="0.012 0.0 0.13099999999999998" size="0.095" />
+            <site name="lm.neck" pos="0.0 0.0 0.0" />
+            <site name="lm.head" pos="0.012 0.0 0.089" />
+            <site name="lm.crown" pos="0.012 0.0 0.226" />
+            <camera name="left_eye_rgb" pos="0.094 0.032 0.127" quat="0.5 0.5 -0.5 -0.5" fovy="60" />
+            <camera name="right_eye_rgb" pos="0.094 -0.032 0.127" quat="0.5 0.5 -0.5 -0.5" fovy="60" />
+            <site name="L_eye_cam_site" pos="0.094 0.032 0.127" quat="0.5 0.5 -0.5 -0.5" />
+            <site name="R_eye_cam_site" pos="0.094 -0.032 0.127" quat="0.5 0.5 -0.5 -0.5" />
+            <site name="head_depth_site" pos="0.098 -0.015 0.105" quat="0.5 0.5 0.5 0.5" />
+          </body>
+          <body name="L_clavicle" pos="0.019 0.024 0.213">
+            <inertial pos="-0.008 0.0895 -0.006" mass="0.68" fullinertia="0.001930905112 0.000233856596 0.001936884959 0.000152913228 -1.0251166e-05 0.000114684921" />
+            <joint name="L_clavicle.reach" type="hinge" pos="0.0 0.0 0.0" axis="0.0 0.0 -1.0" range="-0.331612557879 0.436332312999" damping="2.0" armature="0.005" />
+            <joint name="L_clavicle.lift" type="hinge" pos="0.0 0.0 0.0" axis="1.0 0.0 0.0" range="-0.209439510239 0.471238898038" damping="2.0" armature="0.005" />
+            <geom name="L_shoulder" type="sphere" pos="-0.016 0.17900000000000002 -0.01200000000000001" size="0.05" />
+            <body name="L_upper_arm" pos="-0.016 0.179 -0.012">
+              <inertial pos="0.0 0.0 -0.1720056" mass="1.8428" fullinertia="0.01329230971 0.011841733738 0.004085308952 0.0 0.0 0.0" />
+              <joint name="L_shoulder.forward" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="-0.767944870878 2.478367537832" damping="1.0" armature="0.005" />
+              <joint name="L_shoulder.out" type="hinge" pos="0.0 0.0 0.0" axis="1.0 0.0 0.0" range="-0.418879020479 2.059488517353" damping="1.0" armature="0.005" />
+              <joint name="L_shoulder.twist" type="hinge" pos="0.0 0.0 0.0" axis="0.0 0.0 1.0" range="-1.378810109076 1.431169986635" damping="1.0" armature="0.002" />
+              <geom name="L_upper_arm" type="capsule" size="0.04" fromto="0.0 0.0 0.0 0.0 0.0 -0.298" />
+              <body name="L_forearm" pos="0.0 0.0 -0.298">
+                <inertial pos="0.0 0.0 -0.1170944" mass="1.1016" fullinertia="0.005499485002 0.005069855785 0.001056999054 0.0 0.0 0.0" />
+                <joint name="L_elbow.bend" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="0.0 2.565634000432" damping="0.5" armature="0.003" />
+                <joint name="L_radius.roll" type="hinge" pos="0.0 0.0 -0.058" axis="0.0 0.0 -1.0" range="-1.483529864195 1.466076571675" damping="0.2" armature="0.0005" />
+                <geom name="L_forearm" type="capsule" size="0.033" fromto="0.0 0.0 0.0 0.0 0.0 -0.256" />
+                <body name="L_hand" pos="0.0 0.0 -0.256">
+                  <inertial pos="0.003624 0.0 -0.0713928" mass="0.4148" fullinertia="0.000890414917 0.001338670806 0.000547303714 0.0 1.7461807e-05 0.0" />
+                  <joint name="L_wrist.curl" type="hinge" pos="0.0 0.0 0.0" axis="-1.0 0.0 0.0" range="-1.117010721276 1.204277183876" damping="0.1" armature="0.0005" />
+                  <joint name="L_wrist.deviate" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="-0.541052068118 0.366519142919" damping="0.1" armature="0.0005" />
+                  <geom name="L_hand" type="box" pos="0.004999999999999999 0.0 -0.10850000000000004" size="0.04 0.013 0.08850000000000004" />
+                  <site name="lm.L_wrist" pos="0.0 0.0 0.0" />
+                  <site name="lm.L_palm" pos="0.0 0.0 -0.039" />
+                  <site name="L_palm_grip" pos="0.015 -0.013 -0.068" />
+                </body>
+                <site name="lm.L_elbow" pos="0.0 0.0 0.0" />
+              </body>
+              <site name="lm.L_shoulder" pos="0.0 0.0 0.0" />
+            </body>
+          </body>
+          <body name="R_clavicle" pos="0.019 -0.024 0.213">
+            <inertial pos="-0.008 -0.0895 -0.006" mass="0.68" fullinertia="0.001930905112 0.000233856596 0.001936884959 -0.000152913228 -1.0251166e-05 -0.000114684921" />
+            <joint name="R_clavicle.reach" type="hinge" pos="0.0 0.0 0.0" axis="0.0 0.0 1.0" range="-0.331612557879 0.436332312999" damping="2.0" armature="0.005" />
+            <joint name="R_clavicle.lift" type="hinge" pos="0.0 0.0 0.0" axis="-1.0 0.0 0.0" range="-0.209439510239 0.471238898038" damping="2.0" armature="0.005" />
+            <geom name="R_shoulder" type="sphere" pos="-0.016 -0.17900000000000002 -0.01200000000000001" size="0.05" />
+            <body name="R_upper_arm" pos="-0.016 -0.179 -0.012">
+              <inertial pos="0.0 0.0 -0.1720056" mass="1.8428" fullinertia="0.01329230971 0.011841733738 0.004085308952 0.0 0.0 0.0" />
+              <joint name="R_shoulder.forward" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="-0.767944870878 2.478367537832" damping="1.0" armature="0.005" />
+              <joint name="R_shoulder.out" type="hinge" pos="0.0 0.0 0.0" axis="-1.0 0.0 0.0" range="-0.418879020479 2.059488517353" damping="1.0" armature="0.005" />
+              <joint name="R_shoulder.twist" type="hinge" pos="0.0 0.0 0.0" axis="0.0 0.0 -1.0" range="-1.378810109076 1.431169986635" damping="1.0" armature="0.002" />
+              <geom name="R_upper_arm" type="capsule" size="0.04" fromto="0.0 0.0 0.0 0.0 0.0 -0.298" />
+              <body name="R_forearm" pos="0.0 0.0 -0.298">
+                <inertial pos="0.0 0.0 -0.1170944" mass="1.1016" fullinertia="0.005499485002 0.005069855785 0.001056999054 0.0 0.0 0.0" />
+                <joint name="R_elbow.bend" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="0.0 2.565634000432" damping="0.5" armature="0.003" />
+                <joint name="R_radius.roll" type="hinge" pos="0.0 0.0 -0.058" axis="0.0 0.0 1.0" range="-1.483529864195 1.466076571675" damping="0.2" armature="0.0005" />
+                <geom name="R_forearm" type="capsule" size="0.033" fromto="0.0 0.0 0.0 0.0 0.0 -0.256" />
+                <body name="R_hand" pos="0.0 0.0 -0.256">
+                  <inertial pos="0.003624 0.0 -0.0713928" mass="0.4148" fullinertia="0.000890414917 0.001338670806 0.000547303714 0.0 1.7461807e-05 0.0" />
+                  <joint name="R_wrist.curl" type="hinge" pos="0.0 0.0 0.0" axis="1.0 0.0 0.0" range="-1.117010721276 1.204277183876" damping="0.1" armature="0.0005" />
+                  <joint name="R_wrist.deviate" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="-0.541052068118 0.366519142919" damping="0.1" armature="0.0005" />
+                  <geom name="R_hand" type="box" pos="0.004999999999999999 0.0 -0.10850000000000004" size="0.04 0.013 0.08850000000000004" />
+                  <site name="lm.R_wrist" pos="0.0 0.0 0.0" />
+                  <site name="lm.R_palm" pos="0.0 0.0 -0.039" />
+                  <site name="R_palm_grip" pos="0.015 0.013 -0.068" />
+                  <site name="racket_mount" pos="0.015 0.013 -0.068" quat="0.5 0.5 0.5 0.5" />
+                </body>
+                <site name="lm.R_elbow" pos="0.0 0.0 0.0" />
+              </body>
+              <site name="lm.R_shoulder" pos="0.0 0.0 0.0" />
+            </body>
+          </body>
+          <site name="lm.thorax" pos="0.0 0.0 0.0" />
+          <site name="lm.chest" pos="0.0 0.0 0.135" />
+        </body>
+        <site name="lm.lumbar" pos="0.0 0.0 0.0" />
+      </body>
+      <body name="L_thigh" pos="0.0 0.098 0.0">
+        <inertial pos="0.0 0.0 -0.1732185" mass="9.6288" fullinertia="0.186485340006 0.186485340006 0.038249471397 0.0 0.0 0.0" />
+        <joint name="L_hip.forward" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="-0.453785605519 2.129301687433" damping="2.0" armature="0.02" />
+        <joint name="L_hip.out" type="hinge" pos="0.0 0.0 0.0" axis="1.0 0.0 0.0" range="-0.418879020479 0.872664625997" damping="2.0" armature="0.02" />
+        <joint name="L_hip.twist" type="hinge" pos="0.0 0.0 0.0" axis="0.0 0.0 1.0" range="-0.698131700798 0.785398163397" damping="2.0" armature="0.01" />
+        <geom name="L_thigh" type="capsule" size="0.065" fromto="0.0 0.0 0.0 0.0 0.0 -0.423" />
+        <body name="L_shank" pos="0.0 0.0 -0.423">
+          <inertial pos="0.0 0.0 -0.1859085" mass="2.9444" fullinertia="0.033191355337 0.031882161547 0.005481228249 0.0 0.0 0.0" />
+          <joint name="L_knee.bend" type="hinge" pos="0.0 0.0 0.0" axis="0.0 1.0 0.0" range="0.0 2.443460952792" damping="1.5" armature="0.02" />
+          <geom name="L_shank" type="capsule" size="0.045" fromto="0.0 0.0 0.0 0.0 0.0 -0.423" />
+          <body name="L_foot" pos="0.0 0.0 -0.423">
+            <inertial pos="0.031822093023 -0.0 -0.052581395349" mass="0.801176" fullinertia="0.000775784341 0.001734173554 0.002068051759 0.0 -0.000353805886 0.0" />
+            <joint name="L_ankle.up" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="-0.750491578358 0.541052068118" damping="1.0" armature="0.004" />
+            <joint name="L_ankle.roll" type="hinge" pos="0.0 0.0 0.0" axis="1.0 0.0 0.0" range="-0.331612557879 0.401425727959" damping="0.5" armature="0.002" />
+            <geom name="L_heel" type="capsule" size="0.005" fromto="-0.059000000000000004 -0.012 -0.07899999999999996 -0.059000000000000004 0.012 -0.07899999999999996" />
+            <geom name="L_forefoot" type="capsule" size="0.013999999999999901" fromto="0.136 -0.039 -0.07000000000000006 0.12 0.04100000000000001 -0.07000000000000006" />
+            <body name="L_toes" pos="0.128 0.004 -0.07">
+              <inertial pos="0.033 -0.004 -0.007" mass="0.130424" fullinertia="0.000110816925 4.9474171e-05 0.000156030579 0.0 0.0 0.0" />
+              <joint name="L_toes.extend" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="-0.418879020479 1.029744258677" damping="0.2" armature="0.0001" />
+              <geom name="L_toes" type="box" pos="0.033 -0.0040000000000000036 -0.006999999999999901" size="0.033 0.05 0.007" />
+              <site name="lm.L_toe1_tip" pos="0.066 -0.043 -0.014" />
+              <site name="lm.L_toe5_tip" pos="0.03 0.037 -0.014" />
+              <site name="L_toe_sole" pos="0.033 0.0 -0.014" />
+            </body>
+            <site name="lm.L_ankle" pos="0.0 0.0 0.0" />
+            <site name="lm.L_heel" pos="-0.064 0.0 -0.084" />
+            <site name="lm.L_toe1_mtp" pos="0.136 -0.039 -0.07" />
+            <site name="lm.L_toe5_mtp" pos="0.12 0.041 -0.07" />
+            <site name="L_heel_sole" pos="-0.059 0.0 -0.084" />
+          </body>
+          <site name="lm.L_knee" pos="0.0 0.0 0.0" />
+        </body>
+        <site name="lm.L_hip" pos="0.0 0.0 0.0" />
+      </body>
+      <body name="R_thigh" pos="0.0 -0.098 0.0">
+        <inertial pos="0.0 0.0 -0.1732185" mass="9.6288" fullinertia="0.186485340006 0.186485340006 0.038249471397 0.0 0.0 0.0" />
+        <joint name="R_hip.forward" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="-0.453785605519 2.129301687433" damping="2.0" armature="0.02" />
+        <joint name="R_hip.out" type="hinge" pos="0.0 0.0 0.0" axis="-1.0 0.0 0.0" range="-0.418879020479 0.872664625997" damping="2.0" armature="0.02" />
+        <joint name="R_hip.twist" type="hinge" pos="0.0 0.0 0.0" axis="0.0 0.0 -1.0" range="-0.698131700798 0.785398163397" damping="2.0" armature="0.01" />
+        <geom name="R_thigh" type="capsule" size="0.065" fromto="0.0 0.0 0.0 0.0 0.0 -0.423" />
+        <body name="R_shank" pos="0.0 0.0 -0.423">
+          <inertial pos="0.0 0.0 -0.1859085" mass="2.9444" fullinertia="0.033191355337 0.031882161547 0.005481228249 0.0 0.0 0.0" />
+          <joint name="R_knee.bend" type="hinge" pos="0.0 0.0 0.0" axis="0.0 1.0 0.0" range="0.0 2.443460952792" damping="1.5" armature="0.02" />
+          <geom name="R_shank" type="capsule" size="0.045" fromto="0.0 0.0 0.0 0.0 0.0 -0.423" />
+          <body name="R_foot" pos="0.0 0.0 -0.423">
+            <inertial pos="0.031822093023 0.0 -0.052581395349" mass="0.801176" fullinertia="0.000775784341 0.001734173554 0.002068051759 0.0 -0.000353805886 -0.0" />
+            <joint name="R_ankle.up" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="-0.750491578358 0.541052068118" damping="1.0" armature="0.004" />
+            <joint name="R_ankle.roll" type="hinge" pos="0.0 0.0 0.0" axis="-1.0 0.0 0.0" range="-0.331612557879 0.401425727959" damping="0.5" armature="0.002" />
+            <geom name="R_heel" type="capsule" size="0.005" fromto="-0.059000000000000004 -0.012 -0.07899999999999996 -0.059000000000000004 0.012 -0.07899999999999996" />
+            <geom name="R_forefoot" type="capsule" size="0.013999999999999901" fromto="0.136 0.039 -0.07000000000000006 0.12 -0.04100000000000001 -0.07000000000000006" />
+            <body name="R_toes" pos="0.128 -0.004 -0.07">
+              <inertial pos="0.033 0.004 -0.007" mass="0.130424" fullinertia="0.000110816925 4.9474171e-05 0.000156030579 0.0 0.0 0.0" />
+              <joint name="R_toes.extend" type="hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 0.0" range="-0.418879020479 1.029744258677" damping="0.2" armature="0.0001" />
+              <geom name="R_toes" type="box" pos="0.033 0.0040000000000000036 -0.006999999999999901" size="0.033 0.05 0.007" />
+              <site name="lm.R_toe1_tip" pos="0.066 0.043 -0.014" />
+              <site name="lm.R_toe5_tip" pos="0.03 -0.037 -0.014" />
+              <site name="R_toe_sole" pos="0.033 0.0 -0.014" />
+            </body>
+            <site name="lm.R_ankle" pos="0.0 0.0 0.0" />
+            <site name="lm.R_heel" pos="-0.064 0.0 -0.084" />
+            <site name="lm.R_toe1_mtp" pos="0.136 0.039 -0.07" />
+            <site name="lm.R_toe5_mtp" pos="0.12 -0.041 -0.07" />
+            <site name="R_heel_sole" pos="-0.059 0.0 -0.084" />
+          </body>
+          <site name="lm.R_knee" pos="0.0 0.0 0.0" />
+        </body>
+        <site name="lm.R_hip" pos="0.0 0.0 0.0" />
+      </body>
+      <site name="lm.pelvis" pos="0.0 0.0 0.0" />
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="lumbar.flex" joint="lumbar.flex" gear="1.0" ctrlrange="-235.287771 156.858514" />
+    <motor name="upper_trunk.flex" joint="upper_trunk.flex" gear="1.0" ctrlrange="-165.572876 108.929524" />
+    <motor name="trunk.side" joint="trunk.side" gear="1.0" ctrlrange="-130.715429 130.715429" />
+    <motor name="trunk.turn" joint="trunk.turn" gear="1.0" ctrlrange="-78.429257 78.429257" />
+    <motor name="cervical.flex" joint="cervical.flex" gear="1.0" ctrlrange="-43.57181 26.143086" />
+    <motor name="cervical.turn" joint="cervical.turn" gear="1.0" ctrlrange="-13.071543 13.071543" />
+    <motor name="L_clavicle.reach" joint="L_clavicle.reach" gear="1.0" ctrlrange="-52.286171 52.286171" />
+    <motor name="L_clavicle.lift" joint="L_clavicle.lift" gear="1.0" ctrlrange="-61.000533 61.000533" />
+    <motor name="L_shoulder.forward" joint="L_shoulder.forward" gear="1.0" ctrlrange="-87.143619 87.143619" />
+    <motor name="L_shoulder.out" joint="L_shoulder.out" gear="1.0" ctrlrange="-69.714895 69.714895" />
+    <motor name="L_shoulder.twist" joint="L_shoulder.twist" gear="1.0" ctrlrange="-43.57181 43.57181" />
+    <motor name="L_elbow.bend" joint="L_elbow.bend" gear="1.0" ctrlrange="-43.57181 65.357714" />
+    <motor name="L_radius.roll" joint="L_radius.roll" gear="1.0" ctrlrange="-10.457234 10.457234" />
+    <motor name="L_wrist.curl" joint="L_wrist.curl" gear="1.0" ctrlrange="-10.457234 10.457234" />
+    <motor name="L_wrist.deviate" joint="L_wrist.deviate" gear="1.0" ctrlrange="-8.714362 8.714362" />
+    <motor name="R_clavicle.reach" joint="R_clavicle.reach" gear="1.0" ctrlrange="-52.286171 52.286171" />
+    <motor name="R_clavicle.lift" joint="R_clavicle.lift" gear="1.0" ctrlrange="-61.000533 61.000533" />
+    <motor name="R_shoulder.forward" joint="R_shoulder.forward" gear="1.0" ctrlrange="-87.143619 87.143619" />
+    <motor name="R_shoulder.out" joint="R_shoulder.out" gear="1.0" ctrlrange="-69.714895 69.714895" />
+    <motor name="R_shoulder.twist" joint="R_shoulder.twist" gear="1.0" ctrlrange="-43.57181 43.57181" />
+    <motor name="R_elbow.bend" joint="R_elbow.bend" gear="1.0" ctrlrange="-43.57181 65.357714" />
+    <motor name="R_radius.roll" joint="R_radius.roll" gear="1.0" ctrlrange="-10.457234 10.457234" />
+    <motor name="R_wrist.curl" joint="R_wrist.curl" gear="1.0" ctrlrange="-10.457234 10.457234" />
+    <motor name="R_wrist.deviate" joint="R_wrist.deviate" gear="1.0" ctrlrange="-8.714362 8.714362" />
+    <motor name="L_hip.forward" joint="L_hip.forward" gear="1.0" ctrlrange="-180.584909 126.74593" />
+    <motor name="L_hip.out" joint="L_hip.out" gear="1.0" ctrlrange="-122.001067 122.001067" />
+    <motor name="L_hip.twist" joint="L_hip.twist" gear="1.0" ctrlrange="-52.286171 52.286171" />
+    <motor name="L_knee.bend" joint="L_knee.bend" gear="1.0" ctrlrange="-182.8282 97.58315" />
+    <motor name="L_ankle.up" joint="L_ankle.up" gear="1.0" ctrlrange="-159.83447 37.014298" />
+    <motor name="L_ankle.roll" joint="L_ankle.roll" gear="1.0" ctrlrange="-30.500267 30.500267" />
+    <motor name="L_toes.extend" joint="L_toes.extend" gear="1.0" ctrlrange="-13.071543 6.97149" />
+    <motor name="R_hip.forward" joint="R_hip.forward" gear="1.0" ctrlrange="-180.584909 126.74593" />
+    <motor name="R_hip.out" joint="R_hip.out" gear="1.0" ctrlrange="-122.001067 122.001067" />
+    <motor name="R_hip.twist" joint="R_hip.twist" gear="1.0" ctrlrange="-52.286171 52.286171" />
+    <motor name="R_knee.bend" joint="R_knee.bend" gear="1.0" ctrlrange="-182.8282 97.58315" />
+    <motor name="R_ankle.up" joint="R_ankle.up" gear="1.0" ctrlrange="-159.83447 37.014298" />
+    <motor name="R_ankle.roll" joint="R_ankle.roll" gear="1.0" ctrlrange="-30.500267 30.500267" />
+    <motor name="R_toes.extend" joint="R_toes.extend" gear="1.0" ctrlrange="-13.071543 6.97149" />
+  </actuator>
+  <sensor>
+    <accelerometer name="pelvis_accel" site="pelvis_imu_site" />
+    <gyro name="pelvis_gyro" site="pelvis_imu_site" />
+    <framepos name="pelvis_pos" objtype="body" objname="pelvis" />
+    <framequat name="pelvis_quat" objtype="body" objname="pelvis" />
+    <rangefinder name="head_rangefinder" site="head_depth_site" />
+  </sensor>
+</mujoco>

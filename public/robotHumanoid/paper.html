@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACE-38: Universal Humanoid Tennis via 38-DOF Biophysical Dynamics, SimBa Residual RL, and Zero-Ceiling Self-Play</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='8' cy='8' r='5' fill='%234285F4'/%3E%3Ccircle cx='20' cy='8' r='5' fill='%23EA4335'/%3E%3Ccircle cx='8' cy='20' r='5' fill='%23FBBC04'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%2334A853'/%3E%3Ccircle cx='14' cy='14' r='3.2' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./katex/katex.min.css" crossorigin="anonymous">
+<script defer src="./katex/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="./katex/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#f2f4f8;--sheet:#fff;--ink:#111827;--muted:#4b5563;--blue:#1a56db;--teal:#0f766e;--coral:#b91c1c;--amber:#b45309;--indigo:#4338ca;--serif:"Latin Modern Roman","CMU Serif",Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #e5e7eb;font-family:var(--sans);font-size:12.2px}
+.topbar-in{max-width:1140px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nav{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;font-weight:500}.nav a:hover{color:var(--blue)}
+.back{padding:4px 10px;border-radius:999px;background:#eff6ff;color:var(--blue)!important;font-weight:600;border:1px solid #bfdbfe}
+.wasm-pill{padding:4px 10px;border-radius:999px;background:#f0fdfa;color:var(--teal)!important;font-weight:600;border:1px solid #99f6e4}
+.btns{display:flex;gap:7px}
+.btn{font-family:var(--sans);font-size:11.8px;font-weight:600;padding:5px 10px;border-radius:7px;border:1px solid #d1d5db;background:#fff;color:#1f2937;cursor:pointer}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn-p{background:var(--blue);color:#fff;border-color:var(--blue)}.btn-p:hover{background:#1e40af;color:#fff}
+.sheet{max-width:1140px;margin:18px auto 40px;background:var(--sheet);padding:38px 46px 48px;box-shadow:0 8px 34px rgba(15,23,42,.08);border:1px solid #e5e7eb;border-radius:4px}
+header.ph{text-align:center;margin-bottom:22px;padding-bottom:18px;border-bottom:1.5px solid #e5e7eb}
+.badge{display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:#eff6ff;border:1px solid #bfdbfe;padding:3px 11px;border-radius:999px;margin-bottom:10px}
+h1.pt{font-size:26px;line-height:1.22;font-weight:700;margin:0 auto 10px;max-width:920px;color:#0f172a}
+.au{font-family:var(--sans);font-size:15.5px;font-weight:700;color:#0f172a;margin-bottom:3px}
+.af{font-family:var(--sans);font-size:12.2px;color:var(--muted);margin-bottom:10px}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-bottom:14px;font-family:var(--sans);font-size:11.6px}
+.links a{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#f8fafc;border:1px solid #dbe2ea;color:#1e293b;text-decoration:none;font-weight:600}
+.links a:hover{border-color:var(--blue);color:var(--blue);background:#eff6ff}
+.links a.lp{background:#eff6ff;border-color:#bfdbfe;color:var(--blue)}.links a.lt{background:#f0fdfa;border-color:#99f6e4;color:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;text-align:left}
+.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-family:var(--sans)}
+.kpi b{display:block;font-size:15px;color:var(--blue);line-height:1.22}
+.kpi.kt b{color:var(--teal)}.kpi.kc b{color:var(--coral)}
+.kpi span{display:block;font-size:10.3px;color:var(--muted);margin-top:2px;line-height:1.3}
+.abs{background:#fafbfd;border:1px solid #e2e8f0;border-left:3.5px solid var(--blue);border-radius:4px;padding:14px 18px;margin-bottom:20px}
+.abs h2{font-family:var(--sans);font-size:11.3px;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin:0 0 6px}
+.abs p{margin:0;text-align:justify;font-size:13.9px}
+.cols{column-count:2;column-gap:26px;column-rule:1px solid #f1f5f9}.cols.one{column-count:1;max-width:800px;margin:0 auto}
+h2.s{font-family:var(--sans);font-size:15px;font-weight:700;color:#0f172a;margin:20px 0 8px;padding-bottom:4px;border-bottom:1.5px solid #e2e8f0;break-after:avoid}
+h3.ss{font-family:var(--sans);font-size:12.8px;font-weight:700;color:#1e3a8a;margin:13px 0 5px;break-after:avoid}
+p{margin:0 0 9px;text-align:justify;hyphens:auto}
+ul,ol{margin:0 0 9px;padding-left:18px}li{margin-bottom:4px;text-align:justify}
+code{font-family:var(--mono);font-size:11.4px;background:#f1f5f9;padding:1px 4px;border-radius:3px;color:#0f172a}
+.eq{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fafbfd;border:1px solid #e5e7eb;border-radius:5px;padding:7px 10px;margin:8px 0;break-inside:avoid}
+.eq .em{flex:1;min-width:0;overflow-x:auto;text-align:center}.eq .katex-display{margin:.15em 0;font-size:.87em}
+.en{flex:0 0 auto;font-family:var(--sans);font-size:10.3px;color:var(--muted)}
+.int{background:linear-gradient(180deg,#f8fbff,#f2f8ff);border:1px solid #dbeafe;border-left:3.5px solid var(--teal);border-radius:5px;padding:9px 12px;margin:9px 0;font-size:13.3px;line-height:1.47;break-inside:avoid}
+.int.warn{background:linear-gradient(180deg,#fffaf8,#fef2f2);border-color:#fecaca;border-left-color:var(--coral)}
+.int .tg{display:inline-block;font-family:var(--sans);font-size:9.6px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);background:#ccfbf1;padding:1px 7px;border-radius:999px;margin-bottom:3px}
+.int.warn .tg{color:var(--coral);background:#fee2e2}.int p{margin:0;text-align:left}
+.sp{column-span:all;margin:15px 0;break-inside:avoid}
+figure.fc{background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:12px 14px 10px;margin:15px 0;break-inside:avoid;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+figure.fc svg{width:100%;height:auto;display:block}
+figure.fc svg text{font-family:var(--sans);fill:#334155}
+figure.fc svg .tc{text-anchor:middle}figure.fc svg .tr{text-anchor:end}figure.fc svg .tb{font-weight:700}figure.fc svg .tm{font-family:var(--mono)}
+figure.fc svg .s7{font-size:7.6px}figure.fc svg .s8{font-size:8.4px}figure.fc svg .s9{font-size:9.2px}figure.fc svg .s10{font-size:10.4px}
+figure.fc svg .cB{fill:#1e3a8a}figure.fc svg .cT{fill:#115e59}figure.fc svg .cI{fill:#3730a3}figure.fc svg .cA{fill:#92400e}figure.fc svg .cR{fill:#991b1b}figure.fc svg .cM{fill:#64748b}
+figure.fc svg .w4{stroke-width:1.4}figure.fc svg .w2{stroke-width:1.2}figure.fc svg .fn0{fill:none}figure.fc svg .d3{stroke-dasharray:3,2}figure.fc svg .d4{stroke-dasharray:4,3}figure.fc svg .d5{stroke-dasharray:5,3}
+figcaption{font-family:var(--sans);font-size:11.4px;line-height:1.44;color:#374151;margin-top:8px;padding-top:7px;border-top:1px solid #f1f5f9;text-align:left}
+figcaption b{color:#0f172a}
+.tw{overflow-x:auto;margin:12px 0;break-inside:avoid}
+table.cv{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:10.8px;line-height:1.33}
+table.cv caption{caption-side:top;text-align:left;font-size:11.4px;color:#374151;margin-bottom:5px}
+table.cv caption b{color:#0f172a}
+table.cv thead th{border-top:1.8px solid #111827;border-bottom:1px solid #374151;padding:4.5px 5px;text-align:left;font-weight:700;background:#f8fafc;white-space:nowrap}
+table.cv tbody td{padding:4px 5px;border-bottom:1px solid #eef2f6}
+table.cv tbody tr:last-child td{border-bottom:1.8px solid #111827}
+table.cv tr.hi td{background:#eff6ff;font-weight:600}table.cv tr.hc td{background:#fef2f2}
+table.tn td:nth-child(n+3),table.tn th:nth-child(n+3),table.tn2 td:nth-child(n+2),table.tn2 th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.fn{font-family:var(--sans);font-size:10.2px;color:var(--muted);margin:4px 0 0;text-align:left}
+.refs{font-size:11.7px;line-height:1.4}.refs ol{padding-left:19px}.refs li{margin-bottom:3px;text-align:left}
+footer.pf{column-span:all;margin-top:20px;padding-top:11px;border-top:1px solid #e5e7eb;font-family:var(--sans);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:960px){.sheet{padding:20px 15px 30px;margin:0;border:none;border-radius:0}.cols{column-count:1}.kpis{grid-template-columns:repeat(2,1fr)}h1.pt{font-size:21px}}
+@media print{body{background:#fff;font-size:9.5pt}.topbar{display:none!important}.sheet{box-shadow:none;border:none;margin:0;padding:0;max-width:none}.cols{column-count:2;column-gap:18px}}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Paper navigation">
+<div class="topbar-in">
+<div class="nav"><a class="back" href="./">&#8592; Live 3D Studio</a><a class="wasm-pill" href="./?tab=wasm">MuJoCo WASM Lab</a><a href="#s1">1. Intro</a><a href="#s2">2. Related</a><a href="#s3">3. SimBaNet</a><a href="#s4">4. Physics</a><a href="#s5">5. RL</a><a href="#s6">6. Results</a><a href="#s7">7. WASM</a><a href="#s8">8. RT Platform</a></div>
+<div class="btns"><button class="btn" id="colBtn" type="button">Single Column</button><button class="btn btn-p" id="printArticle" type="button">Print / Save PDF</button></div>
+</div>
+</nav>
+<article class="sheet">
+<header class="ph">
+<div class="badge">Technical Report &middot; Embodied AI &amp; Humanoid Control (v2.0.0)</div>
+<h1 class="pt">ACE-38: Universal Humanoid Tennis via 38-DOF Biophysical Dynamics, SimBa Residual RL, and Zero-Ceiling Self-Play</h1>
+<div class="au">Daniil Emtsev</div>
+<div class="af">ETH Zurich (MSc CSE) &middot; MIPT (BSc EE) &middot; SmartBot Embodied AI Platform</div>
+<div class="links"><a href="https://demtsev.com" target="_blank" rel="noopener">Website &middot; demtsev.com</a><a href="https://github.com/daniil-777" target="_blank" rel="noopener">GitHub &middot; daniil-777</a><a href="https://www.linkedin.com/in/emtsevdaniil" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:daniil.emtsev.ig@gmail.com">daniil.emtsev.ig@gmail.com</a><a class="lp" href="./">Live 3D Tennis Studio</a><a class="lt" href="./?tab=wasm">MuJoCo 4.2 WASM Lab</a></div>
+<div class="kpis">
+<div class="kpi"><b>99.0% / 100%</b><span>Tier-1 Win / ITF Legal (1,200 pts)</span></div>
+<div class="kpi kc"><b>42.5% &rarr; 30.0%</b><span>Tier-2 MJ 4.2 WBC (Oracle &rarr; EKF)</span></div>
+<div class="kpi kt"><b>95.8% vs 6.2%</b><span>Unitree G1 29-DOF Push (ONNX/PD)</span></div>
+<div class="kpi"><b>3.90 cm / 2.4 mm</b><span>v2.0 3D IK (3.62 cm / 2.7 mm v1.4)</span></div>
+<div class="kpi kt"><b>8.5 &micro;s / 0.01&ndash;0.16 ms</b><span>CPU ONNX / Browser WASM Lab</span></div>
+</div>
+</header>
+<section class="abs">
+<h2>Abstract</h2>
+<p>Humanoid tennis couples spinning-ball aerodynamics, slip-free bipedal locomotion, floating-base 3D arm-racket coordination, and 2026 ITF singles tactics inside half a second. We present <b>ACE-38</b>, trained on one Apple M3 Pro laptop and audited across <b>two physics tiers</b>, <b>two morphologies</b>, and a <b>browser WebAssembly lab</b>. In Tier 1 (reduced-order ITF court), a <code>109,128</code>-param <code>SimBaNet</code> Pre-LN actor (<code>214.91 kFLOPs</code>) trained with an asymmetric <code>256&times;4</code> <code>PopArt</code> critic (<code>1.133M</code> params; <code>169.9M</code> steps, <code>10h 55m</code>) introduces <i>Decoupled CAPS</i>, <i>Strike-Time Opponent Separation</i>, and <i>Zero-Ceiling Deficit Shaping</i> to reach <b>94.925</b> composite, <b>99.00%</b> win, <b>100.00%</b> ITF shot legality (<code>0</code> faults), <b>97.69%</b> raw (<b>99.38%</b> playable-ball) contact, and <b>4.39 cm</b> catch error across <code>1,200</code> unseen points (12 skills &times; 6 archetypes). In Tier 2, deploying the frozen ONNX policy in strict floating-base <b>MuJoCo 4.2</b> (<code>500 Hz</code>) + <b>200 Hz OSQP WBC</b> + <b>delayed 60 Hz stereo EKF</b> (<code>249,925</code> steps, <code>max |qfrc_applied[:6]| = 0</code>) exposes an honest <b>&minus;70.00 pp</b> shot-return gap vs. Tier-1 <code>100.0%</code> legality (<b>&minus;57.50 pp</b> dynamics <code>100.0% &rarr; 42.50%</code> Oracle + <b>&minus;12.50 pp</b> EKF <code>42.50% &rarr; 30.00%</code>; equivalently <b>&minus;69.00 pp = &minus;56.50 + &minus;12.50 pp</b> vs. <code>99.0%</code> win). Across <code>115.0M</code> controlled 3-seed transitions, on-policy <code>SimBaNet+PopArt</code> beats off-policy <code>FastTD3/RLPD-SAC</code> (<code>+29.61</code> comp, <code>+29.83 pp</code> win, <code>&minus;15.05 cm</code> pose; disjoint CIs), removing Zero-Ceiling triggers rally farming (<code>&minus;19.83 pp</code> win, <code>+35.9%</code> rally length), and DR+Delay fine-tuning (<code>universal_tennis_dr_robust.onnx</code>, <code>432 KiB</code>, <code>21.8 &micro;s</code>) recovers <b>+9.42 pp</b> win at <code>80 ms</code> latency and <b>+1.37</b> comp / <b>+2.83 pp</b> win under combined stress. Porting onto BSD-3 <b>Unitree G1 (29-DOF)</b> achieves <b>95.8%</b> push survival (<code>100%</code> @ <code>120 N 135&deg;</code>) vs. <b>6.2%</b> PD (<code>117.6 KiB</code>, <code>29.6k</code> params, <code>8.54 &micro;s</code> CPU) and <b>0.0%</b> stroke fall (<code>2.70 cm</code> RMSE). Both robots run live in <b>MuJoCo 4.2.0 WASM + ONNX Web</b> (<code>580.4 KiB</code>, <code>0</code> COOP/COEP, <code>0.01&ndash;0.16 ms</code>), paired with ATP/WTA turn-and-run biomechanics, Skiba $W'_{\text{bal}}$ stamina (<code>0.000e+00</code> Py&harr;TS parity), spatial audio, PC/iPadOS/mobile adaptation, and a <code>1,000</code>-episode (<code>86,939</code>-frame) LeRobotDataset v3.0 Parquet release.</p>
+</section>
+<figure class="fc sp">
+<svg viewBox="0 0 760 202" role="img" aria-label="Figure 1: End-to-End ACE-38 Pipeline">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#475569"/></marker><marker id="m1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#1a56db"/></marker></defs>
+<rect x="4" y="4" width="752" height="194" rx="8" fill="#fbfcfe" stroke="#e2e8f0"/>
+<rect x="16" y="24" width="130" height="122" rx="7" fill="#eff6ff" stroke="#1a56db" class="w4"/>
+<text x="81" y="42" class="tc tb s10 cB">1. Tier-1 ITF Court</text><text x="81" y="58" class="tc s9">512&times; M3 Pro Hybrid</text><text x="81" y="73" class="tc s8 cM">RK2 Drag + Magnus</text><text x="81" y="87" class="tc s8 cM">Bite/Slide Hardcourt</text><text x="81" y="101" class="tc s8 cM">Full ITF-2026 Rules</text><rect x="25" y="114" width="112" height="22" rx="4" fill="#dbeafe"/><text x="81" y="128" class="tc tb tm s7 cB">169.9M steps / 11h</text>
+<line x1="146" y1="85" x2="167" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#m1)"/>
+<rect x="170" y="24" width="132" height="122" rx="7" fill="#f0fdfa" stroke="#0f766e" class="w4"/>
+<text x="236" y="42" class="tc tb s10 cT">2. SimBaNet Brain</text><text x="236" y="58" class="tc s9">48-D Obs &rarr; 16-D Act</text><text x="236" y="73" class="tc s8 cM">3&times; Pre-LN SiLU (92)</text><text x="236" y="87" class="tc s8 cM">256&times;4 PopArt Critic</text><text x="236" y="101" class="tc s8 cM">PFSP + DR + 12 Skills</text><rect x="179" y="114" width="114" height="22" rx="4" fill="#ccfbf1"/><text x="236" y="128" class="tc tb tm s7 cT">109k params &middot; 1774 Elo</text>
+<line x1="302" y1="85" x2="323" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#m1)"/>
+<rect x="326" y="24" width="134" height="122" rx="7" fill="#f5f3ff" stroke="#4338ca" class="w4"/>
+<text x="393" y="42" class="tc tb s10 cI">3. Tier-2 MuJoCo 4.2</text><text x="393" y="58" class="tc s9">Cyber-38 &amp; Unitree G1</text><text x="393" y="73" class="tc s8 cM">200 Hz OSQP WBC</text><text x="393" y="87" class="tc s8 cM">60 Hz Stereo EKF (38ms)</text><text x="393" y="101" class="tc s8 cM">Turn-Run IK + Stamina</text><rect x="335" y="114" width="116" height="22" rx="4" fill="#e0e7ff"/><text x="393" y="128" class="tc tb tm s7 cI">qfrc[:6]=0 &middot; 249.9k steps</text>
+<line x1="460" y1="85" x2="481" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#m1)"/>
+<rect x="484" y="24" width="122" height="122" rx="7" fill="#fffbeb" stroke="#b45309" class="w4"/>
+<text x="545" y="42" class="tc tb s10 cA">4. Export &amp; Data</text><text x="545" y="58" class="tc s9">Bit-Verified Weights</text><text x="545" y="73" class="tc s8 cM">ONNX-18: 432 / 118 KiB</text><text x="545" y="87" class="tc s8 cM">Pure-TS: 308 KiB (i16)</text><text x="545" y="101" class="tc s8 cM">LeRobot v3: 86.9k fr</text><rect x="492" y="114" width="106" height="22" rx="4" fill="#fef3c7"/><text x="545" y="128" class="tc tb tm s7 cA">8.5&ndash;22 &micro;s / 68 &micro;s JS</text>
+<line x1="606" y1="85" x2="627" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#m1)"/>
+<rect x="630" y="24" width="116" height="122" rx="7" fill="#fef2f2" stroke="#b91c1c" class="w4"/>
+<text x="688" y="42" class="tc tb s10 cR">5. Studio &amp; WASM</text><text x="688" y="58" class="tc s9">Live Browser Lab</text><text x="688" y="73" class="tc s8 cM">120 Hz + Audio + iPad</text><text x="688" y="87" class="tc s8 cM">MuJoCo 4.2.0 WASM</text><text x="688" y="101" class="tc s8 cM">ONNX Web (0.01&ndash;0.16ms)</text><rect x="638" y="114" width="100" height="22" rx="4" fill="#fee2e2"/><text x="688" y="128" class="tc tb tm s7 cR">0 COOP/COEP Headers</text>
+<path d="M688,146V173H81V148" class="fn0 w2 d4" stroke="#1a56db" marker-end="url(#m1b)"/>
+<rect x="234" y="162" width="292" height="20" rx="10" fill="#fff" stroke="#bfdbfe"/><text x="380" y="175.5" class="tc tb s9 cB">Single Frozen Canonical Contract (SHA-256 8ec9b3ba...)</text>
+</svg>
+<figcaption><b>Figure 1. End-to-End ACE-38 Two-Tier Research &amp; Deployment Pipeline.</b> One frozen <code>48-D &rarr; 16-D</code> contract connects Tier-1 Apple Silicon training, Tier-2 zero-root-wrench MuJoCo 4.2 WBC auditing (Cyber-38 &amp; Unitree G1), parity export + LeRobot v3 data, and browser Studio + MuJoCo 4.2 WASM verification.</figcaption>
+</figure>
+<div class="cols" id="bodyCols">
+<h2 class="s" id="s1">1. Introduction</h2>
+<p>High-speed tennis compresses four hard robotics problems into <code>0.4&ndash;0.9 s</code>: (1) <i>nonlinear aerodynamics</i> ($+3{,}000\text{ rpm}$ topspin dives via Magnus lift while backspin skids low); (2) <i>floating-base bipedal balance</i> (sprinting up to $5\text{ m/s}$ with ZMP inside the foot hull); (3) <i>sub-decimeter 3D arm-racket coordination</i> under real torque limits and recoil; and (4) <i>adversarial strategy</i> under the 2026 ITF singles rulebook.</p>
+<p>Rather than conflating reduced-order tactical learning with strict floating-base control or masking falls with torso wrenches, <b>ACE-38</b> explicitly separates <b>Tier 1</b> (reduced-order tactical RL + <code>120 Hz</code> analytical Studio) from <b>Tier 2</b> (strict zero-root-wrench MuJoCo 4.2 + <code>200 Hz</code> OSQP WBC + delayed <code>60 Hz</code> stereo EKF), publishes the full <code>&minus;57.50 pp</code> dynamics and <code>&minus;12.50 pp</code> perception shot-return gap (<code>&minus;70.00 pp</code> vs. <code>100.0%</code> legality; <code>&minus;69.00 pp</code> vs. <code>99.0%</code> win) with code-level root causes, validates transfer onto Unitree G1 (29-DOF), and provides live browser MuJoCo 4.2 WASM verification.</p>
+<div class="int"><span class="tg">Beginner Intuition &middot; Brain vs. Cerebellum</span><p><b>SimBaNet</b> is the strategic brain (<i>&ldquo;sprint wide, bend low, whip topspin cross-court&rdquo;</i>). Tier 1 uses critically-damped 38-DOF muscles and 2-bone IK for fast <code>120 Hz</code> play; Tier 2 runs a real <code>200 Hz</code> OSQP inverse-dynamics WBC in MuJoCo 4.2 with zero hidden forces holding the torso upright.</p></div>
+<h2 class="s" id="s2">2. Related Work &amp; Comparative Positioning</h2>
+<p>Three active lines of research frame ACE-38 (compared factually against <b>13</b> prior works in Table 1):</p>
+<p><b>Simulated &amp; Hardware Humanoid Racket Sports.</b> <b>Zhang et al. (SIGGRAPH 2023)</b> (<i>VID2PLAYER3D</i>) [9] learned simulated tennis in Isaac Gym from broadcast videos via motion embeddings; <b>BaMP</b> (Zhang et al., 2026) [21] introduces ball-conditioned motion priors across four simulated racket sports. On hardware, <b>HITTER</b> (Su et al., 2025) [13] sustains <code>106</code>-shot G1 table-tennis rallies via model-based planning + RL WBC; <b>SMASH</b> (Ren et al., 2026) [16] adds Motion-VAE libraries and onboard egocentric stereo (<code>&lt;20 ms</code>). For court tennis, <b>LATENT</b> (Zhang et al., 2026) [15] trains Unitree G1 from imperfect fragments in MuJoCo/MJX/Brax; <b>AdaPT</b> (Huang et al., CoRL 2026) [18] deploys broadcast styles with a speed adapter on G1 and Dobot Atom (<code>1.7 m</code>); <b>ATHLETE</b> (Tian et al., 2026) [19] fuses LAFAN1 + video TGMM with DAgger on G1 (<code>90.0%</code> FH / <code>86.7%</code> BH, <code>60</code> trials); and <b>POINT</b> (Ren et al., 2026) [20] plays outdoor courts with one LiDAR and Contact-Event World Model (<code>70%</code> contact / <code>20%</code> return, <code>20</code> trials at <code>~13.1 m/s</code>). Unlike these hardware-validated works, ACE-38 is simulation-only (Sec. 7.3), contributing full 2026 ITF rules trained on one laptop without MoCap, a strict two-tier dynamics-vs.-EKF audit, and live browser WASM verification.</p>
+<p><b>Generalist Control, Fast RL &amp; Browser WASM.</b> <b>BeyondMimic</b> (Liao et al., 2025) [12] unifies agile G1 motion tracking with guided diffusion; <b>mjlab</b> (Zakka et al., 2026 [14]; building on MuJoCo Playground [10]) pairs Isaac Lab's manager API with MuJoCo-Warp GPU kernels; <b>FastTD3</b> [11] and <b>FlashSAC</b> [17] scale off-policy RL via parallel rollouts, distributional critics, and bounded weight/feature/grad norms (benchmarked in Sec. 6.2). <b>mjswan</b> (Tsujimoto, 2025&ndash;26) [22] pioneered static <code>mujoco-wasm</code> + Three.js + ONNX Web apps; ACE-38 extends this to dual floating-base embodiments (Cyber-38 &amp; G1), <code>0</code> COOP/COEP headers, live <code>120 N @ 135&deg;</code> push toggles, and <code>qfrc_applied[:6]=0</code> telemetry.</p>
+<div class="tw sp">
+<table class="cv">
+<caption><b>Table 1. Factual Comparison of ACE-38 Against 13 Related Works (2023&ndash;2026).</b> Hardware-validated systems are credited directly; ACE-38 evaluates in two-tier simulation with strict zero-root-wrench MuJoCo 4.2 WBC auditing and zero-COOP/COEP browser WASM verification.</caption>
+<thead><tr><th>System / Paper</th><th>Venue</th><th>Embodiment</th><th>Domain / Scope</th><th>Simulator</th><th>Perception</th><th>HW?</th><th>WASM?</th><th>Core Mechanism</th></tr></thead>
+<tbody>
+<tr><td><b>Zhang et al.</b> (VID2PLAYER3D) [9]</td><td>SIGG '23</td><td>Sim Humanoid</td><td>Court tennis rallies</td><td>Isaac Gym</td><td>Sim state</td><td>No</td><td>No</td><td>Video motion embed + hybrid RL</td></tr>
+<tr><td><b>HITTER</b> (Su et al.) [13]</td><td>arXiv '25</td><td>Unitree G1</td><td>Table tennis (106)</td><td>GPU sim+HW</td><td>Ext. tracking</td><td><b>Yes</b></td><td>No</td><td>Model planner + RL WBC w/ refs</td></tr>
+<tr><td><b>BeyondMimic</b> (Liao et al.) [12]</td><td>arXiv '25</td><td>Unitree G1</td><td>Agile whole-body</td><td>Isaac/MuJoCo</td><td>Proprio/task</td><td><b>Yes</b></td><td>No</td><td>Motion track + guided diffusion</td></tr>
+<tr><td><b>FastTD3</b> (Seo et al.) [11]</td><td>arXiv '25</td><td>Booster T1/Bench</td><td>HumanoidBench</td><td>Isaac/MJPlay</td><td>Proprio/sim</td><td><b>Yes</b></td><td>No</td><td>Parallel TD3 + dist. critic</td></tr>
+<tr><td><b>mjlab</b> (Zakka et al.) [14]</td><td>arXiv '26</td><td>G1/Quadrupeds</td><td>GPU RL framework</td><td>MuJoCo-Warp</td><td>Batched sens.</td><td>Fwk</td><td>No</td><td>Manager API on MuJoCo-Warp</td></tr>
+<tr><td><b>LATENT</b> (Zhang et al.) [15]</td><td>arXiv '26</td><td>Unitree G1 (29)</td><td>Court tennis rallies</td><td>MJ/MJX/Brax</td><td>Lab tracking</td><td><b>Yes</b></td><td>No</td><td>Imperfect fragments + latent act</td></tr>
+<tr><td><b>SMASH</b> (Ren et al.) [16]</td><td>arXiv '26</td><td>Unitree G1</td><td>Table tennis smash</td><td>GPU sim+HW</td><td>Onboard stereo</td><td><b>Yes</b></td><td>No</td><td>Motion-VAE + egocentric RL</td></tr>
+<tr><td><b>FlashSAC</b> (Kim et al.) [17]</td><td>arXiv '26</td><td>Humanoids/Hands</td><td>60+ high-D tasks</td><td>10 sims</td><td>Proprio/sim</td><td><b>Yes</b></td><td>No</td><td>Scaled SAC + bounded norms</td></tr>
+<tr><td><b>AdaPT</b> (Huang et al.) [18]</td><td>CoRL '26</td><td>G1 &amp; Dobot Atom</td><td>Pro serves/rallies</td><td>GPU sim+HW</td><td>No-MoCap</td><td><b>Yes</b></td><td>No</td><td>Broadcast style + speed adapter</td></tr>
+<tr><td><b>ATHLETE</b> (Tian et al.) [19]</td><td>arXiv '26</td><td>Unitree G1</td><td>Reactive tennis</td><td>GPU sim+HW</td><td>Onboard+ball</td><td><b>Yes</b></td><td>No</td><td>LAFAN1 + video TGMM + DAgger</td></tr>
+<tr><td><b>POINT</b> (Ren et al.) [20]</td><td>arXiv '26</td><td>Humanoid HW</td><td>Outdoor court</td><td>GPU sim+HW</td><td>Single LiDAR</td><td><b>Yes</b></td><td>No</td><td>Bounce EKF + Contact World Model</td></tr>
+<tr><td><b>BaMP</b> (Zhang et al.) [21]</td><td>arXiv '26</td><td>Sim Humanoid</td><td>4 racket sports</td><td>Physics sim</td><td>Sim body+ball</td><td>No</td><td>No</td><td>Ball-conditioned motion prior</td></tr>
+<tr><td><b>mjswan</b> (Tsujimoto) [22]</td><td>GH '25&ndash;26</td><td>Custom MJCFs</td><td>Browser viewer</td><td><code>mujoco-wasm</code></td><td>Sim state</td><td>No</td><td><b>Yes</b></td><td>Static WASM + Three.js + ONNX</td></tr>
+<tr class="hi"><td><b>ACE-38 (Ours)</b></td><td>TR '26</td><td><b>Cyber-38 &amp; G1</b></td><td><b>ITF-26 + G1 push</b></td><td><b>RK2 + MJ 4.2</b></td><td><b>Oracle/60Hz EKF</b></td><td><b>No</b></td><td><b>Yes</b></td><td><b>SimBa+PopArt + 2-Tier Audit + WASM</b></td></tr>
+</tbody>
+</table>
+</div>
+<h2 class="s" id="s3">3. Neural Architecture: SimBaNet + PopArt</h2>
+<h3 class="ss">3.1 Player-Canonical 48-D Observations &amp; 16-D Actions</h3>
+<p>A <b>180&deg; Z-rotated canonical frame</b> (<code>universal_contract.py</code>, SHA-256 <code>8ec9b3ba...</code>) sets $s=+1$ for Player A ($-Y$) and $s=-1$ for Player B ($+Y$), mapping $(x_c,y_c,z_c)=(sx_w,sy_w,z_w)$ with zero duplicated weights. The <b>48-D causal obs</b> encodes Ego (<code>0..7</code>), Opponent (<code>8..11</code>), Ball 9-DOF (<code>12..20</code>), Relative geometry (<code>21..24</code>), 32-step RK2 bounce forecast (<code>25..28</code>), Optimal intercept (<code>29..35</code>), and ITF-2026 context (<code>36..47</code>). The <b>16-D bounded action</b> $\mathbf{a}\in[-1,1]^{16}$ splits into Legs/Stance (<code>0..4</code>), Arm/Catch Pose (<code>5..9</code>, Eq. 1), and Tactical Intent (<code>10..15</code>: aim $X,Y$, spin $-2{,}400..{+}3{,}400\text{ rpm}$, loft, net intent, 5-family shot blend):</p>
+<div class="eq"><div class="em">$$z_{\text{catch}} = (0.96 - c_m) + 0.44 + 0.88 a_7 + 0.28\max(0, a_7)^2$$</div><span class="en">(1)</span></div>
+<h3 class="ss">3.2 SimBaNet Actor, PopArt Critic, AuxBiomech &amp; Dual Export</h3>
+<p>Following <b>SimBa</b> [1], our deployed actor (<code>109,128</code> trainable params + <code>96</code> norm stats; <code>107,456</code> Linear MACs = <code>214.91 kFLOPs</code>) pairs Welford normalization with three Pre-LN SiLU blocks ($d=92$, inner $184$, gain $1/\sqrt{3}$):</p>
+<div class="eq"><div class="em">$$\begin{aligned}\tilde{\mathbf{o}} &= \text{clip}\!\left(\tfrac{\mathbf{o}-\boldsymbol{\mu}_o}{\sqrt{\boldsymbol{\sigma}_o^2 + 10^{-8}}},\,-10,\,10\right),\;\; \mathbf{h}_0 = W_{\text{in}}\tilde{\mathbf{o}}+\mathbf{b}_{\text{in}} \in \mathbb{R}^{92} \\ \mathbf{h}_\ell &= \mathbf{h}_{\ell-1} + W_2^{(\ell)}\,\text{SiLU}\!\bigl(W_1^{(\ell)}\text{LN}(\mathbf{h}_{\ell-1})+\mathbf{b}_1^{(\ell)}\bigr) + \mathbf{b}_2^{(\ell)}\;(\ell{=}1..3) \\ \mathbf{a} &= \tanh\!\bigl(W_{\text{out}}\,\text{LN}_{\text{post}}(\mathbf{h}_3)+\mathbf{b}_{\text{out}}\bigr) \in [-1,1]^{16}\end{aligned}$$</div><span class="en">(2)</span></div>
+<p>Training-only (<code>0 B</code> shipped), an asymmetric <b><code>256&times;4</code> Critic (<code>1,132,544</code> trunk + <code>257</code> PopArt = <code>1,132,801</code> params)</b> feeds <b><code>PopArtValueHead</code></b> [3] ($\beta=0.015$), analytically rescaling on every $(\mu,\sigma)\to(\mu',\sigma')$ so $V(\mathbf{h})=\sigma(W\mathbf{h}+b)+\mu$ stays bit-exact:</p>
+<div class="eq"><div class="em">$$W' = \frac{\sigma}{\sigma'}W, \qquad b' = \frac{\sigma b + \mu - \mu'}{\sigma'}$$</div><span class="en">(3)</span></div>
+<p>while a 6-D <b><code>AuxBiomech</code> head (<code>558</code> params)</b> supervises pose channels $(3,5..9)$ via Smooth-L1. Both <b>ONNX Opset-18</b> (<code>431.99 KiB</code>, parity <code>3.874&times;10<sup>&minus;7</sup></code>, CPU <code>22 &micro;s</code>) and <b>Mixed <code>f32</code>/<code>i16</code> Pure-TS</b> (<code>308.20 KiB</code>, parity <code>1.384&times;10<sup>&minus;5</sup></code> vs. ONNX / <code>2.879&times;10<sup>&minus;5</sup></code> vs. PyTorch, zero-GC <code>~68 &micro;s</code>) give bit-identical 1,200-pt scores.</p>
+<div class="int"><span class="tg">Beginner Intuition &middot; Highway Lanes &amp; Steady Grading</span><p><b>Pre-LN residual skips</b> act like an express lane so gradients flow across layers. <b>PopArt</b> rewrites the critic's output layer instantaneously when reward scales drift, so value predictions never jump.</p></div>
+<figure class="fc sp">
+<svg viewBox="0 0 760 254" role="img" aria-label="Figure 2: SimBaNet Neural Architecture">
+<defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#334155"/></marker><marker id="m2t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#0f766e"/></marker></defs>
+<rect x="4" y="4" width="752" height="246" rx="8" fill="#fbfcfe" stroke="#e2e8f0"/>
+<text x="16" y="20" class="tb s9 cB">DEPLOYED ACTOR PATH (109,128 trainable params &middot; 214.91 kFLOPs &middot; Zero-GC)</text>
+<rect x="16" y="30" width="74" height="50" rx="6" fill="#eff6ff" stroke="#1a56db" class="w4"/><text x="53" y="51" class="tc tb s9 cB">48-D Obs</text><text x="53" y="66" class="tc s8 cM">Canonical</text>
+<line x1="90" y1="55" x2="106" y2="55" stroke="#334155" class="w4" marker-end="url(#m2)"/>
+<rect x="109" y="30" width="84" height="50" rx="6" fill="#f8fafc" stroke="#64748b" class="w2"/><text x="151" y="51" class="tc tb s9">RunningNorm</text><text x="151" y="66" class="tc tm s8 cM">clip &plusmn;10</text>
+<line x1="193" y1="55" x2="209" y2="55" stroke="#334155" class="w4" marker-end="url(#m2)"/>
+<rect x="212" y="30" width="82" height="50" rx="6" fill="#eff6ff" stroke="#1a56db" class="w4"/><text x="253" y="51" class="tc tb s9 cB">Linear</text><text x="253" y="66" class="tc tm s8 cB">48&rarr;92 (f32)</text>
+<line x1="294" y1="55" x2="310" y2="55" stroke="#334155" class="w4" marker-end="url(#m2)"/>
+<rect x="313" y="26" width="134" height="58" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><text x="380" y="48" class="tc tb s10 cT">3&times; SimBaBlock</text><text x="380" y="63" class="tc tm s8 cT">92&rarr;184&rarr;92 (i16)</text><text x="380" y="76" class="tc s7 cM">Pre-LN + SiLU + Skip</text>
+<line x1="447" y1="55" x2="463" y2="55" stroke="#334155" class="w4" marker-end="url(#m2)"/>
+<rect x="466" y="30" width="76" height="50" rx="6" fill="#f8fafc" stroke="#64748b" class="w2"/><text x="504" y="51" class="tc tb s9">Post-LN</text><text x="504" y="66" class="tc tm s8 cM">h_post (92)</text>
+<line x1="542" y1="55" x2="558" y2="55" stroke="#334155" class="w4" marker-end="url(#m2)"/>
+<rect x="561" y="30" width="84" height="50" rx="6" fill="#eff6ff" stroke="#1a56db" class="w4"/><text x="603" y="51" class="tc tb s9 cB">Linear+tanh</text><text x="603" y="66" class="tc tm s8 cB">92&rarr;16 (f32)</text>
+<line x1="645" y1="55" x2="661" y2="55" stroke="#334155" class="w4" marker-end="url(#m2)"/>
+<rect x="664" y="30" width="80" height="50" rx="6" fill="#fef3c7" stroke="#b45309" class="w4"/><text x="704" y="51" class="tc tb s9 cA">16-D Act</text><text x="704" y="66" class="tc s8 cA">Legs/Arm/Aim</text>
+<rect x="16" y="110" width="234" height="128" rx="7" fill="#f5f3ff" stroke="#6366f1" class="w2 d5"/><text x="133" y="127" class="tc tb s9 cI">Training-Only Critic (1,132,801 params)</text>
+<line x1="151" y1="80" x2="151" y2="108" stroke="#6366f1" class="w2 d3" marker-end="url(#m2)"/>
+<rect x="28" y="138" width="96" height="44" rx="5" fill="#fff" stroke="#818cf8"/><text x="76" y="156" class="tc tb s8 cI">SimBa 256&times;4</text><text x="76" y="171" class="tc tm s7 cI">48&rarr;256 + SiLU</text>
+<line x1="124" y1="160" x2="140" y2="160" stroke="#4f46e5" class="w2" marker-end="url(#m2)"/>
+<rect x="143" y="138" width="96" height="44" rx="5" fill="#e0e7ff" stroke="#4338ca"/><text x="191" y="156" class="tc tb s8 cI">PopArt Head</text><text x="191" y="171" class="tc tm s7 cI">&sigma;(Wh+b)+&mu;</text>
+<text x="133" y="202" class="tc s8 cI">Analytic rescale preserves V(h)</text><text x="133" y="218" class="tc tb s8 cM">0 bytes shipped at deployment</text>
+<rect x="266" y="110" width="240" height="128" rx="7" fill="#f0fdfa" stroke="#0f766e" class="w4"/><text x="386" y="127" class="tc tb s9 cT">Zoom: Inside One SimBaBlock</text>
+<line x1="380" y1="84" x2="380" y2="110" stroke="#0f766e" class="w2 d3"/>
+<path d="M282,184V144H488V176" class="fn0 w4" stroke="#0f766e" marker-end="url(#m2t)"/><text x="386" y="140" class="tc tb s8 cT">Identity Residual Skip (+ h)</text>
+<rect x="292" y="168" width="42" height="32" rx="4" fill="#fff" stroke="#0f766e"/><text x="313" y="187" class="tc tb s8">Pre-LN</text>
+<line x1="334" y1="184" x2="344" y2="184" stroke="#334155" class="w2" marker-end="url(#m2)"/>
+<rect x="346" y="168" width="44" height="32" rx="4" fill="#ccfbf1" stroke="#0f766e"/><text x="368" y="182" class="tc tb tm s7 cT">FC1</text><text x="368" y="194" class="tc tm s7 cT">92&rarr;184</text>
+<line x1="390" y1="184" x2="400" y2="184" stroke="#334155" class="w2" marker-end="url(#m2)"/>
+<rect x="402" y="168" width="32" height="32" rx="4" fill="#fff" stroke="#0f766e"/><text x="418" y="187" class="tc tb s8">SiLU</text>
+<line x1="434" y1="184" x2="444" y2="184" stroke="#334155" class="w2" marker-end="url(#m2)"/>
+<rect x="446" y="168" width="34" height="32" rx="4" fill="#ccfbf1" stroke="#0f766e"/><text x="463" y="182" class="tc tb tm s7 cT">FC2</text><text x="463" y="194" class="tc tm s7 cT">184&rarr;92</text>
+<circle cx="488" cy="184" r="7" fill="#0f766e"/><text x="488" y="187.5" class="tc tb" style="font-size:11px;fill:#fff">+</text>
+<text x="386" y="222" class="tc s8">Orthogonal init (gain 1/&radic;3) prevents rank collapse</text>
+<rect x="522" y="110" width="222" height="58" rx="7" fill="#fffbeb" stroke="#d97706" class="w2 d5"/><path d="M504,80V138H520" class="fn0 w2 d3" stroke="#d97706" marker-end="url(#m2)"/>
+<text x="633" y="128" class="tc tb s9 cA">AuxBiomech Head (558 params)</text><text x="633" y="143" class="tc tm s8 cA">Linear(92&rarr;6) &middot; Smooth-L1</text><text x="633" y="158" class="tc s8 cM">Supervises crouch/arm/pose &middot; 0 B deploy</text>
+<rect x="522" y="178" width="222" height="60" rx="7" fill="#eff6ff" stroke="#1a56db" class="w4"/><text x="633" y="195" class="tc tb s9 cB">Dual Parity-Verified Runtimes</text><text x="633" y="211" class="tc tm s8 cB">ONNX-18: 432 KiB &middot; 22 &micro;s &middot; 3.87e-7</text><text x="633" y="226" class="tc tm s8 cT">Pure-TS: 308 KiB &middot; 68 &micro;s &middot; 1.38e-5</text>
+</svg>
+<figcaption><b>Figure 2. Neural Network &amp; Deployment Architecture.</b> The <code>109,128</code>-param <code>SimBaNet</code> actor (<code>214.91 kFLOPs</code>) maps 48-D canonical obs to 16-D actions via three Pre-LN SiLU blocks; the asymmetric <code>256&times;4</code> PopArt critic (<code>1,132,801</code> params) and <code>AuxBiomech</code> head (<code>558</code> params) ship <code>0</code> bytes.</figcaption>
+</figure>
+<h2 class="s" id="s4">4. Two-Tier Physics: 38-DOF Biophysics, Stamina &amp; MuJoCo 4.2 WBC</h2>
+<h3 class="ss">4.1 Tier 1 &mdash; 38-DOF Muscles, Turn-and-Run IK &amp; Skiba Stamina</h3>
+<p>Sculpted humans (<i>Marco Vance</i>, <code>80,204</code> tris; <i>Elena Novak</i>, <code>81,144</code> tris) and <i>Cyber-38 / SBT-1</i> (<code>35,952</code> tris) share one 38-DOF specification ($1.682\text{ m}$, $68.0\text{ kg}$ / $68.315\text{ kg}$ w/ $0.315\text{ kg}$, $0.685\text{ m}$ racket, $L_r=0.535\text{ m}$, 20 bodies, 85-bone glTF rig; inertias [7]). Each joint tracks $q_i^*$ via:</p>
+<div class="eq"><div class="em">$$\ddot{q}_i(t) = \omega_{n,i}^2\bigl(q_i^*(t) - q_i(t)\bigr) - 2\zeta_i\omega_{n,i}\dot{q}_i(t)$$</div><span class="en">(4)</span></div>
+<p>At $\zeta_i=1$, $e_i=q_i-q_i^*$ propagates via an exact A-stable matrix exponential (zero overshoot from rest), stepping 38 DOFs in <b><code>14.7 &micro;s</code></b>:</p>
+<div class="eq"><div class="em">$$\begin{bmatrix} e_i(t{+}\Delta t) \\ \dot{e}_i(t{+}\Delta t) \end{bmatrix} = e^{-\omega_{n,i}\Delta t} \begin{bmatrix} 1{+}\omega_{n,i}\Delta t & \Delta t \\ -\omega_{n,i}^2\Delta t & 1{-}\omega_{n,i}\Delta t \end{bmatrix} \begin{bmatrix} e_i(t) \\ \dot{e}_i(t) \end{bmatrix}$$</div><span class="en">(5)</span></div>
+<p>Our centroidal planner keeps ZMP inside the 4-point foot polygon $\mathcal{S}_{\text{foot}}$ ($15\text{ mm}$ margin):</p>
+<div class="eq"><div class="em">$$\mathbf{p}_{\text{zmp}} = \mathbf{c}_{xy} - \frac{c_z}{g}\ddot{\mathbf{c}}_{xy} \in \mathcal{S}_{\text{foot}}, \qquad \ddot{\mathbf{c}}_{xy}^{\text{feas}} = \frac{g}{c_z}\bigl(\mathbf{c}_{xy} - \Pi_{\mathcal{S}_{\text{foot}}}(\mathbf{p}_{\text{zmp}})\bigr)$$</div><span class="en">(6)</span></div>
+<p><b>ATP/WTA Turn-and-Run &amp; 2-Bone Arm-Racket IK:</b> Grounded in pro tennis biomechanics [25], 2-bone leg IK splits lateral movement at $|v_{\text{lat}}|=1.05\text{ m/s}$ between world-anchored <i>chass&eacute;</i> (<code>&lt;1.05 m/s</code>, <code>5.2 cm</code> split-steps) and <b>Pro Turn-and-Run</b> (<code>&ge;1.05 m/s</code>): <code>68&ndash;86&deg;</code> pelvis yaw, <code>&minus;55&deg; to &minus;78&deg;</code> trunk/neck ball-lock, <code>38&ndash;54&deg;</code> X-Factor uncoil, outside-leg braking plants, and <code>19&ndash;27 cm</code> ballistic jumps. Analytical <b>3D Arm-Racket IK</b> offsets $\mathbf{p}_w^*=\mathbf{p}_b-L_r\hat{\mathbf{u}}_r$ and solves:</p>
+<div class="eq"><div class="em">$$\theta_{\text{elbow}} = \pi - \arccos\!\left(\frac{L_1^2 + L_2^2 - d^2}{2 L_1 L_2}\right)$$</div><span class="en">(7)</span></div>
+<p>On the v1.4 before/after audit (<code>643</code> impacts, <code>153,778</code> frames), 3D IK slashed sweet-spot gap $111.37 \to$ <b>$3.62\text{ cm}$ mean / $2.7\text{ mm}$ p50</b> ($0/588$ FH/BH errors) and lateral slip $2.135 \to 0.532\text{ m/s}$ ($0.056\text{ m/s}$ p50). Under live v2.0 turn-and-run + jumps (<code>18,000</code> ticks = <code>150 s</code> @ <code>120 Hz</code>), 3D IK holds <b>$3.90\text{ cm}$ mean / $2.4\text{ mm}$ p50</b> (<code>116</code> impacts) with planted-sole slip <b>$0.250\text{ m/s}$ mean / $0.072\text{ m/s}$ p50</b> (<code>29,233</code> frames; Python <code>&lt;0.06 m/s</code>).</p>
+<p><b>UFC-6 / Skiba $W'_{\text{bal}}$ Stamina:</b> Following Morton [23] and Skiba et al. [24], <code>fatigue_energy.py</code> and <code>StaminaEngine.ts</code> integrate $E\in[0,E_{\max}]$ and $E_{\max}\in[0.48,1.00]$ with <b><code>0.000e+00</code></b> Py&harr;TS parity:</p>
+<div class="eq"><div class="em">$$\frac{dE}{dt} = R(t) - D(t),\qquad \frac{dE_{\max}}{dt} = -k_{\text{ceil}}\max(0,\,D - 0.5R)\,g_{\text{tax}}(E)$$</div><span class="en">(8)</span></div>
+<p>with $D=0.0042v^2(1+0.75s_{\text{sprint}})+0.0032\min(a,14)$, jump (<code>&minus;0.045</code>) &amp; swing (<code>&minus;0.025..&minus;0.055</code>) impulses, <code>2.6&times;</code> recovery ($v&lt;1.10\text{ m/s}$), <code>1.60&times;</code> gassed tax ($E&lt;0.38$, $k_{\text{ceil}}=0.022$, <code>+0.06</code> changeover), and motor scaling (<code>speed</code> $1{\to}0.68$, <code>accel</code> $1{\to}0.62$, <code>jump</code> $1{\to}0.58$, <code>power</code> $1{\to}0.82$). An ITF Type-2 ball ($R=0.0335\text{ m}, m=0.0577\text{ kg}$) obeys drag and Magnus lift [8] via RK2 ($\Delta t_{\text{sub}}=10\text{ ms}$) with passive bounce ($e_n=0.75,\mu=0.72,e_t=0.08$) and 2026 ITF singles rules:</p>
+<div class="eq"><div class="em">$$m\dot{\mathbf{v}} = -\tfrac{1}{2}\rho A C_D(S)\|\mathbf{v}\|\mathbf{v} + \tfrac{1}{2}\rho A C_L(S)\|\mathbf{v}\|^2\frac{\boldsymbol{\omega}\times\mathbf{v}}{\|\boldsymbol{\omega}\times\mathbf{v}\|} + m\mathbf{g}$$</div><span class="en">(9)</span></div>
+<h3 class="ss">4.2 Tier 2 &mdash; Floating-Base MuJoCo 4.2 + 200 Hz OSQP WBC + 60 Hz EKF</h3>
+<p>Tier 2 (<code>smartbot-tennis full-contact-bench</code>) tests zero-shot transfer in <b>MuJoCo 4.2 (<code>500 Hz</code>)</b>:</p>
+<ul>
+<li><b>Brain (<code>25&ndash;50 Hz</code>):</b> Frozen <code>universal_tennis_champion.onnx</code> (<code>91.1 &micro;s</code> mean / <code>152.4 &micro;s</code> p95).</li>
+<li><b>Delayed Stereo EKF (<code>60 Hz</code>, <code>38 ms</code> delay):</b> <code>CausalBounceSpinEKF</code> + <code>CausalObservationBus</code> (<code>MODE_A_STEREO</code>; <code>obs_age=45.63 ms</code> mean / <code>52 ms</code> p95; <code>0</code> future leaks).</li>
+<li><b>200 Hz OSQP WBC:</b> Enforces real torque caps (ankle roll <code>30.5</code>, wrist <code>10.5 N&middot;m</code>), friction cones, and CoP margins (<code>1.26 ms</code> mean / <code>2.81 ms</code> p95, <code>100%</code> conv), plus swept impact &amp; recoil <code>-J</code>.</li>
+<li><b>Zero-Root-Wrench Law:</b> Asserts <code>max |qfrc_applied[:6]|=0</code>, <code>max |xfrc_applied|=0</code>, <code>max root jump=0.472 cm</code>.</li>
+</ul>
+<figure class="fc sp">
+<svg viewBox="0 0 760 246" role="img" aria-label="Figure 3: Court Aerodynamics, Turn-and-Run IK, Stamina, and Muscles">
+<defs><marker id="m3s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#334155"/></marker><marker id="m3r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#b91c1c"/></marker><marker id="m3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#1a56db"/></marker><marker id="m3t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#0f766e"/></marker></defs>
+<rect x="4" y="4" width="248" height="238" rx="7" fill="#fbfcfe" stroke="#e2e8f0"/><text x="128" y="21" class="tc tb s10">(a) 3D Aero Forces &amp; Oblique Bounce</text>
+<line x1="18" y1="202" x2="240" y2="202" stroke="#0f766e" stroke-width="2.2"/><line x1="108" y1="202" x2="108" y2="158" stroke="#334155" stroke-width="2"/><text x="108" y="217" class="tc s8 cM">Net (0.914 m)</text>
+<path d="M26,134Q95,50 178,194" class="fn0 d4" stroke="#1a56db" stroke-width="1.8"/><path d="M178,194Q208,140 234,130" class="fn0" stroke="#0f766e" stroke-width="1.8"/>
+<circle cx="96" cy="94" r="11" fill="#fde047" stroke="#a16207" class="w4"/><path d="M89,87A9,9 0 0,1 104,89" class="fn0 w4" stroke="#b91c1c" marker-end="url(#m3r)"/><text x="109" y="78" class="tb s8 cR">&omega; (topspin)</text>
+<line x1="107" y1="93" x2="148" y2="88" stroke="#1a56db" stroke-width="1.7" marker-end="url(#m3b)"/><text x="152" y="90" class="tb s9 cB">v</text>
+<line x1="85" y1="95" x2="46" y2="100" stroke="#334155" stroke-width="1.6" marker-end="url(#m3s)"/><text x="36" y="93" class="tb s8">F_D</text>
+<line x1="96" y1="105" x2="96" y2="143" stroke="#b91c1c" stroke-width="1.7" marker-end="url(#m3r)"/><text x="52" y="133" class="tb s8 cR">F_M + mg</text>
+<circle cx="178" cy="194" r="7" fill="#fde047" stroke="#a16207" class="w2"/><line x1="178" y1="202" x2="178" y2="171" stroke="#0f766e" stroke-width="1.6" marker-end="url(#m3t)"/><line x1="178" y1="202" x2="208" y2="202" stroke="#b45309" stroke-width="1.6" marker-end="url(#m3s)"/>
+<text x="171" y="176" class="tr tb s8 cT">J_z (e=0.75)</text><text x="196" y="217" class="tc s8 cA">J_t (&mu;=0.72 bite/slide)</text><text x="128" y="233" class="tc s8 cM">RK2 &Delta;t=10ms &middot; Footprint r_fp IN/OUT</text>
+<rect x="260" y="4" width="248" height="238" rx="7" fill="#fbfcfe" stroke="#e2e8f0"/><text x="384" y="21" class="tc tb s10">(b) Turn-Run IK, ZMP &amp; Skiba W'</text>
+<ellipse cx="348" cy="204" rx="46" ry="10.5" fill="#ccfbf1" stroke="#0f766e" class="w2"/><text x="348" y="231" class="tc s8 cT">68&ndash;86&deg; Turn-Run &middot; ZMP &isin; S_foot</text>
+<circle cx="345" cy="52" r="10" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.5"/><line x1="345" y1="62" x2="348" y2="122" stroke="#3730a3" stroke-width="3" stroke-linecap="round"/><circle cx="348" cy="122" r="4.5" fill="#1a56db"/><line x1="348" y1="127" x2="348" y2="201" stroke="#1a56db" class="w2 d3"/><circle cx="348" cy="204" r="3.5" fill="#1a56db"/><text x="320" y="126" class="tb s8 cB">CoM</text><text x="364" y="207" class="tb s8 cB">ZMP</text>
+<polyline points="348,122 324,160 318,202" class="fn0" stroke="#3730a3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="348,122 374,156 380,190" class="fn0 d3" stroke="#6366f1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="316" y1="208" x2="292" y2="208" stroke="#b45309" stroke-width="1.5" marker-end="url(#m3s)"/><text x="296" y="220" class="tc tb s7 cA">2.6&times; W' rec.</text><text x="392" y="180" class="s7 cI">19&ndash;27cm jump</text>
+<line x1="346" y1="72" x2="392" y2="94" stroke="#b91c1c" stroke-width="2.8" stroke-linecap="round"/><line x1="392" y1="94" x2="432" y2="74" stroke="#b91c1c" stroke-width="2.6" stroke-linecap="round"/><line x1="346" y1="72" x2="432" y2="74" stroke="#94a3b8" class="d3"/><line x1="432" y1="74" x2="454" y2="64" stroke="#0f172a" stroke-width="2.2"/>
+<ellipse cx="472" cy="56" rx="17" ry="11" transform="rotate(-24 472 56)" fill="#f0fdfa" stroke="#06b6d4" stroke-width="2.2"/><circle cx="472" cy="56" r="5" fill="#fde047" stroke="#a16207" class="w2"/>
+<circle cx="346" cy="72" r="3.4" fill="#b91c1c"/><circle cx="392" cy="94" r="3.4" fill="#b91c1c"/><circle cx="432" cy="74" r="3.4" fill="#b91c1c"/>
+<text x="336" y="70" class="tr tb s8 cR">S</text><text x="394" y="107" class="tc tb s8 cR">E (&theta;_elbow)</text><text x="434" y="88" class="tb s8 cR">W</text><text x="372" y="81" class="s8 cR">L_1</text><text x="415" y="79" class="s8 cR">L_2</text>
+<text x="466" y="38" class="tc tb s8 cT">Sweet-Spot = Ball</text><text x="454" y="126" class="tc s8 cM">L_r = 0.535 m</text><text x="454" y="138" class="tc s8 cM">2.4 mm p50 IK</text>
+<rect x="516" y="4" width="240" height="238" rx="7" fill="#fbfcfe" stroke="#e2e8f0"/><text x="636" y="21" class="tc tb s10">(c) Joint Muscle Step Response</text>
+<line x1="544" y1="194" x2="740" y2="194" stroke="#334155" class="w2"/><line x1="544" y1="194" x2="544" y2="44" stroke="#334155" class="w2"/><line x1="544" y1="74" x2="736" y2="74" stroke="#94a3b8" class="d4"/>
+<text x="539" y="77" class="tr s8">q*</text><text x="539" y="197" class="tr s8">0</text><text x="642" y="209" class="tc s8 cM">Time t (0 &rarr; 0.35 s)</text>
+<path d="M544,194C562,192 574,54 594,52C612,50 622,86 640,82C658,78 676,72 736,74" class="fn0 w4 d3" stroke="#ef4444"/><path d="M544,194C576,190 612,128 660,94C688,81 712,77 736,75" class="fn0 w4 d5" stroke="#f59e0b"/><path d="M544,194C565,191 582,96 616,78C642,74 680,74 736,74" class="fn0" stroke="#1a56db" stroke-width="2.4"/>
+<rect x="606" y="112" width="134" height="68" rx="5" fill="#fff" stroke="#e2e8f0"/>
+<line x1="614" y1="126" x2="632" y2="126" stroke="#1a56db" stroke-width="2.4"/><text x="637" y="129" class="tb s8 cB">&zeta;=1 (ACE-38)</text>
+<line x1="614" y1="143" x2="632" y2="143" stroke="#ef4444" class="w4 d3"/><text x="637" y="146" class="s8 cR">&zeta;=0.4 Wobble</text>
+<line x1="614" y1="160" x2="632" y2="160" stroke="#f59e0b" class="w4 d5"/><text x="637" y="163" class="s8 cA">&zeta;=2 Sluggish</text>
+<text x="636" y="230" class="tc tb tm s8 cB">Exact exp(-&omega;_n&Delta;t) &middot; 14.7 &micro;s / 38-DOF</text>
+</svg>
+<figcaption><b>Figure 3. Court &amp; Humanoid Biophysics.</b> (a) RK2 ball flight under drag, Magnus dip, and oblique bounce. (b) Analytical 2-bone arm-racket IK (<code>2.4 mm</code> p50 in v2.0), ATP/WTA <code>68&ndash;86&deg;</code> turn-and-run, ZMP containment, and Skiba $W'_{\text{bal}}$ stamina. (c) Critically-damped ($\zeta=1$) muscles achieve zero overshoot in <code>14.7 &micro;s</code>.</figcaption>
+</figure>
+<h2 class="s" id="s5">5. Reinforcement Learning &amp; Autonomous Coaching</h2>
+<h3 class="ss">5.1 Split-Device PPO, GAE &amp; Three Coaching Breakthroughs</h3>
+<p>One Apple M3 Pro (<code>36 GiB</code>) runs <code>B=512</code> CPU games + synced shadow actor (<code>&lt;0.4 ms</code>), bulk-uploading $32{,}768$ transitions to MPS for <code>4</code> PPO epochs &times; <code>8</code> minibatches (<code>~6,100 sps</code>) [2]:</p>
+<div class="eq"><div class="em">$$\mathcal{L}(\theta) = \mathcal{L}^{\text{CLIP}}(\theta) + c_v\mathcal{L}^{\text{VF}}_{\text{PopArt}} + \mathcal{L}^{\text{CAPS}}_{\text{decoupled}} + c_{\text{aux}}\mathcal{L}^{\text{Aux}} - c_H\mathcal{H}(\pi_\theta)$$</div><span class="en">(10)</span></div>
+<div class="eq"><div class="em">$$\delta_t = r_t + \gamma(1-d_{\text{term}})V(s_{t+1}^{\text{pre}}) - V(s_t),\qquad \hat{A}_t = \delta_t + \gamma\lambda(1-d_{\text{done}})\hat{A}_{t+1}$$</div><span class="en">(11)</span></div>
+<p>with <code>PFSPLeaguePool</code> [5] (12 clones + 6 archetypes, $P(i)\propto(1-w_i)^2+0.05$) and <code>AdaptiveCurriculumSampler</code> [6] ($[0.035,0.28]$). Across 30 coaching cycles, three discoveries drove mastery:</p>
+<p><b>1. Decoupled CAPS (C17):</b> Masking CAPS [4] with $\mathbf{m}=[\mathbf{1}_{10},0.35\cdot\mathbf{1}_6]$ keeps $1.0\times$ body smoothness (<code>0..9</code>) and $0.1225\times$ ($8.16\times$ lighter) tactical switching (<code>10..15</code>):</p>
+<div class="eq"><div class="em">$$\mathcal{L}^{\text{CAPS}}_{\text{decoupled}} = \lambda_T\mathbb{E}\!\left[\tfrac{1}{d_a}\|\mathbf{m}\odot\Delta_t\bar{\mathbf{a}}\|_2^2\right] + \lambda_S\mathbb{E}_{\boldsymbol{\epsilon}}\!\left[\tfrac{1}{d_a}\|\mathbf{m}\odot\Delta_{\boldsymbol{\epsilon}}\bar{\mathbf{a}}\|_2^2\right]$$</div><span class="en">(12)</span></div>
+<p><b>2. Strike-Time Snapshot (C20):</b> Snapshotting $(x_{\text{opp}}^{\text{strike}},y_{\text{opp}}^{\text{strike}})$ at strike rather than bounce ($+0.80\text{ s}$) unlocked sideline painting ($|\text{aim}_x|:0.25\to 0.80$) and sparked a <b><code>+10.4</code> comp / <code>+54%</code> win leap</b>.</p>
+<p><b>3. Zero-Ceiling Deficit Shaping (C25):</b> Converting positive bonuses ($+w_i q_i$) into zero-ceiling deficits with $q_{\text{sweet}}^{\text{micro}}=\frac{1}{2}q_{\text{sweet}}+\frac{1}{2}e^{-12 e_{\text{pose}}}$:</p>
+<div class="eq"><div class="em">$$r_{\text{hit}} = w_{\text{ct}} - \!\!\sum_{i\in\mathcal{B}}\!\! w_i\,(1 - q_i) + w_{\text{div}}\,\mathbb{I}[\text{fam}_t \neq \text{fam}_{t-1}]$$</div><span class="en">(13)</span></div>
+<p>keeps identical form gradients while capping form payout at $0.0$, exterminating rally farming. A <b>DR + 40 ms Delay-Robust</b> variant further randomizes latency, ball noise, court COR/friction, and speed scaling (Sec. 6.3).</p>
+<div class="int"><span class="tg">Beginner Intuition &middot; Curing &ldquo;Rally Farming&rdquo;</span><p>Paying <b>+5 pts</b> per good-form stroke and <b>+20 pts</b> for winning teaches a smart agent to drag out 10-shot safe rallies (<b>+50 pts</b>)! Zero-ceiling deficits (<b>0 pts</b> perfect, <b>&minus;5 pts</b> sloppy) preserve the exact form gradient while guaranteeing a crisp winner always pays most.</p></div>
+<figure class="fc sp">
+<svg viewBox="0 0 760 232" role="img" aria-label="Figure 4: RL, PFSP Self-Play, and Autonomous Coaching Loop">
+<defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#334155"/></marker><marker id="m4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#1a56db"/></marker></defs>
+<rect x="4" y="4" width="752" height="224" rx="8" fill="#fbfcfe" stroke="#e2e8f0"/>
+<rect x="16" y="16" width="164" height="74" rx="6" fill="#fffbeb" stroke="#d97706" class="w2"/><text x="98" y="34" class="tc tb s9 cA">Adaptive 12-Skill Curriculum</text><text x="98" y="49" class="tc tm s8 cA">p_k &prop; (1-s_k)&sup2; + 0.08</text><text x="98" y="64" class="tc s8 cM">Simplex floor [0.035, 0.28]</text><text x="98" y="78" class="tc s8 cM">Anti-forgetting guarantee</text>
+<rect x="16" y="104" width="164" height="78" rx="6" fill="#fef2f2" stroke="#b91c1c" class="w2"/><text x="98" y="122" class="tc tb s9 cR">PFSP League (1,774 Elo)</text><text x="98" y="137" class="tc s8">12 Clones + 6 Archetypes</text><text x="98" y="152" class="tc tm s8 cR">P(i) &prop; (1-w_i)&sup2; + 0.05</text><text x="98" y="168" class="tc s8 cM">Symmetric 180&deg; self-play</text>
+<line x1="180" y1="53" x2="210" y2="80" stroke="#334155" class="w4" marker-end="url(#m4)"/><line x1="180" y1="143" x2="210" y2="116" stroke="#334155" class="w4" marker-end="url(#m4)"/>
+<rect x="213" y="40" width="164" height="118" rx="7" fill="#eff6ff" stroke="#1a56db" stroke-width="1.5"/><text x="295" y="59" class="tc tb s10 cB">512 Parallel ITF Games</text><text x="295" y="74" class="tc s8">CPU FP32 Shadow Actor</text><text x="295" y="89" class="tc tm s8 cB">T&times;B = 64&times;512 = 32,768</text><rect x="224" y="100" width="142" height="22" rx="4" fill="#dbeafe"/><text x="295" y="114" class="tc tb s8 cB">Strike-Time Opp Snapshot</text><rect x="224" y="127" width="142" height="22" rx="4" fill="#ccfbf1"/><text x="295" y="141" class="tc tb s8 cT">Deficit -w(1-q) + Optional DR</text>
+<line x1="377" y1="99" x2="413" y2="99" stroke="#1a56db" stroke-width="1.7" marker-end="url(#m4b)"/><text x="395" y="91" class="tc tb s7 cB">1 Bulk</text><text x="395" y="112" class="tc s7 cM">Upload</text>
+<rect x="416" y="16" width="184" height="166" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/><text x="508" y="35" class="tc tb s10 cT">Apple M3 Pro MPS Learner</text><text x="508" y="50" class="tc s8">4 Epochs &times; 8 Fixed Minibatches</text>
+<rect x="428" y="59" width="160" height="24" rx="4" fill="#fff" stroke="#99f6e4"/><text x="508" y="74" class="tc tb s8">Clipped PPO + Term-Aware GAE</text>
+<rect x="428" y="89" width="160" height="24" rx="4" fill="#fff" stroke="#99f6e4"/><text x="508" y="104" class="tc tb s8 cI">PopArt Value Update (256&times;4)</text>
+<rect x="428" y="119" width="160" height="24" rx="4" fill="#fff" stroke="#99f6e4"/><text x="508" y="134" class="tc tb s8 cT">Decoupled CAPS (1.0&times; / 0.12&times;)</text>
+<rect x="428" y="149" width="160" height="24" rx="4" fill="#fff" stroke="#99f6e4"/><text x="508" y="164" class="tc tb s8 cA">AuxBiomech Smooth-L1 + KL Guard</text>
+<line x1="600" y1="99" x2="622" y2="99" stroke="#334155" class="w4" marker-end="url(#m4)"/>
+<rect x="625" y="38" width="119" height="122" rx="7" fill="#f5f3ff" stroke="#4338ca" class="w4"/><text x="684" y="58" class="tc tb s9 cI">Autonomous Coach</text><text x="684" y="74" class="tc s8">30 Overnight Cycles</text><text x="684" y="90" class="tc s8 cM">Action X-Ray Probes</text><text x="684" y="105" class="tc s8 cM">Hot-Reload JSON</text><text x="684" y="120" class="tc s8 cM">Cosine Polish Waves</text><rect x="634" y="131" width="101" height="20" rx="4" fill="#e0e7ff"/><text x="684" y="144" class="tc tb tm s8 cI">live_hparams.json</text>
+<path d="M508,182V206H295V161" class="fn0 w2" stroke="#1a56db" marker-end="url(#m4b)"/><text x="401" y="201" class="tc tb s8 cB">Shadow Weight Sync (&lt;0.4 ms) &amp; PFSP Snapshots</text>
+<path d="M684,160V215H98V184" class="fn0 d4" stroke="#4338ca" stroke-width="1.1" marker-end="url(#m4)"/>
+</svg>
+<figcaption><b>Figure 4. Hybrid Split-Device RL, PFSP Self-Play &amp; Autonomous Coaching Loop.</b> CPU rollouts bulk-upload <code>32,768</code> transitions/iter to Apple MPS with Decoupled CAPS, Strike-Time Snapshot, Zero-Ceiling Deficit, and optional DR.</figcaption>
+</figure>
+<h2 class="s" id="s6">6. Experiments, Ablations, Full-Contact Gap &amp; Unitree G1</h2>
+<h3 class="ss">6.1 Tier-1 Overnight Learning Curves &amp; 1,200-Point Evaluation</h3>
+<p>Across <code>10h 55m</code> (<code>5,130</code> v2 iters, <code>856,511</code> v2 games / <code>~946k</code> cumulative, <code>169.9M</code> steps), <code>universal_simba_iter_5130</code> reaches <b><code>94.925</code></b> comp, <b><code>99.00%</code></b> win (<code>1,188/1,200</code>), <b><code>100.00%</code></b> shot legality (<code>0</code> faults), <b><code>97.69%</code></b> raw (<b><code>99.38%</code></b> playable-ball) contact, <b><code>4.39 cm</code></b> pose (<code>4.07 cm</code> peak), <code>82.82%</code> balance, <code>95.35%</code> smoothness, <code>style_entropy=1.145</code>, and <b><code>1,774.0</code></b> Elo on the independent 1,200-pt suite (seed <code>20269999</code>, bit-identical ONNX and TypeScript outputs; Tables 2&ndash;3).</p>
+<figure class="fc sp">
+<svg viewBox="0 0 760 282" role="img" aria-label="Figure 5: Overnight Learning Curves">
+<rect x="4" y="4" width="752" height="274" rx="8" fill="#fbfcfe" stroke="#e2e8f0"/>
+<text x="218" y="21" class="tc tb s10">(a) Composite Score &amp; Held-Out Win Rate (iter 0 &rarr; 5,130)</text>
+<g stroke="#e2e8f0" stroke-width="0.9"><line x1="56" y1="34" x2="380" y2="34"/><line x1="56" y1="72" x2="380" y2="72"/><line x1="56" y1="110" x2="380" y2="110"/><line x1="56" y1="148" x2="380" y2="148"/><line x1="56" y1="186" x2="380" y2="186"/><line x1="56" y1="224" x2="380" y2="224"/></g>
+<line x1="122.3" y1="34" x2="122.3" y2="224" stroke="#94a3b8" class="d3"/><line x1="225.6" y1="34" x2="225.6" y2="224" stroke="#94a3b8" class="d3"/><line x1="270.1" y1="34" x2="270.1" y2="224" stroke="#b91c1c" class="d3"/><line x1="321.3" y1="34" x2="321.3" y2="224" stroke="#0f766e" class="d3"/>
+<path d="M56,34V224H380" class="fn0 w2" stroke="#334155"/>
+<g class="tr s8 cM"><text x="51" y="37">100</text><text x="51" y="75">80</text><text x="51" y="113">60</text><text x="51" y="151">40</text><text x="51" y="189">20</text><text x="51" y="227">0</text></g>
+<g class="tc s8 cM"><text x="56" y="236">0</text><text x="119" y="236">1k</text><text x="182" y="236">2k</text><text x="245" y="236">3k</text><text x="309" y="236">4k</text><text x="380" y="236">5.13k</text><text x="218" y="250" class="tb">PPO Iteration (512 parallel games / iter)</text></g>
+<polyline class="fn0" stroke="#0f766e" stroke-width="2.1" points="56,195.5 57.9,175.3 63.6,205 71.2,176.5 78.7,166.6 92,157.5 103.4,154.7 112.8,155.5 122.3,152.4 134.6,159.1 141.3,155.9 150.7,156.3 160.2,152.8 168.7,142.5 179.2,146.4 191.5,145.6 202.8,141.3 214.2,144.4 225.6,137.7 236.9,145.6 245.5,144.8 254.9,147.2 264.4,146.8 270.1,138.1 272,112 273.9,41.9 276.7,37.6 283.4,36 292.8,36.8 300.4,35.6 308,34.8 317.5,34 321.3,34.4 330.7,36.4 336.4,34.4 349.7,35.6 359.2,35.6 365.8,34 375.3,35.6 376.2,34 380,34.6"/>
+<polyline class="fn0" stroke="#1a56db" stroke-width="2.3" points="56,80.1 57.9,75.2 63.6,80 71.2,73.2 78.7,71.2 92,68.1 103.4,67.4 112.8,67.7 122.3,65.9 134.6,67.5 141.3,67.1 150.7,67.8 160.2,66.7 168.7,64.2 179.2,64.7 191.5,64.7 202.8,62.8 214.2,64.4 225.6,62.5 236.9,63.9 245.5,63.2 254.9,64.9 264.4,65.1 270.1,63.5 272,57.9 273.9,45.9 276.7,44.9 283.4,43.8 292.8,45.5 300.4,43.2 308,42.9 317.5,42.9 321.3,42.8 330.7,44 336.4,43.9 349.7,42.6 359.2,43.2 365.8,43.4 375.3,43.3 376.2,42.8 380,42.4"/>
+<circle cx="273.9" cy="41.9" r="3.4" fill="#b91c1c"/><circle cx="380" cy="42.4" r="3.6" fill="#1a56db"/>
+<rect x="148" y="88" width="116" height="32" rx="4" fill="#fef2f2" stroke="#fca5a5"/><text x="206" y="101" class="tc tb s8 cR">C20 Strike-Time Fix</text><text x="206" y="113" class="tc s7 cR">+10.4 comp / +54% win!</text>
+<text x="122" y="218" class="tc s7 cM">C8 Place</text><text x="225" y="218" class="tc s7 cM">C17 CAPS</text><text x="321" y="218" class="tc s7 cT">C25 Deficit</text>
+<rect x="234" y="168" width="140" height="32" rx="4" fill="#fff" fill-opacity=".95" stroke="#e2e8f0"/><line x1="240" y1="179" x2="256" y2="179" stroke="#1a56db" stroke-width="2.3"/><text x="260" y="182" class="tb s8 cB">Composite (75.8&rarr;95.6)</text><line x1="240" y1="192" x2="256" y2="192" stroke="#0f766e" stroke-width="2.1"/><text x="260" y="195" class="tb s8 cT">Win Rate (15&rarr;99.7%)</text>
+<text x="588" y="21" class="tc tb s10">(b) Catch Pose Error (cm) &amp; Leg Balance (%)</text>
+<g stroke="#e2e8f0" stroke-width="0.9"><line x1="450" y1="34" x2="725" y2="34"/><line x1="450" y1="81.5" x2="725" y2="81.5"/><line x1="450" y1="129" x2="725" y2="129"/><line x1="450" y1="176.5" x2="725" y2="176.5"/><line x1="450" y1="224" x2="725" y2="224"/></g>
+<line x1="631.7" y1="34" x2="631.7" y2="224" stroke="#b91c1c" class="d3"/><line x1="675.1" y1="34" x2="675.1" y2="224" stroke="#0f766e" class="d3"/><text x="631.7" y="45" class="tc tb s7 cR">C20</text><text x="675.1" y="45" class="tc tb s7 cT">C25</text>
+<line x1="450" y1="34" x2="450" y2="224" stroke="#b91c1c" class="w2"/><line x1="725" y1="34" x2="725" y2="224" stroke="#4338ca" class="w2"/><line x1="450" y1="224" x2="725" y2="224" stroke="#334155" class="w2"/>
+<g class="tr s8 cR"><text x="445" y="37">14</text><text x="445" y="84">10.5</text><text x="445" y="132">7.0</text><text x="445" y="179">3.5</text><text x="445" y="227">0 cm</text></g>
+<g class="s8 cI"><text x="730" y="37">100%</text><text x="730" y="84">87.5</text><text x="730" y="132">75.0</text><text x="730" y="179">62.5</text><text x="730" y="227">50%</text></g>
+<g class="tc s8 cM"><text x="450" y="236">0</text><text x="504" y="236">1k</text><text x="557" y="236">2k</text><text x="611" y="236">3k</text><text x="664" y="236">4k</text><text x="725" y="236">5.13k</text><text x="588" y="250" class="tb">PPO Iteration (Real Overnight Telemetry)</text></g>
+<polyline class="fn0" stroke="#4338ca" stroke-width="2.1" points="450,192.5 451.6,171.7 456.4,165.6 462.9,161.1 469.3,164.3 480.6,150.6 490.2,148.9 498.2,147.4 506.3,154.4 516.7,155.2 522.4,157.9 530.4,150.4 538.5,147 545.7,146.4 554.5,149.8 565,148.7 574.6,142 584.3,138.9 593.9,138.3 603.6,133.8 610.8,126.3 618.9,126.1 626.9,125.2 631.7,112.2 633.3,99.5 634.9,100.2 637.4,101.9 643,99.2 651,103.7 657.5,94.6 663.9,97.6 671.9,99.6 675.1,97.8 683.2,100.8 688,97.3 699.3,97.8 707.3,96.9 712.9,99.7 721,97.8 721.8,97.2 725,95.4"/>
+<polyline class="fn0" stroke="#b91c1c" stroke-width="2.2" points="450,74.3 451.6,90.6 456.4,76.2 462.9,91 469.3,88.6 480.6,115.7 490.2,115.3 498.2,121.9 506.3,131.4 516.7,129.5 522.4,132.1 530.4,121.1 538.5,117.3 545.7,128.5 554.5,136.6 565,146.8 574.6,158.2 584.3,137.3 593.9,138.2 603.6,140.7 610.8,142.4 618.9,123.7 626.9,129.4 631.7,116.9 633.3,132.3 634.9,124.9 637.4,132.9 643,139.3 651,139.3 657.5,157.1 663.9,152.9 671.9,151.4 675.1,153 683.2,154.1 688,160.9 699.3,153 707.3,165.8 712.9,166.9 721,168.8 721.8,166.5 725,164"/>
+<circle cx="721" cy="168.8" r="3.4" fill="#b91c1c"/><circle cx="725" cy="95.4" r="3.4" fill="#4338ca"/>
+<rect x="462" y="180" width="160" height="34" rx="4" fill="#fff" fill-opacity=".92" stroke="#e2e8f0"/><line x1="468" y1="192" x2="484" y2="192" stroke="#b91c1c" stroke-width="2.2"/><text x="488" y="195" class="tb s8 cR">Pose Err (11.0&rarr;4.07/4.39cm)</text><line x1="468" y1="205" x2="484" y2="205" stroke="#4338ca" stroke-width="2.1"/><text x="488" y="208" class="tb s8 cI">Leg Balance (58.3&rarr;83.9%)</text>
+<text x="698" y="184" class="tc tb s7 cR">4.07 cm</text><text x="380" y="269" class="tc s8 cM">Plotted from 41 checkpoints in overnight_tennis_run/metrics.jsonl (169.9M transitions)</text>
+</svg>
+<figcaption><b>Figure 5. Real Overnight Training Progression (<code>metrics.jsonl</code>).</b> (a) Composite and win rate surge at C20 (Strike-Time Fix) and lock near 100% under C25 Zero-Ceiling Deficit. (b) Sweet-spot catch error falls $2.5\times$ to <code>4.07 cm</code> (<code>4.39 cm</code> held-out) while balance reaches <code>83.9%</code>.</figcaption>
+</figure>
+<div class="tw sp">
+<table class="cv tn">
+<caption><b>Table 2. Tier-1 Universal ITF-2026 Skills on the Independent 1,200-Point Held-Out Evaluation</b> (<code>100</code> pts/skill, seed <code>20269999</code>; ONNX and TypeScript outputs match).</caption>
+<thead><tr><th>#</th><th>Universal Tennis Skill</th><th>Skill</th><th>Contact*</th><th>Miss</th><th>Legal In</th><th>Win</th><th>Pose Err</th><th>Leg Bal</th><th>Arm</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>first_serve</code></td><td>99.62</td><td>99.60%</td><td>0.40%</td><td>100.0%</td><td>99.0%</td><td>3.21 cm</td><td>88.9%</td><td>86.5%</td></tr>
+<tr><td>2</td><td><code>second_serve</code></td><td>99.61</td><td>99.59%</td><td>0.41%</td><td>100.0%</td><td>99.0%</td><td><b>2.28 cm</b></td><td>89.1%</td><td>80.5%</td></tr>
+<tr><td>3</td><td><code>return_fast_wide_serve</code>*</td><td>92.35</td><td>82.99%*</td><td><b>0.00%</b></td><td>100.0%</td><td><b>100.0%</b></td><td>5.63 cm</td><td>61.8%</td><td>81.2%</td></tr>
+<tr><td>4</td><td><code>baseline_deep_rally</code></td><td>99.55</td><td>99.44%</td><td>0.56%</td><td>100.0%</td><td>99.0%</td><td>5.02 cm</td><td>79.3%</td><td>82.3%</td></tr>
+<tr><td>5</td><td><code>wide_defensive_stretch</code></td><td>99.50</td><td>99.34%</td><td>0.66%</td><td>100.0%</td><td>99.0%</td><td>5.16 cm</td><td>65.6%</td><td>82.9%</td></tr>
+<tr><td>6</td><td><code>short_drop_shot_chase</code></td><td>98.77</td><td>98.15%</td><td>1.85%</td><td>100.0%</td><td>98.0%</td><td>6.88 cm</td><td>70.7%</td><td>75.6%</td></tr>
+<tr><td>7</td><td><code>low_skidding_slice</code></td><td>99.48</td><td>99.30%</td><td>0.70%</td><td>100.0%</td><td>99.0%</td><td>4.88 cm</td><td>87.7%</td><td>82.6%</td></tr>
+<tr><td>8</td><td><code>high_shoulder_kick</code></td><td>98.64</td><td>98.31%</td><td>1.69%</td><td>100.0%</td><td>97.0%</td><td>4.89 cm</td><td>87.8%</td><td>82.1%</td></tr>
+<tr><td>9</td><td><code>net_approach_volley</code></td><td><b>100.00</b></td><td><b>100.0%</b></td><td><b>0.00%</b></td><td>100.0%</td><td><b>100.0%</b></td><td>4.88 cm</td><td>88.1%</td><td>82.1%</td></tr>
+<tr><td>10</td><td><code>lob_overhead_smash</code></td><td><b>100.00</b></td><td><b>100.0%</b></td><td><b>0.00%</b></td><td>100.0%</td><td><b>100.0%</b></td><td>5.65 cm</td><td><b>94.8%</b></td><td>82.3%</td></tr>
+<tr><td>11</td><td><code>body_jam_reflex</code></td><td>99.54</td><td>99.41%</td><td>0.59%</td><td>100.0%</td><td>99.0%</td><td>3.53 cm</td><td>90.6%</td><td>82.4%</td></tr>
+<tr><td>12</td><td><code>full_itf_match</code></td><td>97.61</td><td>95.14%*</td><td>0.54%</td><td>100.0%</td><td>99.0%</td><td>4.24 cm</td><td>79.7%</td><td>84.6%</td></tr>
+<tr class="hi"><td>&mdash;</td><td>ALL 12 SKILLS (1,200 PTS)</td><td>94.925</td><td>97.69%*</td><td>0.62%</td><td>100.0%</td><td>99.0%</td><td>4.39 cm</td><td>82.82%</td><td>82.41%</td></tr>
+</tbody>
+</table>
+<p class="fn">*97.69% is opportunity-weighted raw contact (97.61% unweighted 12-skill mean); in <code>return_fast_wide_serve</code> (100/100 wins, 0.00% misses), opponent serve faults count as opportunities. Playable-ball contact (<code>1 &minus; miss</code>) is <b>99.38%</b>.</p>
+</div>
+<div class="tw">
+<table class="cv tn2">
+<caption><b>Table 3. 6 Opponent Archetypes</b> (1,200 unseen pts).</caption>
+<thead><tr><th>Archetype</th><th>Pts</th><th>Win %</th><th>Miss %</th><th>Legal</th><th>Pose</th></tr></thead>
+<tbody>
+<tr><td><code>slicer</code></td><td>187</td><td><b>100.00%</b></td><td>0.00%</td><td>100%</td><td>4.36 cm</td></tr>
+<tr><td><code>serve_volleyer</code></td><td>199</td><td><b>100.00%</b></td><td>0.00%</td><td>100%</td><td>5.40 cm</td></tr>
+<tr><td><code>drop_lob_tactician</code></td><td>182</td><td><b>100.00%</b></td><td>0.00%</td><td>100%</td><td>4.20 cm</td></tr>
+<tr><td><code>aggressor</code></td><td>208</td><td>99.52%</td><td>0.28%</td><td>100%</td><td><b>3.91 cm</b></td></tr>
+<tr><td><code>grinder</code></td><td>205</td><td>99.51%</td><td>0.28%</td><td>100%</td><td>4.25 cm</td></tr>
+<tr><td><code>mirror_oracle</code></td><td>219</td><td>95.43%</td><td>2.70%</td><td>100%</td><td>4.57 cm</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="ss">6.2 Controlled 3-Seed Architecture &amp; Algorithmic Ablations</h3>
+<p>All baselines train from scratch on seeds <code>{101, 202, 303}</code> (<code>~109k</code> params, 60-update BC warm-start, <code>6.39M</code> transitions/seed = <code>115.0M</code> total, <code>10,000</code>-resample 95% CIs; all &Delta; from unrounded 3-decimal means). <b>Table 4:</b> On-policy PPO+PopArt+CAPS decisively beats off-policy <code>FastTD3/RLPD-SAC</code> (<code>+29.61</code> Comp [<code>79.837&minus;50.231</code>], <code>+29.83 pp</code> Win, <code>&minus;15.05 cm</code> Pose [<code>11.413&minus;26.467</code>]; disjoint CIs). Early at <code>6.39M</code> (<code>3.8%</code> of overnight), <code>SimBaNet</code> and LN-MLP tie statistically, with <code>SimBaNet</code> showing tighter smoothness/balance SD (<code>&plusmn;0.11</code> vs. <code>&plusmn;0.65</code>). <b>Table 5:</b> Removing <b>Zero-Ceiling</b> collapses Win <code>&minus;19.83 pp</code>, drops Comp <code>&minus;2.54</code> (<code>79.837&rarr;77.293</code>), and inflates Rally <code>+35.9%</code> (<code>6.94&rarr;9.43</code>, disjoint CIs); removing <b>Strike-Time</b> hurts 3/3 seeds (<code>&minus;2.52</code> Comp [<code>79.837&rarr;77.313</code>]) and narrows <code>|aim_x|</code> (<code>0.347&rarr;0.314</code>); <b>Decoupled CAPS</b> ties early (<code>|aim_x|~0.36</code>), acting at late high-angle stages.</p>
+<div class="tw sp">
+<table class="cv tn2">
+<caption><b>Table 4. Controlled 3-Seed Architecture &amp; Algorithm Comparison</b> (seeds <code>{101, 202, 303}</code>, <code>6.39M</code> transitions/seed, 95% CIs).</caption>
+<thead><tr><th>Architecture / Algorithm</th><th>Params</th><th>Composite (95% CI)</th><th>Win % (95% CI)</th><th>Pose cm (95% CI)</th><th>Legal %</th><th>Miss %</th><th>Smooth %</th><th>sps</th></tr></thead>
+<tbody>
+<tr class="hi"><td><b>SimBaNet (Pre-LN SiLU)</b> (ACE-38 PPO+PopArt)</td><td>109,128</td><td><b>79.84 &plusmn; 1.59</b> [78.09, 81.04]</td><td><b>35.53 &plusmn; 2.75</b> [32.81, 38.53]</td><td><b>11.41 &plusmn; 0.78</b> [10.56, 12.04]</td><td><b>99.98%</b></td><td>3.14%</td><td><b>93.90%</b></td><td>5,082</td></tr>
+<tr><td><b>Standard MLP (3-L Tanh/LN)</b> (Matched PPO)</td><td>109,096</td><td><b>80.93 &plusmn; 1.13</b> [79.68, 81.78]</td><td><b>38.25 &plusmn; 2.63</b> [35.69, 41.14]</td><td><b>11.37 &plusmn; 1.16</b> [10.12, 12.36]</td><td>99.97%</td><td><b>2.40%</b></td><td>93.73%</td><td>5,325</td></tr>
+<tr class="hc"><td><b>FastTD3 / RLPD-SAC</b> (Twin-Q LN, 524k replay)</td><td>109,128</td><td>50.23 &plusmn; 6.71 [42.78, 55.44]</td><td>5.70 &plusmn; 4.41 [2.61, 10.64]</td><td>26.47 &plusmn; 1.34 [25.45, 27.95]</td><td>92.80%</td><td>46.78%</td><td>93.37%</td><td>5,215</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tw sp">
+<table class="cv tn2">
+<caption><b>Table 5. Controlled 3-Seed Algorithmic Ablations</b> (<code>SimBaNet(92,3,2)</code>, <code>{101, 202, 303}</code>, 95% CIs; &Delta; from unrounded means).</caption>
+<thead><tr><th>Variant (Remove 1 Mechanism)</th><th>Composite (95% CI)</th><th>Win % (95% CI)</th><th>Pose cm</th><th>Miss %</th><th>Smooth %</th><th>Rally Len (95% CI)</th><th>Mean |aim_x| (95% CI)</th></tr></thead>
+<tbody>
+<tr class="hi"><td><b>Full ACE-38</b> (All 3 innovations)</td><td><b>79.84 &plusmn; 1.59</b> [78.09, 81.04]</td><td><b>35.53 &plusmn; 2.75</b> [32.81, 38.53]</td><td>11.41</td><td>3.14%</td><td><b>93.90%</b></td><td><b>6.94</b> [6.73, 7.17]</td><td><b>0.347</b> [0.331, 0.364]</td></tr>
+<tr><td><b>w/o Strike-Time Snapshot</b> (Bounce sep)</td><td>77.31 &plusmn; 1.43 [76.02, 78.78]</td><td>33.92 &plusmn; 1.69 [31.94, 35.97]</td><td>11.53</td><td><b>4.29%</b></td><td>93.66%</td><td>6.86 [6.69, 7.04]</td><td><b>0.314</b> [0.290, 0.327]</td></tr>
+<tr><td><b>w/o Decoupled CAPS</b> (Uniform 16-ch)</td><td>80.14 &plusmn; 0.72 [79.32, 80.79]</td><td>36.44 &plusmn; 1.17 [34.78, 38.17]</td><td>10.24</td><td>2.77%</td><td>93.96%</td><td>7.03 [6.87, 7.21]</td><td>0.377 [0.361, 0.397]</td></tr>
+<tr class="hc"><td><b>w/o Zero-Ceiling Deficit</b> (+w&middot;q bonus)</td><td>77.29 &plusmn; 0.56 [76.77, 77.89]</td><td><b>15.70 &plusmn; 2.04</b> [13.64, 17.97]</td><td>11.64</td><td>2.21%</td><td>92.92%</td><td><b>9.43</b> [9.30, 9.56]</td><td><b>0.299</b> [0.269, 0.321]</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="ss">6.3 Sim-to-Real Robustness &amp; Latency Stress Curves</h3>
+<p>Fine-tuning <code>iter_5130</code> for <code>377</code> updates (<code>12.35M</code> steps, <code>42 min</code> MPS) under randomized <code>0&ndash;60 ms</code> (tail <code>80 ms</code>) latency, <code>0&ndash;3.5 cm</code> noise, <code>&plusmn;20%</code> COR/&mu;, and <code>0.85&ndash;1.05&times;</code> speed produces <code>universal_tennis_dr_robust.onnx</code> (<code>431.99 KiB</code>, parity <code>3.874&times;10<sup>&minus;7</sup></code>, <code>21.79 &micro;s</code> p50). Figure 6 and Table 6 verify disjoint-CI gains at <code>80 ms</code> (<b><code>+9.42 pp</code> Win</b>, <code>+3.36</code> Comp), <code>+25%</code> fast courts (<code>+1.32</code> Comp), and <b>Combined Stress</b> (<code>+1.37</code> Comp, <code>+2.83 pp</code> Win).</p>
+<figure class="fc sp">
+<svg viewBox="0 0 760 340" role="img" aria-label="Figure 6: Robustness and Latency Survival Curves">
+<rect x="4" y="4" width="752" height="332" rx="8" fill="#fbfcfe" stroke="#e2e8f0"/>
+<g stroke="#e2e8f0" stroke-width="0.85"><line x1="50" y1="36.5" x2="360" y2="36.5"/><line x1="50" y1="69.2" x2="360" y2="69.2"/><line x1="50" y1="101.9" x2="360" y2="101.9"/><line x1="50" y1="128" x2="360" y2="128"/><line x1="430" y1="40.9" x2="740" y2="40.9"/><line x1="430" y1="62.7" x2="740" y2="62.7"/><line x1="430" y1="84.4" x2="740" y2="84.4"/><line x1="430" y1="106.2" x2="740" y2="106.2"/><line x1="430" y1="128" x2="740" y2="128"/><line x1="50" y1="206.2" x2="360" y2="206.2"/><line x1="50" y1="230.8" x2="360" y2="230.8"/><line x1="50" y1="255.2" x2="360" y2="255.2"/><line x1="50" y1="279.8" x2="360" y2="279.8"/><line x1="430" y1="194" x2="740" y2="194"/><line x1="430" y1="218.5" x2="740" y2="218.5"/><line x1="430" y1="243" x2="740" y2="243"/><line x1="430" y1="267.5" x2="740" y2="267.5"/><line x1="430" y1="292" x2="740" y2="292"/></g>
+<text x="205" y="20" class="tc tb s9">(a) Observation Latency (0&ndash;80 ms): Win Rate (%)</text><path d="M50,30V128H360" class="fn0 w2" stroke="#334155"/>
+<g class="tr s8 cM"><text x="45" y="39">100%</text><text x="45" y="72">95%</text><text x="45" y="105">90%</text><text x="45" y="130">86%</text></g>
+<g class="tc s8 cM"><text x="50" y="140">0 ms</text><text x="127.5" y="140">20</text><text x="205" y="140">40</text><text x="282.5" y="140">60</text><text x="360" y="140">80 ms</text></g>
+<polyline class="fn0 d4" stroke="#b91c1c" stroke-width="2" points="50,43.1 127.5,43.1 205,41.4 282.5,58.3 360,105.1"/><polyline class="fn0" stroke="#1a56db" stroke-width="2.3" points="50,42.5 127.5,40.9 205,42 282.5,41.4 360,43.6"/>
+<circle cx="360" cy="105.1" r="3.2" fill="#b91c1c"/><circle cx="360" cy="43.6" r="3.3" fill="#1a56db"/>
+<rect x="204" y="70" width="144" height="27" rx="4" fill="#eff6ff" stroke="#93c5fd"/><text x="276" y="81.5" class="tc tb s8 cB">80 ms: +9.42 pp Win</text><text x="276" y="92.5" class="tc s7 cT">+3.36 Comp &middot; &minus;5.14 cm Pose</text>
+<text x="585" y="20" class="tc tb s9">(b) Ball 3D Noise (0&ndash;5 cm): Composite Score</text><path d="M430,30V128H740" class="fn0 w2" stroke="#334155"/>
+<g class="tr s8 cM"><text x="425" y="44">95</text><text x="425" y="65">94</text><text x="425" y="87">93</text><text x="425" y="109">92</text><text x="425" y="130">91</text></g>
+<g class="tc s8 cM"><text x="430" y="140">0 cm</text><text x="492" y="140">1</text><text x="554" y="140">2</text><text x="616" y="140">3</text><text x="678" y="140">4</text><text x="740" y="140">5 cm</text></g>
+<polyline class="fn0 d4" stroke="#b91c1c" stroke-width="2" points="430,42.5 492,47.1 554,59.9 616,74.3 678,93.4 740,112.3"/><polyline class="fn0" stroke="#1a56db" stroke-width="2.3" points="430,51.4 492,54 554,62.6 616,72.1 678,83.2 740,100.7"/>
+<circle cx="740" cy="112.3" r="3" fill="#b91c1c"/><circle cx="740" cy="100.7" r="3.2" fill="#1a56db"/><text x="688" y="62" class="tc tb s8 cB">5 cm: +0.53 Comp</text><text x="688" y="72.5" class="tc s7 cT">Win 98.0&rarr;99.1%</text>
+<text x="205" y="182" class="tc tb s9">(c) Court COR &amp; Friction (&plusmn;25%): Composite Score</text><path d="M50,194V292H360" class="fn0 w2" stroke="#334155"/>
+<g class="tr s8 cM"><text x="45" y="209">95</text><text x="45" y="233">94</text><text x="45" y="258">93</text><text x="45" y="282">92</text></g>
+<g class="tc s8 cM"><text x="50" y="304">&minus;25%</text><text x="112" y="304">&minus;15%</text><text x="205" y="304">0%</text><text x="298" y="304">+15%</text><text x="360" y="304">+25%</text></g>
+<polyline class="fn0 d4" stroke="#b91c1c" stroke-width="2" points="50,232.5 112,214 205,208.1 298,225.2 360,274.7"/><polyline class="fn0" stroke="#1a56db" stroke-width="2.3" points="50,228.8 112,221.9 205,218.1 298,223.4 360,242.5"/>
+<circle cx="360" cy="274.7" r="3" fill="#b91c1c"/><circle cx="360" cy="242.5" r="3.2" fill="#1a56db"/>
+<rect x="202" y="252" width="144" height="27" rx="4" fill="#f0fdfa" stroke="#99f6e4"/><text x="274" y="263.5" class="tc tb s8 cT">+25% Fast Court: +1.32</text><text x="274" y="274.5" class="tc s7 cB">Pose 11.31&rarr;7.70 cm (&minus;3.61)</text>
+<text x="585" y="182" class="tc tb s9">(d) Speed Derating &amp; Combined Worst-Case Stress</text><path d="M430,194V292H740" class="fn0 w2" stroke="#334155"/>
+<g class="tr s8 cM"><text x="425" y="197">96</text><text x="425" y="221">94</text><text x="425" y="246">92</text><text x="425" y="270">90</text><text x="425" y="294">88</text></g>
+<rect x="448" y="207.2" width="18" height="84.8" rx="2" fill="#fca5a5" stroke="#b91c1c"/><rect x="469" y="212.2" width="18" height="79.8" rx="2" fill="#60a5fa" stroke="#1a56db"/>
+<rect x="524" y="217.9" width="18" height="74.1" rx="2" fill="#fca5a5" stroke="#b91c1c"/><rect x="545" y="218.3" width="18" height="73.7" rx="2" fill="#60a5fa" stroke="#1a56db"/>
+<rect x="600" y="262" width="18" height="30" rx="2" fill="#fca5a5" stroke="#b91c1c"/><rect x="621" y="253.3" width="18" height="38.7" rx="2" fill="#60a5fa" stroke="#1a56db"/>
+<rect x="676" y="250.4" width="18" height="41.6" rx="2" fill="#fca5a5" stroke="#b91c1c"/><rect x="697" y="233.6" width="18" height="58.4" rx="2" fill="#2563eb" stroke="#1e3a8a" class="w2"/>
+<g class="tc s7 cM"><text x="468" y="303">Nominal</text><text x="544" y="303">Spd &minus;10%</text><text x="620" y="303">Spd &minus;20%</text><text x="696" y="303" class="tb cB">Combined*</text></g>
+<text x="629" y="249" class="tc tb s7 cB">+0.71</text><text x="706" y="229" class="tc tb s8 cB">92.77 (+1.37!)</text>
+<rect x="144" y="314" width="496" height="16" rx="4" fill="#fff" stroke="#e2e8f0"/><line x1="154" y1="322" x2="174" y2="322" stroke="#b91c1c" stroke-width="2" class="d4"/><text x="179" y="325" class="tb s8 cR">Nominal Champion (iter 5130)</text><line x1="330" y1="322" x2="350" y2="322" stroke="#1a56db" stroke-width="2.3"/><text x="355" y="325" class="tb s8 cB">DR + 40 ms Delay Robust (universal_tennis_dr_robust.onnx)</text>
+</svg>
+<figcaption><b>Figure 6. Sim-to-Real Robustness &amp; Latency Survival Curves (<code>1,200</code> pts/level).</b> DR+Delay recovers <b>+9.42 pp</b> win at <code>80 ms</code> latency and <b>+1.37</b> comp / <b>+2.83 pp</b> win under *Combined Stress (<code>40 ms + 2.5 cm + &plusmn;15% court + &minus;10% speed</code>).</figcaption>
+</figure>
+<div class="tw sp">
+<table class="cv tn2">
+<caption><b>Table 6. Sim-to-Real Robustness &amp; Latency Stress Evaluation</b> (<code>1,200</code> pts/level, Nominal vs. DR+Delay).</caption>
+<thead><tr><th>Stress Regime</th><th>Nominal Comp (95% CI)</th><th>DR+Delay Comp (95% CI)</th><th>&Delta; Comp</th><th>Nom &rarr; DR Win %</th><th>Nom &rarr; DR Pose</th></tr></thead>
+<tbody>
+<tr><td>Nominal (<code>0ms/0cm/0%</code>)</td><td><b>94.925</b> [94.51, 95.33]</td><td>94.516 [94.05, 94.95]</td><td>&minus;0.41</td><td>99.00 &rarr; 99.08%</td><td>4.39 &rarr; 5.09 cm</td></tr>
+<tr><td>Latency <code>60 ms</code></td><td>92.502 [92.05, 92.93]</td><td><b>93.745</b> [93.38, 94.08]</td><td><b>+1.24</b></td><td>96.67 &rarr; 99.25%</td><td>10.85 &rarr; 8.26 cm</td></tr>
+<tr class="hi"><td><b>Latency <code>80 ms</code></b></td><td>89.727 [89.13, 90.30]</td><td><b>93.091</b> [92.71, 93.44]</td><td><b>+3.36</b></td><td><b>89.50 &rarr; 98.92% (+9.42pp)</b></td><td><b>15.01 &rarr; 9.87 cm</b></td></tr>
+<tr><td>Ball 3D Noise <code>5 cm</code></td><td>91.723 [91.18, 92.20]</td><td><b>92.254</b> [91.81, 92.66]</td><td><b>+0.53</b></td><td>98.00 &rarr; 99.08%</td><td>11.35 &rarr; 10.41 cm</td></tr>
+<tr><td>Court COR/&mu; <code>+25%</code></td><td>92.205 [91.75, 92.63]</td><td><b>93.521</b> [93.05, 93.94]</td><td><b>+1.32</b></td><td>96.42 &rarr; 98.08%</td><td><b>11.31 &rarr; 7.70 cm</b></td></tr>
+<tr><td>Leg Speed <code>&minus;20%</code></td><td>90.446 [89.33, 91.56]</td><td><b>91.156</b> [90.00, 92.25]</td><td><b>+0.71</b></td><td>93.75 &rarr; 94.58%</td><td>5.24 &rarr; 5.78 cm</td></tr>
+<tr class="hi"><td><b>Combined Stress*</b></td><td>91.395 [90.80, 91.94]</td><td><b>92.767</b> [92.17, 93.31]</td><td><b>+1.37</b></td><td><b>95.42 &rarr; 98.25% (+2.83pp)</b></td><td><b>11.02 &rarr; 8.12 cm</b></td></tr>
+</tbody>
+</table>
+<p class="fn">*Combined Stress: 40 ms latency + 2.5 cm ball noise + &plusmn;15% COR/&mu; + &minus;10% speed (99.96% legal; disjoint CIs).</p>
+</div>
+<h3 class="ss">6.4 Tier-2 Honest Sim-to-Full-Contact Gap Audit (249,925 MuJoCo 4.2 Steps)</h3>
+<p>Deploying frozen <code>universal_tennis_champion.onnx</code> inside Tier-2 MuJoCo 4.2 + 200 Hz OSQP WBC across <code>60</code> Delayed-EKF and <code>60</code> Oracle 2-shot rallies (<code>529.5 s</code>, digest <code>0a0a0a6c...</code>) yields Tables 7&ndash;8. Comparing shot-legal to shot-legal, total <b>&minus;70.00 pp</b> splits into <b>&minus;57.50 pp</b> dynamics (<code>100.0% &rarr; 42.50%</code> Oracle) + <b>&minus;12.50 pp</b> stereo EKF (<code>42.50% &rarr; 30.00%</code>; equivalently <b>&minus;69.00 pp = &minus;56.50 + &minus;12.50 pp</b> vs. Tier-1 <code>99.0%</code> win). Code audit of <code>full_contact_bench.py</code> isolates three causes: (1) planted double-support WBC clamps CoM bias to <code>&plusmn;3.5&ndash;4.5 cm</code> without stepping (<code>0%</code> <code>short_drop_chase</code>, <code>36.2%</code> Oracle fails); (2) heuristic <code>aim_y_eff</code> + 4-clip retriever under recoil <code>-J</code> and <code>99.5&ndash;100%</code> p95 hip/shoulder/trunk/wrist saturation (<code>56.5%</code> Oracle fails); and (3) O(N) Python batch EKF at <b><code>38.35 ms</code> mean / <code>101.77 ms</code> p95</b> (<code>31.0%</code> EKF fails; <code>7&times;</code> more falls <code>1.67% &rarr; 11.67%</code>). Per condition (EKF vs. Oracle): <code>high_kick_topspin</code> <code>65/70%</code>, <code>baseline_bh_drive</code> <code>50/20%</code>, <code>fast_serve_return</code> <code>30/55%</code>, <code>baseline_fh_drive</code> <code>25/80%</code>, <code>wide_lateral_stretch</code> <code>10/30%</code>, <code>short_drop_chase</code> <code>0/0%</code>.</p>
+<div class="tw sp">
+<table class="cv tn2">
+<caption><b>Table 7. Two-Tier Sim-to-Full-Contact Gap Decomposition</b> (<code>249,925</code> MJ 4.2 steps, <code>98,675</code> OSQP solves, <code>13,919</code> ONNX calls, <code>qfrc[:6]=0</code>, <code>xfrc=0</code>, <code>max jump=0.472 cm</code>).</caption>
+<thead><tr><th>Evaluation Tier</th><th>Shot Legal Return</th><th>95% CI</th><th>&Delta; T1 Legal</th><th>&Delta; T1 Win</th><th>Contact %</th><th>Sweet-Spot</th><th>Fall Rate</th></tr></thead>
+<tbody>
+<tr><td><b>Tier 1 &middot; Reduced-Order</b></td><td><b>100.00%</b> (99.0% win)</td><td>&mdash;</td><td>0.00 pp</td><td>0.00 pp</td><td>97.69% / 99.38%*</td><td>4.39 cm</td><td>&mdash;</td></tr>
+<tr class="hi"><td><b>Tier 2 &middot; MJ 4.2 Oracle (120)</b></td><td><b>42.50%</b> (51/120)</td><td>[33.3, 51.7]</td><td><b>&minus;57.50 pp</b></td><td>&minus;56.50 pp</td><td>77.50%</td><td>4.70 cm</td><td>1.67% (1/60)</td></tr>
+<tr class="hc"><td><b>Tier 2 &middot; MJ 4.2 60Hz EKF</b></td><td><b>30.00%</b> (36/120)</td><td>[21.7, 38.3]</td><td><b>&minus;70.00 pp</b></td><td>&minus;69.00 pp</td><td>68.33%</td><td>5.72 cm</td><td>11.67% (7/60)</td></tr>
+</tbody>
+</table>
+<p class="fn">*97.69% raw opportunity-weighted / 99.38% playable-ball contact (<code>1 &minus; 0.62%</code> miss; Table 2). Reporting both &Delta; vs. Legal (100%) and Win (99%) prevents apples-vs.-oranges confusion.</p>
+</div>
+<div class="tw">
+<table class="cv tn2">
+<caption><b>Table 8. Exact Per-Shot Failure Attribution</b> (84 EKF | 69 Oracle fails).</caption>
+<thead><tr><th>Primary Failure Mode</th><th>EKF #</th><th>% EKF</th><th>Oracle #</th><th>% Oracle</th></tr></thead>
+<tbody>
+<tr><td><code>ekf_prediction_error</code></td><td><b>26</b></td><td><b>31.0%</b></td><td>0</td><td>0.0%</td></tr>
+<tr><td><code>footwork_arrival_lag</code></td><td><b>22</b></td><td><b>26.2%</b></td><td><b>25</b></td><td><b>36.2%</b></td></tr>
+<tr><td><code>out_of_bounds_or_net_fault</code></td><td><b>22</b></td><td><b>26.2%</b></td><td><b>39</b></td><td><b>56.5%</b></td></tr>
+<tr><td><code>zmp_margin_violation</code></td><td><b>11</b></td><td><b>13.1%</b></td><td>1</td><td>1.4%</td></tr>
+<tr><td><code>ankle_hip_torque_saturation</code></td><td>3</td><td>3.6%</td><td>4</td><td>5.8%</td></tr>
+<tr><td><code>upper_limb_torque_or_recoil</code></td><td>0</td><td>0.0%</td><td>0</td><td>0.0%</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="ss">6.5 Unitree G1 (29-DOF) Cross-Embodiment Transfer</h3>
+<p>Porting onto a BSD-3 <b>Unitree G1 (29-DOF, rev 1.0)</b> MJCF (<code>36.34 KiB</code> XML, derived from <code>mujoco_menagerie</code> &amp; MuJoCo Playground [10]; <code>33.341 kg</code> bare / <code>33.641 kg</code> w/ racket, <code>nq=36/nv=35/nu=29</code>, <code>qfrc_applied[:6]=0</code>) yields Table 9 (<code>29,597</code> params, <code>58.62 kFLOPs</code>, parity <code>4.321&times;10<sup>&minus;7</sup></code>). On stroke tracking (<code>0.85 s</code>), 200 Hz OSQP WBC achieves <b><code>0.0%</code></b> fall, <b><code>2.70 cm</code></b> sweet-spot RMSE (FH <code>2.68</code>, BH <code>2.71 cm</code>), <b><code>6.85 cm</code></b> mean (<code>4.55 cm</code> min) CoM&ndash;ZMP margin, <b><code>45.14%</code></b> peak torque, and <code>100%</code> OSQP convergence (<code>1.23&ndash;1.27 ms</code> p95).</p>
+<div class="tw sp">
+<table class="cv tn2">
+<caption><b>Table 9. Unitree G1 (29-DOF) Floating-Base Multi-Angle Push Recovery</b> (<code>96</code> trials/arm: <code>60&ndash;150 N &times; 8</code> azimuths &times; <code>3</code> seeds, <code>0.15 s</code> impulse, <code>hidden_root_wrench=0</code>).</caption>
+<thead><tr><th>Unitree G1 29-DOF Controller</th><th>Overall</th><th>60 N</th><th>90 N</th><th>120 N</th><th>150 N</th><th>120 N @ 135&deg;</th><th>Artifact / Latency</th></tr></thead>
+<tbody>
+<tr><td><b>Unstabilized PD Baseline</b> (0 N = 100%)</td><td>6.2% (6/96)</td><td>25.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0% (0/3)</td><td>Pure joint PD</td></tr>
+<tr><td><b>200 Hz OSQP WBC + Capture-Point</b></td><td>68.8% (66/96)</td><td><b>100.0%</b></td><td>87.5%</td><td>62.5%</td><td>25.0%</td><td>0.0% (0/3)</td><td><code>2.66 ms</code> p95 QP</td></tr>
+<tr class="hi"><td><b>Neural ONNX (100 Hz, 72&rarr;29 MLP)</b></td><td><b>95.8% (92/96)</b></td><td><b>100.0%</b></td><td>87.5%</td><td><b>100.0%</b></td><td><b>95.8%</b></td><td><b>100.0% (3/3)</b></td><td><b><code>117.6 KiB</code> (29.6k p) &middot; <code>8.54 &micro;s</code></b></td></tr>
+</tbody>
+</table>
+</div>
+<h2 class="s" id="s7">7. Client-Side MuJoCo 4.2 WASM Lab, Studio v2.0 &amp; Limitations</h2>
+<h3 class="ss">7.1 Zero-Install Client-Side MuJoCo 4.2.0 WASM + ONNX Runtime Web Lab</h3>
+<p>Auditable with zero install at <a href="./?tab=wasm"><code>?tab=wasm</code></a> (Cyber-38) and <a href="./?tab=wasm&amp;robot=g1"><code>?tab=wasm&amp;robot=g1</code></a> (G1). Lazy-loaded <code>@mujoco/mujoco@4.2.0</code> + <code>onnxruntime-web@1.31.1</code> run single-threaded (<code>numThreads=1</code>, <b>0 COOP/COEP headers</b>) with an 8-file <b><code>580.41 KiB</code></b> (<code>594,343 B</code>) bundle, exact Python obs &amp; G18/PD torque parity, and live <code>qfrc_applied[:6]=0.00 N</code> telemetry (snapshots at <code>t=2.00 s</code> = <code>1.75 s</code> post-push @ <code>100 Hz</code>):</p>
+<ul>
+<li><b>Cyber-38 <code>120 N @ 135&deg;</code> (<code>t=2.00 s</code>):</b> ONNX <b>survives</b> (<code>pelvisZ=0.922 m</code>, <code>comZ=0.955 m</code>, <code>tilt=1.4&deg;</code>, <code>GRF=667 N</code>, <b><code>0.02&ndash;0.16 ms</code></b>) vs. PD <b>faceplant</b> (<code>pelvisZ=0.099 m</code>, <code>tilt=86.2&deg;</code>).</li>
+<li><b>Unitree G1 <code>120 N @ 135&deg;</code> (<code>t=2.00 s</code>):</b> ONNX <b>survives</b> (<code>pelvisZ=0.668 m</code>, <code>comZ=0.594 m</code>, <code>tilt=18.8&deg;</code>, <code>GRF=405 N</code>, <b><code>0.01&ndash;0.07 ms</code></b>) vs. PD <b>faceplant</b> (<code>pelvisZ=0.074 m</code>, <code>tilt=84.5&deg;</code>).</li>
+<li><b>Cyber-38 Walk (<code>250</code> steps = <code>5.00 s</code> @ <code>50 Hz</code>):</b> ONNX walks <b><code>3.484 m</code></b> upright in canonical zero-jitter WASM (vs. <b><code>3.24 m</code></b> / <code>4.0</code> strides 8-seed <code>qvel_jitter=0.05</code> Python mean) while PD falls at step <code>80&ndash;81</code> (<b><code>0.439 m</code></b> WASM / <b><code>0.433 m</code></b> Python).</li>
+</ul>
+<h3 class="ss">7.2 Studio v2.0: Spatial Audio, PC/iPadOS/Mobile Layout &amp; LeRobot v3 Dataset</h3>
+<p>In <b>Play Live</b> (<code>120 Hz</code>), humans drive turn-and-run leg IK, 3D <code>RacketImpactIK</code>, and UFC-6 stamina against <code>ACE-38 &middot; 1,774 Elo</code> via keyboard or multi-touch <b>Dual Circular Glass Joysticks</b>, including an ITF <b>7-Point Tiebreak Challenge</b> (Shareable Match Card; <code>42/42</code> TS + <code>188/188</code> pytest pass). Studio v2.0 adds: (1) <b>Spatial Audio</b> (<code>TennisAudioEngine.ts</code>: 6-layer Web Audio synth + optional BYOK <b>Gemini 2.5 Flash Preview TTS</b>; <code>15</code> audio tests); (2) <b>PC/iPadOS/Mobile Layout</b> (<code>DeviceProfile.ts</code>: iPadOS Safari Desktop-UA fix, Stage Manager Split-View, Liquid Retina <code>2.0&times;</code> DPR, <code>54&ndash;56 px</code> glass topbar + <code>360 px</code> drawer [<code>~92%+</code> court], <code>138/144 px</code> joysticks); and (3) a stratified <b>1,000-episode / 86,939-frame <code>LeRobotDataset v3.0</code> Parquet</b> release (<code>25 Hz</code>, <code>26.73 MiB</code>, <code>0</code> NaNs/Infs).</p>
+<h3 class="ss">7.3 Explicit Honest Limitations</h3>
+<div class="int warn">
+<span class="tg">Honest Limitations &amp; Engineering Scope</span>
+<p><b>1. Simulation-Only:</b> Omits physical gearbox backlash, thermal derating, IMU drift, and real sole friction.<br>
+<b>2. Synthetic Stereo EKF:</b> Omits glare, <code>35+ m/s</code> motion blur, and occlusion; batch Python EKF (<code>38.35/101.77 ms</code>) needs an incremental <code>&lt;0.8 ms</code> SR-UKF.<br>
+<b>3. Dynamics Gap (&minus;57.50 pp vs. Legal / &minus;56.50 pp vs. Win):</b> Planted-foot CoM clamping (<code>short_drop_chase=0%</code>) and <code>99.5&ndash;100%</code> p95 saturation motivate direct GPU full-contact RL in MuJoCo-Warp / <code>mjlab</code> [14].<br>
+<b>4. Rigid String-Bed &amp; G1 Scope:</b> Omits string vibration; G1 is validated on push recovery + stroke tracking.</p>
+</div>
+<h2 class="s sp" id="s8">8. Real-Time Robot Platform Directions &amp; Next-Generation Architecture</h2>
+<p>Bridging our verified simulation foundation to physically deployable, multi-domain humanoids requires lifting the immutable <code>packages/smartbot</code> causal core (<code>Arbiter</code>, <code>RevisionGate</code>, <code>CausalObservationBus</code>, <code>int64</code>-ns SI contracts) into a hard real-time execution stack. The development plan covers system specifications, hardware trade-offs and validation gates <code>G20</code>&ndash;<code>G28</code>.</p>
+<h3 class="ss">8.1 Four-Rate Deterministic Real-Time Platform Stack</h3>
+<p>Generalist VLAs execute at <code>5&ndash;15 Hz</code> while torque safety and bipedal balance fail beyond <code>1&ndash;2 ms</code>. Our target <code>smartbot-rt</code> architecture (<b>Figure 7</b>) isolates four deterministic rates coupled by wait-free shared memory and monotonic <code>int64</code>-ns causality:</p>
+<ul>
+<li><b>Rate 3 (<code>5&ndash;15 Hz</code>, <code>&lt;120 ms</code> &mdash; Cognitive VLA &amp; World-Model System 2):</b> Runs open-world vision-language reasoning (<b>$\pi_{0.5}$</b> [27], <b>GR00T N1/N1.5</b> [28], <b>Gemini Robotics / ER</b> [29], <b>Figure Helix</b> 7B S2 at <code>7&ndash;9 Hz</code> [30]) and <b>POINT</b> Contact-Event World Models [20], routed over <b>ROS 2 Kilted <code>rmw_zenoh</code></b> (eliminating DDS UDP multicast storms), gated by <code>RevisionGate</code> (<code>0/512</code> leaks), and logged to <b>MCAP / Foxglove</b> and <b>LeRobotDataset v3.0 Parquet</b>.</li>
+<li><b>Rate 2 (<code>50&ndash;100 Hz</code>, <code>&lt;12 ms</code> &mdash; Async <code>RTC</code> System 1 &amp; Sub-ms Perception):</b> Runs continuous visuomotor policies (<code>SimBaNet</code> <code>22 &micro;s</code>, Helix 80M S1 <code>200 Hz</code> [30], GR00T DiT [28]) with <b>Real-Time Chunking (RTC)</b> [26] (freezing the executed $d$-step delay prefix via inpainting or training-time action conditioning), fused with an incremental <b><code>&lt;0.8 ms</code> C++/Rust SR-UKF</b> and microsecond <b>neuromorphic event cameras</b> (<code>Prophesee EVK4</code> IMX636 <code>1280&times;720</code>, <code>&lt;100 &micro;s</code>; <code>iniVation DAVIS346</code>) for blur-free <code>40+ m/s</code> ball tracking.</li>
+<li><b>Rate 1 (<code>200&ndash;500 Hz</code>, <code>&lt;2.0 ms</code> &mdash; Impedance WBC / Agile Tracker &amp; <code>ASAP</code> SysID):</b> Unifies morphology-agnostic OSQP inverse dynamics (<code>1.26 ms</code>) with agile neural trackers (<b>BeyondMimic</b> [12], <b>HOVER</b> &amp; <b>FALCON</b> [32], <b>TWIST</b> &amp; <b>ExBody2</b> [33]) calibrated via <b>ASAP</b> residual delta-action SysID [31] over wait-free zero-copy <b>Eclipse <code>iceoryx2</code></b> (Rust).</li>
+<li><b>Rate 0 (<code>1&ndash;4 kHz</code>, <code>&lt;0.5 ms</code> &mdash; Hard-RT Fieldbus &amp; CBF Safety Shield):</b> Runs on mainlined <b>Linux 6.12+ <code>PREEMPT_RT</code></b> (<code>isolcpus</code>, <code>SCHED_FIFO</code>) driving <b>IgH EtherCAT</b> (kernel NIC bypass) or <b>SOEM / CAN-FD</b> rings, hosting a lock-free Rust/C++20 <code>Arbiter</code> and a <code>&lt;0.5 ms</code> <b>CBF-QP safety shield</b> ($\dot{h}(x)+\alpha(h(x))\ge 0$, <b>SHIELD</b> [34]) enforcing joint, capture-point, thermal-stamina (<code>fatigue_energy.py</code>), and <b>ISO 10218-1/2:2025</b> (absorbing ISO/TS 15066 [35]) SSM/PFL bounds under a safety PLC override.</li>
+</ul>
+<figure class="fc sp">
+<svg viewBox="0 0 760 298" role="img" aria-label="Figure 7: Four-Rate Deterministic Real-Time Humanoid Platform Stack">
+<defs>
+<marker id="m7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#475569"/></marker>
+<marker id="m7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#b45309"/></marker>
+<marker id="m7s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="#475569"/></marker>
+</defs>
+<rect x="4" y="4" width="752" height="290" rx="8" fill="#fbfcfe" stroke="#e2e8f0"/>
+<rect x="16" y="16" width="538" height="54" rx="7" fill="#f5f3ff" stroke="#4338ca" class="w4"/>
+<rect x="24" y="24" width="92" height="38" rx="5" fill="#e0e7ff"/><text x="70" y="40" class="tc tb s9 cI">RATE 3</text><text x="70" y="53" class="tc tm s7 cI">5&ndash;15 Hz &middot; &lt;120 ms</text>
+<text x="128" y="34" class="tb s9 cI">Cognitive VLA &amp; World-Model System 2 (Async Off-Clock)</text>
+<text x="128" y="47" class="s8">&pi;0.5 &middot; GR00T N1.5 &middot; Gemini Robotics-ER &middot; Helix 7B (7&ndash;9 Hz) &middot; POINT Contact WM</text>
+<text x="128" y="59" class="s7 cM">ROS 2 Kilted rmw_zenoh &middot; RevisionGate (0/512 leaks) &middot; MCAP / Foxglove &rarr; LeRobot v3 Parquet</text>
+<line x1="285" y1="70" x2="285" y2="83" stroke="#475569" stroke-width="1.5" marker-end="url(#m7)"/>
+<rect x="296" y="71" width="144" height="12" rx="3" fill="#fff"/><text x="368" y="80" class="tc tm s7 cM">Typed Intent + z_task</text>
+<rect x="16" y="86" width="538" height="54" rx="7" fill="#eff6ff" stroke="#1a56db" class="w4"/>
+<rect x="24" y="94" width="92" height="38" rx="5" fill="#dbeafe"/><text x="70" y="110" class="tc tb s9 cB">RATE 2</text><text x="70" y="123" class="tc tm s7 cB">50&ndash;100 Hz &middot; &lt;12 ms</text>
+<text x="128" y="104" class="tb s9 cB">Async RTC System 1 &amp; High-Speed Sub-ms Perception</text>
+<text x="128" y="117" class="s8">SimBaNet (22 &micro;s) &middot; RTC Prefix Inpainting / Action Cond. &middot; Helix 80M (200 Hz) &middot; GR00T DiT</text>
+<text x="128" y="129" class="s7 cM">&lt;0.8 ms Incremental Rust/C++ SR-UKF + 60&ndash;240 Hz Stereo + Prophesee EVK4 (&lt;100 &micro;s) / DAVIS346</text>
+<line x1="285" y1="140" x2="285" y2="153" stroke="#475569" stroke-width="1.5" marker-end="url(#m7)"/>
+<rect x="296" y="141" width="166" height="12" rx="3" fill="#fff"/><text x="379" y="150" class="tc tm s7 cM">Action Chunk + 6D Impact Target</text>
+<rect x="16" y="156" width="538" height="54" rx="7" fill="#f0fdfa" stroke="#0f766e" class="w4"/>
+<rect x="24" y="164" width="92" height="38" rx="5" fill="#ccfbf1"/><text x="70" y="180" class="tc tb s9 cT">RATE 1</text><text x="70" y="193" class="tc tm s7 cT">200&ndash;500 Hz &middot; &lt;2.0 ms</text>
+<text x="128" y="174" class="tb s9 cT">Impedance WBC / Agile Whole-Body Tracker &amp; ASAP SysID</text>
+<text x="128" y="187" class="s8">EmbodimentRegistry &middot; OSQP WBC (1.26 ms) &middot; BeyondMimic / HOVER / FALCON / TWIST</text>
+<text x="128" y="199" class="s7 cM">ASAP Delta-Action SysID &middot; Eclipse iceoryx2 Wait-Free Zero-Copy SHM &middot; qfrc_applied[:6]=0</text>
+<line x1="285" y1="210" x2="285" y2="223" stroke="#475569" stroke-width="1.5" marker-end="url(#m7)"/>
+<rect x="296" y="211" width="162" height="12" rx="3" fill="#fff"/><text x="377" y="220" class="tc tm s7 cM">q_des, qd_des, &tau;_ff, K_p/K_d</text>
+<rect x="16" y="226" width="538" height="56" rx="7" fill="#fef2f2" stroke="#b91c1c" class="w4"/>
+<rect x="24" y="234" width="92" height="40" rx="5" fill="#fee2e2"/><text x="70" y="250" class="tc tb s9 cR">RATE 0</text><text x="70" y="264" class="tc tm s7 cR">1&ndash;4 kHz &middot; &lt;0.5 ms</text>
+<text x="128" y="244" class="tb s9 cR">Hard-RT Fieldbus, Lock-Free Arbiter &amp; CBF Safety Shield</text>
+<text x="128" y="257" class="s8">Linux 6.12+ PREEMPT_RT &middot; IgH EtherCAT / SOEM / CAN-FD &middot; Rust/C++20 Arbiter + Watchdog</text>
+<text x="128" y="270" class="s7 cM">SHIELD CBF-QP (dh/dt+&alpha;(h)&ge;0) &middot; ISO 10218:2025 SSM/PFL &middot; Thermal Cap &middot; Dual-Ch Safety PLC STO</text>
+<rect x="578" y="16" width="166" height="124" rx="7" fill="#fffbeb" stroke="#b45309" class="w4"/>
+<text x="661" y="34" class="tc tb s9 cA">Immutable smartbot Core</text>
+<text x="661" y="47" class="tc tm s7 cM">P13 Wheel &middot; SHA 5023a9b7</text>
+<line x1="590" y1="54" x2="732" y2="54" stroke="#fde68a" stroke-width="1"/>
+<text x="661" y="68" class="tc s8">int64-ns SI Contracts</text>
+<text x="661" y="82" class="tc s8">RevisionGate (0/512 leaks)</text>
+<text x="661" y="96" class="tc s8">CausalObservationBus</text>
+<text x="661" y="110" class="tc s8">Single-Writer Arbiter &amp; Lease</text>
+<text x="661" y="124" class="tc s8">Actor-Absent Judge &amp; Trace</text>
+<rect x="578" y="156" width="166" height="126" rx="7" fill="#f8fafc" stroke="#475569" class="w4"/>
+<text x="661" y="174" class="tc tb s9">IPC, Compute &amp; Flywheel</text>
+<line x1="590" y1="181" x2="732" y2="181" stroke="#cbd5e1" stroke-width="1"/>
+<text x="661" y="196" class="tc s8">iceoryx2 Zero-Copy (Local)</text>
+<text x="661" y="210" class="tc s8">rmw_zenoh (Edge / Fleet)</text>
+<text x="661" y="224" class="tc s8">Blackwell MIG (S2 &perp; S1)</text>
+<text x="661" y="238" class="tc s8">MCAP / Foxglove &rarr; LeRobot v3</text>
+<text x="661" y="252" class="tc s8">WebRTC SBT1 + MJ 4.2 WASM</text>
+<text x="661" y="268" class="tc tm s7 cM">Cyber-38 &middot; G1 &middot; H1-2 &middot; Wheeled</text>
+<path d="M578,43H556" class="fn0 w2 d3" stroke="#b45309" marker-end="url(#m7a)"/>
+<path d="M578,113H556" class="fn0 w2 d3" stroke="#b45309" marker-end="url(#m7a)"/>
+<path d="M578,183H556" class="fn0 w2 d3" stroke="#475569" marker-end="url(#m7s)"/>
+<path d="M578,254H556" class="fn0 w2 d3" stroke="#475569" marker-end="url(#m7s)"/>
+</svg>
+<figcaption><b>Figure 7. Four-Rate Deterministic Real-Time Humanoid Platform Stack (<code>smartbot-rt</code>).</b> Immutable <code>packages/smartbot</code> causal primitives govern all four execution tiers from <code>5&ndash;15 Hz</code> VLA reasoning down to <code>1&ndash;4 kHz</code> Linux 6.12+ <code>PREEMPT_RT</code> EtherCAT control and <code>SHIELD</code> CBF / <code>ISO 10218:2025</code> safety.</figcaption>
+</figure>
+<h3 class="ss">8.2 End-to-End Real-Time Latency &amp; Edge Compute Budget</h3>
+<p><b>Table 10</b> contrasts measured v2.0.0 baselines on our Apple M3 Pro dev host and static Browser WASM against target <code>smartbot-rt</code> engineering budgets on NVIDIA Jetson AGX Orin (64 GiB) and Jetson AGX Thor (T5000, using Blackwell MIG to isolate asynchronous System 2 inference from deterministic System 1 and WBC loops).</p>
+<div class="tw sp">
+<table class="cv">
+<caption><b>Table 10. End-to-End Real-Time Latency &amp; Edge Compute Budget</b> (Measured v2.0.0 Baselines vs. <code>smartbot-rt</code> Edge Targets).</caption>
+<thead><tr><th>Compute Tier (Specs / BW / TDP)</th><th>Perception (Cam / EVK4)</th><th>State Est. (SR-UKF)</th><th>Policy (S1 / S2 Async)</th><th>WBC + CBF Shield</th><th>IPC / Fieldbus Write</th><th>Jitter (p99)</th></tr></thead>
+<tbody>
+<tr><td><b>Apple M3 Pro</b> (Dev Baseline*)<br><span style="color:#64748b">36 GiB &middot; 150 GB/s &middot; ~30 W</span></td><td><code>16.7 ms</code> (60 Hz synth)</td><td><code>38.35 ms</code> Py EKF (<code>&lt;0.8</code> tgt)</td><td><b><code>0.022 ms</code></b> SimBa / off-clock</td><td><code>1.26 ms</code> OSQP (<code>2.81</code> p95)</td><td>Python IPC (non-RT)</td><td><code>2&ndash;8 ms</code> macOS</td></tr>
+<tr><td><b>Jetson AGX Orin</b> (Target)<br><span style="color:#64748b">64 GiB &middot; 275 INT8 TOPS &middot; 204.8 GB/s &middot; 15&ndash;60 W</span></td><td><code>4.5&ndash;8.0 ms</code> / <code>0.2 ms</code> EVK4</td><td><code>0.45&ndash;0.80 ms</code> C++</td><td><code>6&ndash;10 ms</code> S1 (FP16) / <code>140&ndash;220 ms</code> S2</td><td><code>0.8&ndash;1.5 ms</code> OSQP+CBF</td><td><code>0.05</code> iox2 + <code>0.25</code> ECAT</td><td><b><code>&lt;0.15 ms</code></b> RT</td></tr>
+<tr class="hi"><td><b>Jetson AGX Thor T5000</b> (Target)<br><span style="color:#64748b">128 GiB &middot; 2,070 FP4 TFLOPS &middot; 273 GB/s &middot; 40&ndash;130 W</span></td><td><code>2.0&ndash;4.0 ms</code> / <code>0.1 ms</code> EVK4</td><td><b><code>0.25&ndash;0.50 ms</code></b> Rust</td><td><b><code>2.5&ndash;5.0 ms</code></b> S1 (FP8) / <code>65&ndash;110</code> S2 (FP4)</td><td><b><code>0.4&ndash;0.9 ms</code></b> WBC+CBF</td><td><b><code>0.02</code> iox2 + <code>0.10</code> ECAT</b></td><td><b><code>&lt;0.05 ms</code></b> RT+IgH</td></tr>
+<tr><td><b>Browser WASM / WebGPU</b> (Verified*)<br><span style="color:#64748b">0 COEP &middot; single-thread MJ 4.2 + ORT Web</span></td><td><code>0 ms</code> sim (<code>16.7</code> cam)</td><td><code>0.15 ms</code> WASM</td><td><b><code>0.01&ndash;0.16 ms</code></b> ORT (<code>68 &micro;s</code> TS)</td><td><code>0.5&ndash;1.5 ms</code> MJ 4.2 step</td><td>Worker / WebRTC <code>SBT1</code></td><td><code>1.5&ndash;4.0 ms</code> rAF</td></tr>
+</tbody>
+</table>
+<p class="fn">*M3 Pro and Browser WASM entries reflect measured v2.0.0 metrics (<code>full_contact_bench_results.json</code>, <code>wasm_lab.test.ts</code>); Orin (<code>275</code> sparse INT8 TOPS) and Thor <code>T5000</code> (<code>2,070</code> sparse / <code>1,035</code> dense FP4 TFLOPS, 14-core Arm Neoverse-V3AE) entries are target <code>smartbot-rt</code> engineering budgets under TensorRT FP8/FP4, <code>PREEMPT_RT</code>, <code>iceoryx2</code>, and <code>1&ndash;4 kHz</code> EtherCAT.</p>
+</div>
+<h3 class="ss">8.3 Concrete Next Research Directions (<code>v2.1 &rarr; v3.0 &rarr; v4.0</code>)</h3>
+<ol>
+<li><b>Closing the <code>&minus;57.50 pp</code> Tier-1 &rarr; Tier-2 Gap (<code>30% &rarr; 85%+</code> Full-Contact Rallies):</b> Train GPU-native agile whole-body trackers in <b>MuJoCo-Warp / <code>mjlab</code></b> [14], the Linux Foundation <b>Newton</b> physics engine (NVIDIA + DeepMind + Disney), and <b>Genesis</b> to eliminate planted double-support CoM clamping (<code>short_drop_chase: 0% &rarr; &ge;75%</code>); replace our <code>38.35 ms</code> batch EKF with an incremental <b><code>&lt;0.8 ms</code> SR-UKF</b> + <b>POINT</b> Contact-Event World Model [20] + EVK4 event fusion; enforce a <code>&lt;0.5 ms</code> <b>SHIELD</b> CBF shield [34] (<code>11.67% &rarr; &lt;1.0%</code> falls).</li>
+<li><b>Generalist Multi-Domain Autonomy:</b> Unify Cyber-38, Cyber-82, Unitree G1, H1-2, Apollo, Figure, and wheeled-torso robots under one <code>EmbodimentRegistry</code>; compile <code>p82_manifest.py</code>'s <b>44-DOF / 24-drive tendon hands</b> into MJCF with plug-and-play tactile skins (<b>AnySkin</b> [38], GelSight/DIGIT) and force-adaptive <b>HOVER / FALCON</b> [32] beneath async <b>RTC</b> [26] + <b>$\pi_{0.5}$ / GR00T N1.5 / Gemini Robotics</b> [27&ndash;29].</li>
+<li><b>Biomechanical Indistinguishability:</b> Upgrade to <code>humanoid_skeleton_v2</code> (scapulothoracic <code>2:1</code> rhythm, 9-DOF spine wave, MTP toe-rocker, 44-DOF hands), <b>MyoSuite</b> Hill-type muscle-tendon passive elasticity [36], guided motion diffusion (<b>BeyondMimic</b> [12], <b>MaskedMimic / CLoSD / GVHMR</b> [37], <b>BaMP</b> [21]), gaze&ndash;VOR&ndash;APA timing cascades, and <b>Harris&ndash;Wolpert</b> signal-dependent motor noise [36], gated by FMD, LDLJ, and blinded human-preference Elo (<code>&ge;45%</code> vs. real MoCap).</li>
+<li><b>Real-to-Sim-to-Real Transfer &amp; Fleet Flywheel:</b> Close physical actuator/backlash mismatch via <b>ASAP</b> residual SysID [31] and visual court/home gaps via <b>3DGS</b> digital twins (<b>SplatSim</b>, <b>Real2Render2Real</b> [38]); validate <b>ISO 10218:2025</b> collaborative safety [35]; contrast <code>$3.5k&ndash;$12k</code> wheeled-torso sparring robots against <code>$42k&ndash;$74k</code> bipedal Unitree G1 EDU economics; and stream WebWorker MJ 4.2 WASM + WebGPU + WebRTC <code>SBT1</code> teleop into <b>LeRobot v3.0 Parquet</b> and <b>MCAP / Foxglove</b>.</li>
+</ol>
+<h3 class="ss">8.4 Conclusion</h3>
+<p>Pairing a single-laptop <code>109k</code> <code>SimBaNet</code> champion with an honest zero-root-wrench MuJoCo 4.2 gap audit, 3-seed ablations and latency-robust curves, 29-DOF Unitree G1 transfer, zero-COOP/COEP browser WASM verification, a <code>1,000</code>-episode LeRobot v3 dataset, and our 4-rate deterministic <code>smartbot-rt</code> architecture roadmap provides an open, reproducible foundation for both athletic humanoid sports and generalist physical autonomy.</p>
+<h2 class="s">References</h2>
+<div class="refs"><ol>
+<li>H. Lee et al., &ldquo;SimBa: Simplicity Bias for Scaling Up Parameters in Deep RL,&rdquo; <i>ICLR (Spotlight) / arXiv:2410.09754</i>, 2025.</li>
+<li>J. Schulman et al., &ldquo;Proximal Policy Optimization,&rdquo; <i>arXiv:1707.06347</i>, 2017; &ldquo;GAE,&rdquo; <i>ICLR</i>, 2016.</li>
+<li>H. van Hasselt et al., &ldquo;Learning Values Across Many Orders of Magnitude (PopArt),&rdquo; <i>NeurIPS</i>, 2016.</li>
+<li>S. Mysore et al., &ldquo;Regularizing Action Policies for Smooth Control with RL (CAPS),&rdquo; <i>ICRA</i>, 2021.</li>
+<li>O. Vinyals et al., &ldquo;Grandmaster Level in StarCraft II Using Multi-Agent RL,&rdquo; <i>Nature</i> 575:350&ndash;354, 2019.</li>
+<li>M. Jiang, E. Grefenstette, &amp; T. Rockt&auml;schel, &ldquo;Prioritized Level Replay,&rdquo; <i>ICML</i>, 2021.</li>
+<li>P. de Leva, &ldquo;Adjustments to Zatsiorsky-Seluyanov's Segment Inertia Parameters,&rdquo; <i>J. Biomech.</i> 29(9):1223&ndash;1230, 1996.</li>
+<li>R. Cross, &ldquo;Measurements of the horizontal COR for a superball and a tennis ball,&rdquo; <i>Am. J. Phys.</i> 70(5):482&ndash;489, 2002; R. Cross &amp; C. Lindsey, <i>Sports Eng.</i> 17:89&ndash;96, 2014; ITF Rules, 2026.</li>
+<li>H. Zhang et al., &ldquo;Learning Physically Simulated Tennis Skills from Broadcast Videos (VID2PLAYER3D),&rdquo; <i>ACM Trans. Graph. (SIGGRAPH)</i>, 2023.</li>
+<li>K. Zakka et al., &ldquo;MuJoCo Playground,&rdquo; <i>arXiv:2502.08844</i>, 2025.</li>
+<li>Y. Seo et al., &ldquo;FastTD3: Simple, Fast, and Capable RL for Humanoid Control,&rdquo; <i>arXiv:2505.22642</i>, 2025.</li>
+<li>Q. Liao et al., &ldquo;BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion,&rdquo; <i>arXiv:2508.08241</i>, 2025.</li>
+<li>Z. Su et al., &ldquo;HITTER: A HumanoId Table TEnnis Robot via Hierarchical Planning and Learning,&rdquo; <i>arXiv:2508.21043</i>, 2025.</li>
+<li>K. Zakka et al., &ldquo;mjlab: A Lightweight Framework for GPU-Accelerated Robot Learning,&rdquo; <i>arXiv:2601.22074</i>, 2026.</li>
+<li>Z. Zhang et al., &ldquo;Learning Athletic Humanoid Tennis Skills from Imperfect Human Motion Data (LATENT),&rdquo; <i>arXiv:2603.12686</i>, 2026.</li>
+<li>J. Ren et al., &ldquo;SMASH: Mastering Scalable Whole-Body Skills for Humanoid Ping-Pong with Egocentric Vision,&rdquo; <i>arXiv:2604.01158</i>, 2026.</li>
+<li>D. Kim et al., &ldquo;FlashSAC: Fast and Stable Off-Policy RL for High-Dimensional Robot Control,&rdquo; <i>arXiv:2604.04539</i>, 2026.</li>
+<li>T. Huang et al., &ldquo;Towards Professional Tennis Styles for Humanoid Robots with Adaptive Motion Planning and Tracking (AdaPT),&rdquo; <i>CoRL / arXiv:2608.20087</i>, 2026.</li>
+<li>Z. Tian et al., &ldquo;ATHLETE: Learning Reactive Humanoid Tennis via Trajectory-Guided Motion Matching,&rdquo; <i>arXiv:2610.13572</i>, 2026.</li>
+<li>Y. Ren et al., &ldquo;POINT: Robust Humanoid Tennis on Real-World Courts with Single-View Perception,&rdquo; <i>arXiv:2611.36413</i>, 2026.</li>
+<li>K. Zhang, Y. Guo, J. Han, &amp; K. Han, &ldquo;Learning What Rewards Cannot Teach: A Ball-Conditioned Motion Prior for Humanoid Racket Sports (BaMP),&rdquo; <i>arXiv:2612.08939</i>, 2026.</li>
+<li>T. Tsujimoto, &ldquo;mjswan: MuJoCo Simulation on WebAssembly with Neural Networks,&rdquo; <code>github.com/ttktjmt/mjswan</code>, 2025&ndash;2026.</li>
+<li>R. H. Morton, &ldquo;The critical power and related whole-body bioenergetic models,&rdquo; <i>Eur. J. Appl. Physiol.</i> 96(4):339&ndash;354, 2006.</li>
+<li>P. F. Skiba et al., &ldquo;Modeling the expenditure and reconstitution of work capacity above critical power,&rdquo; <i>Med. Sci. Sports Exerc.</i> 44(8):1526&ndash;1532, 2012; <i>Eur. J. Appl. Physiol.</i> 115(4):703&ndash;713, 2015.</li>
+<li>E. P. Roetert, M. Kovacs, D. Knudson, &amp; J. L. Groppel, &ldquo;Biomechanics of the tennis groundstrokes: Implications for strength training,&rdquo; <i>Strength &amp; Cond. J.</i> 31(4):41&ndash;49, 2009.</li>
+<li>K. Black, M. Y. Galliker, &amp; S. Levine, &ldquo;Real-Time Execution of Action Chunking Flow Policies (RTC),&rdquo; <i>NeurIPS / arXiv:2506.07339</i>, 2025; K. Black, A. Z. Ren, M. Equi, &amp; S. Levine, &ldquo;Training-Time Action Conditioning for Efficient Real-Time Chunking,&rdquo; <i>arXiv:2512.05964</i>, 2025.</li>
+<li>Physical Intelligence (K. Black et al.), &ldquo;$\pi_{0.5}$: A Vision-Language-Action Model with Open-World Generalization,&rdquo; <i>arXiv:2504.16054</i>, 2025.</li>
+<li>J. Bjorck et al. (NVIDIA), &ldquo;GR00T N1: An Open Foundation Model for Generalist Humanoid Robots,&rdquo; <i>arXiv:2503.14734</i>, 2025.</li>
+<li>Gemini Robotics Team (Google DeepMind), &ldquo;Gemini Robotics: Bringing AI into the Physical World,&rdquo; <i>arXiv:2503.20020</i>, 2025.</li>
+<li>Figure AI, &ldquo;Helix: A Vision-Language-Action Model for Generalist Humanoid Control,&rdquo; <code>figure.ai/news/helix</code>, Feb. 2025.</li>
+<li>T. He et al., &ldquo;ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills,&rdquo; <i>RSS / arXiv:2502.01143</i>, 2025.</li>
+<li>T. He et al., &ldquo;HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots,&rdquo; <i>ICRA / arXiv:2410.21229</i>, 2025; Y. Zhang et al., &ldquo;FALCON: Learning Force-Adaptive Humanoid Loco-Manipulation,&rdquo; <i>arXiv:2505.06776</i>, 2025.</li>
+<li>Y. Ze et al., &ldquo;TWIST: Teleoperated Whole-Body Imitation System,&rdquo; <i>CoRL / arXiv:2505.02833</i>, 2025; M. Ji et al., &ldquo;ExBody2: Advanced Expressive Humanoid Whole-Body Control,&rdquo; <i>arXiv:2412.13196</i>, 2024.</li>
+<li>A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath, &amp; P. Tabuada, &ldquo;Control Barrier Functions: Theory and Applications,&rdquo; <i>ECC / arXiv:1903.11199</i>, 2019; L. Yang et al., &ldquo;SHIELD: Safety on Humanoids via CBFs In Expectation on Learned Dynamics,&rdquo; <i>IROS / arXiv:2505.11494</i>, 2025.</li>
+<li>ISO, &ldquo;ISO 10218-1:2025 &amp; ISO 10218-2:2025: Robotics &mdash; Safety Requirements (integrating ISO/TS 15066),&rdquo; Feb. 2025.</li>
+<li>V. Caggiano, H. Wang, G. Durandau, M. Sartori, &amp; V. Kumar, &ldquo;MyoSuite: A Contact-Rich Simulation Suite for Musculoskeletal Motor Control,&rdquo; <i>L4DC / arXiv:2205.13600</i>, 2022; C. M. Harris &amp; D. M. Wolpert, &ldquo;Signal-Dependent Noise Determines Motor Planning,&rdquo; <i>Nature</i> 394:780&ndash;784, 1998.</li>
+<li>C. Tessler et al., &ldquo;MaskedMimic: Unified Physics-Based Character Control Through Masked Motion Inpainting,&rdquo; <i>SIGGRAPH Asia / arXiv:2409.14393</i>, 2024; G. Tevet et al., &ldquo;CLoSD,&rdquo; <i>ICLR (Spotlight) / arXiv:2410.03441</i>, 2025; Z. Shen et al., &ldquo;GVHMR,&rdquo; <i>SIGGRAPH Asia / arXiv:2409.06662</i>, 2024.</li>
+<li>R. Bhirangi et al., &ldquo;AnySkin: Plug-and-Play Skin Sensing for Robotic Touch,&rdquo; <i>arXiv:2409.08276</i>, 2024; M. N. Qureshi et al., &ldquo;SplatSim,&rdquo; <i>ICRA / arXiv:2409.10161</i>, 2025; J. Yu et al., &ldquo;Real2Render2Real,&rdquo; <i>CoRL / arXiv:2505.09601</i>, 2025.</li>
+</ol></div>
+<footer class="pf">
+<span>ACE-38 Technical Report (v2.0.0) &middot; Daniil Emtsev &middot; Contract <code>8ec9b3ba...34ff0</code> &middot; Champion <code>universal_simba_iter_5130</code></span>
+<span><a href="./" style="color:var(--blue);text-decoration:none;font-weight:600">Live 3D Studio</a> &middot; <a href="./?tab=wasm" style="color:var(--teal);text-decoration:none;font-weight:600">MuJoCo 4.2 WASM Lab &rarr;</a></span>
+</footer>
+</div>
+</article>
+<script defer src="./paper-controls.js"></script>
+</body>
+</html>

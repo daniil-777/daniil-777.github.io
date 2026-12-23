@@ -34,6 +34,14 @@ const BINARY_MAX = 1024 * 1024;
 // Studio workers load these runtimes on demand. Bind each budget to the exact
 // upstream artifact so a different binary or a new release needs review.
 const studioRuntimes = new Map([
+  // @mujoco/mujoco 4.2.0
+  ['robotHumanoid/assets/mujoco-Bb32uRju.wasm', {
+    bytes: 6143410, sha256: '669b7978dacb5b958e9dcacf5fd4b89993538122179dec818dbee8afd436f44a',
+  }],
+  // onnxruntime-web 1.31.1
+  ['robotHumanoid/assets/ort-wasm-simd-threaded-qh98TCA_.wasm', {
+    bytes: 14848852, sha256: '4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d',
+  }],
   // @rdkit/rdkit 2025.3.4-1.0.0
   ['geneuclidean/assets/RDKit_minimal-tnscgqxm.wasm', {
     bytes: 6914823, sha256: 'e0967d44fed59e44a2d07bfc08f3a86821c54a14c95bb7e6e392fe867333b8c8',
@@ -145,7 +153,8 @@ if (home.includes('data-live-preview="2d"')) {
   console.log(`drawing activated local files: ${drawingBytes} bytes (cap ${architectureBudget.drawingActivatedLocalMaxBytes}; shares the cached graphics runtime with the 3D preview)`);
   if (drawingBytes > architectureBudget.drawingActivatedLocalMaxBytes) problems.push('drawing activated local payload exceeds its explicit budget');
 }
-const studioHtml = readFileSync(path.join(build, 'geneuclidean/index.html'), 'utf8');
+const studioHtml = ['geneuclidean', 'robotHumanoid']
+  .map(dir => readFileSync(path.join(build, dir, 'index.html'), 'utf8')).join('\n');
 for (const [file, runtime] of studioRuntimes) {
   if (!files.includes(file)) {
     problems.push(`Missing Studio runtime: ${file}`);
