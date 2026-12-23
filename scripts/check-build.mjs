@@ -35,11 +35,11 @@ const BINARY_MAX = 1024 * 1024;
 // upstream artifact so a different binary or a new release needs review.
 const studioRuntimes = new Map([
   // @mujoco/mujoco 4.2.0
-  ['robotHumanoid/assets/mujoco-Bb32uRju.wasm', {
+  ['robotHumanoid/assets/mujoco-5bdf6b918ee5.wasm', {
     bytes: 6143410, sha256: '669b7978dacb5b958e9dcacf5fd4b89993538122179dec818dbee8afd436f44a',
   }],
   // onnxruntime-web 1.31.1
-  ['robotHumanoid/assets/ort-wasm-simd-threaded-qh98TCA_.wasm', {
+  ['robotHumanoid/assets/ort-wasm-simd-threaded-2a87df13080f.wasm', {
     bytes: 14848852, sha256: '4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d',
   }],
   // @rdkit/rdkit 2025.3.4-1.0.0
