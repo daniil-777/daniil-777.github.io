@@ -1,0 +1,42 @@
+SmartBot Championship Tennis | Court voices
+
+Player recordings from Freesound
+Each excerpt was selected, trimmed, high-pass filtered, faded, levelled
+and encoded as part of a mono MP3. The game varies pitch, gain and
+court position during playback. The original contributors do not endorse
+this project.
+
+Elena
+  "Female Grunts For Games" by SkyRaeVoicing
+  https://freesound.org/people/SkyRaeVoicing/sounds/368843/
+  Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+  https://creativecommons.org/licenses/by/3.0/
+  Edited excerpts from the first and fourth takes.
+
+The following recordings for both players were released under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Elena
+  "Female Breathing heavily" by OwlStorm
+  https://freesound.org/people/OwlStorm/sounds/151206/
+
+  "woman run and breath.wav" by MelvinJaepel
+  https://freesound.org/people/MelvinJaepel/sounds/435468/
+
+  "EffortNoise.wav" by Keskaowl
+  https://freesound.org/people/Keskaowl/sounds/507730/
+
+Marco
+  "01 - Exhale male - effort.wav" by 14GPanskaMuzatko_Matej
+  https://freesound.org/people/14GPanskaMuzatko_Matej/sounds/419779/
+
+  "SFXHeavyBreathingDuringRun.wav" by WakuWakuWakuWaku
+  https://freesound.org/people/WakuWakuWakuWaku/sounds/422970/
+
+  "MaleAttacks_Medium" by BaggoNotes
+  https://freesound.org/people/BaggoNotes/sounds/719511/
+
+Chair umpire
+  Original English calls generated with OpenAI Sound for this project.
+  Multiple takes were edited and levelled into a single performance.
+  The Freesound licenses above apply only to the named player recordings.
